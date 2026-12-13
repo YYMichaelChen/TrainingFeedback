@@ -11,8 +11,17 @@ export interface CommandError {
   field?: string;
 }
 
+type ReadyRoot = { state: 'ready'; rootToken: string; displayName: string };
+export type RootState = { state: 'unselected' } | ReadyRoot;
+export type RootMode = 'create' | 'open';
+
 interface Commands {
   get_app_info: { request: Record<string, never>; response: AppInfo };
+  get_root_state: { request: Record<string, never>; response: RootState };
+  select_root: {
+    request: { mode: RootMode; expectedRootToken: string | null };
+    response: { outcome: 'cancelled' } | { outcome: 'selected'; root: ReadyRoot };
+  };
 }
 
 function commandError(error: unknown): CommandError {
@@ -41,4 +50,12 @@ async function call<K extends keyof Commands>(
 
 export function getAppInfo() {
   return call('get_app_info', {});
+}
+
+export function getRootState() {
+  return call('get_root_state', {});
+}
+
+export function selectRoot(mode: RootMode, expectedRootToken: string | null) {
+  return call('select_root', { mode, expectedRootToken });
 }

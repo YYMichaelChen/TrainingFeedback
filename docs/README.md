@@ -9,7 +9,7 @@ routes current execution work; this file routes tracked project authority.
 - Current database schema: `26`
 - Current plan/evidence contract: `5`
 - Current catalog: `070-illustrated-3`
-- Rebuild branch: [0.9.0-dev.2 · Phase 2](history/README.md#090-重构分支未分发) — [开发入口](../README.md#090-桌面工程-phase-2)
+- Rebuild branch: [0.9.1-dev.3 · Phase 3](history/README.md#090-重构分支未分发) — [开发入口](../README.md#090-桌面工程-phase-3)
 - GitHub distribution: `v0.8.25`
 - Formal compatibility baseline declared: no
 

@@ -1,9 +1,33 @@
-use serde::{Deserialize, Serialize};
-use tauri::AppHandle;
+use std::sync::Mutex;
+
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
+use tauri::{
+    AppHandle, State,
+    ipc::{InvokeBody, Request},
+};
+use training_feedback_desktop::{
+    application::{Desktop, RootState},
+    storage::{Mode, RootError},
+};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct AppInfoRequest {}
+struct Empty {}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct Select {
+    mode: Mode,
+    #[serde(deserialize_with = "Deserialize::deserialize")]
+    expected_root_token: Option<String>,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "outcome", rename_all = "lowercase")]
+pub enum Selection {
+    Cancelled,
+    Selected { root: RootState },
+}
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -20,23 +44,106 @@ pub struct CommandError {
     field: Option<&'static str>,
 }
 
+impl From<RootError> for CommandError {
+    fn from(error: RootError) -> Self {
+        let (code, message) = match error {
+            RootError::Invalid => ("INVALID_INPUT", "请求格式不正确，请重新选择。"),
+            RootError::Empty => ("ROOT_INCOMPLETE", "该目录为空。请明确选择新建数据目录。"),
+            RootError::NotEmpty => (
+                "ROOT_NOT_EMPTY",
+                "此目录非空，原文件已保留。请另选空目录新建，或打开已有数据目录。",
+            ),
+            RootError::Legacy => (
+                "ROOT_LEGACY",
+                "这是旧版数据目录，原数据已保留。请另选空目录新建。",
+            ),
+            RootError::Unsupported => (
+                "ROOT_UNSUPPORTED",
+                "无法确认此数据格式受支持，原数据已保留。请另选目录。",
+            ),
+            RootError::Incomplete => (
+                "ROOT_INCOMPLETE",
+                "数据目录不完整或未正常关闭，原数据已保留。请另选目录。",
+            ),
+            RootError::UnsafeLocation => (
+                "ROOT_UNSUPPORTED",
+                "此位置不适合保存训练数据，请另选独立目录。",
+            ),
+            RootError::Stale => ("STALE_TARGET", "数据目录已变化，请刷新后重新选择。"),
+            RootError::Busy => (
+                "ROOT_BUSY",
+                "请先暂停训练、处理未保存的编辑，或关闭占用该目录的应用。",
+            ),
+            RootError::Io => (
+                "IO_FAILED",
+                "无法读写数据目录或应用配置。请检查权限或另选目录。",
+            ),
+        };
+        Self {
+            code,
+            message,
+            field: matches!(error, RootError::Invalid).then_some("request"),
+        }
+    }
+}
+
+fn decode<T: DeserializeOwned>(request: &Request<'_>) -> Result<T, CommandError> {
+    let InvokeBody::Json(body) = request.body() else {
+        return Err(RootError::Invalid.into());
+    };
+    let payload = body
+        .get("request")
+        .filter(|v| v.is_object())
+        .ok_or(RootError::Invalid)?;
+    T::deserialize(payload).map_err(|_| RootError::Invalid.into())
+}
+
 #[tauri::command]
-pub fn get_app_info(
-    app: AppHandle,
-    request: tauri::ipc::Request<'_>,
-) -> Result<AppInfo, CommandError> {
-    let invalid = || CommandError {
-        code: "INVALID_INPUT",
-        message: "应用信息请求格式不正确，请重新打开应用。",
-        field: Some("request"),
-    };
-    let tauri::ipc::InvokeBody::Json(body) = request.body() else {
-        return Err(invalid());
-    };
-    let payload = body.get("request").ok_or_else(invalid)?;
-    AppInfoRequest::deserialize(payload).map_err(|_| invalid())?;
+pub fn get_app_info(app: AppHandle, request: Request<'_>) -> Result<AppInfo, CommandError> {
+    decode::<Empty>(&request)?;
     Ok(AppInfo {
         app_version: app.package_info().version.to_string(),
         platform: std::env::consts::OS,
     })
+}
+
+#[tauri::command]
+pub fn get_root_state(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<RootState, CommandError> {
+    decode::<Empty>(&request)?;
+    Ok(state.lock().map_err(|_| RootError::Io)?.root_state()?)
+}
+
+#[tauri::command]
+pub async fn select_root(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<Selection, CommandError> {
+    let Select {
+        mode,
+        expected_root_token,
+    } = decode(&request)?;
+    let expected = expected_root_token.as_deref();
+    state
+        .lock()
+        .map_err(|_| RootError::Io)?
+        .check_switch(expected)?;
+    let title = match mode {
+        Mode::Create => "选择已有的空目录以新建训练数据",
+        Mode::Open => "打开训练数据目录",
+    };
+    let Some(folder) = rfd::AsyncFileDialog::new()
+        .set_title(title)
+        .pick_folder()
+        .await
+    else {
+        return Ok(Selection::Cancelled);
+    };
+    let root = state
+        .lock()
+        .map_err(|_| RootError::Io)?
+        .select(folder.path(), mode, expected)?;
+    Ok(Selection::Selected { root })
 }

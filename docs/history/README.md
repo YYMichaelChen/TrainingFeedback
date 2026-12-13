@@ -7,7 +7,14 @@ the [development workflow](../development-workflow.md) owns version rotation.
 
 ## 0.9.0 重构分支（未分发）
 
-[Phase 2 桌面开发版](../releases/0.9.0/design.md#首批桌面接口约定) `0.9.0-dev.2` 的版本源为 [Cargo.toml](../../src-tauri/Cargo.toml)。仅有应用信息命令；尚未实现数据根、数据库、动作库或外部合同，不能套用下列旧版数据身份。无安装候选或兼容性声明。
+[桌面开发版](../releases/0.9.0/design.md#首批桌面接口约定) 以 [Cargo.toml](../../src-tauri/Cargo.toml) 为版本源。0.9.0 是重构计划名；首次引入数据库按[升版规则](../development-plan.md#131-application-versions-and-schema-changes)提升补丁号。
+
+| 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
+| --- | --- | --- | --- | --- |
+| Phase 3 | `0.9.1-dev.3` | `training-feedback.desktop`，格式 `1` | [仅 `1`](../../src-tauri/src/storage/mod.rs) | 均未接入 |
+| Phase 2 | `0.9.0-dev.2` | 无 | 无 | 均未接入 |
+
+仅接受表列的新根组合，不支持旧库、旧合同、其他中间或未来格式。无安装候选或兼容性声明。
 
 ## Current implementation
 

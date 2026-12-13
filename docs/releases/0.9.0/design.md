@@ -1,6 +1,6 @@
 # 0.9.0 开发计划：重建本地桌面应用
 
-**状态：Phase 2 已接入桌面工程与应用信息命令；尚无训练数据功能。** 这是一次重新开发，不是恢复旧的 0.9.0 源码，也不是在 PySide6 上更换主题。
+**状态：Phase 3 已接入数据目录选择与重开，建立事务、处方展开和会话读写模型；尚无动作库、计划或训练页面。** 这是一次重新开发，不是恢复旧的 0.9.0 源码，也不是在 PySide6 上更换主题。
 从 [0.8.25 源码基线](https://github.com/YYMichaelChen/TrainingFeedback/tree/v0.8.25) 提取内置内容和业务规则，
 直接进入 0.9.0，不以 0.8.26～0.8.28 为前置版本。当前运行版本、支持范围与发布事实以[版本历史](../../history/README.md)为准。
 
@@ -29,7 +29,7 @@
 
 ## 首批桌面接口约定
 
-以下是 Phase 2 起采用的内部 IPC 边界，**目前仅注册 `get_app_info`；其余为后续约定，不是 AI 文件合同**。命令名用 snake_case，参数统一为 `request` 对象，Serde 字段与 TypeScript 使用 camelCase。Rust 定义响应和错误，前端走单一类型化调用入口。列表不传完整快照、图片字节或数据库行。
+以下是 Phase 2 起采用的内部 IPC 边界，**目前注册前三条命令；动作查询为后续约定，不是 AI 文件合同**。命令名用 snake_case，参数统一为 `request` 对象，Serde 字段与 TypeScript 使用 camelCase。Rust 定义响应和错误，前端走单一类型化调用入口。列表不传完整快照、图片字节或数据库行。
 
 | 阶段 | 命令与请求字段 | 返回与约束 |
 | --- | --- | --- |
@@ -38,6 +38,8 @@
 | Phase 3 | `select_root {mode, expectedRootToken}` | `mode` 仅为 `create` 或 `open`。后端调用原生目录选择器；初次选择令牌为 `null`。取消返回 `{outcome: 'cancelled'}`，成功返回 `{outcome: 'selected', root}`，其中 `root` 为就绪状态。按产品规范完成接管后才返回成功。 |
 | Phase 4–Phase 6 | `list_exercises {rootToken, query, area, cursor, limit}` | `{items, nextCursor}`；每项仅含 `exerciseRef, name, primaryAreas, position, thumbnail`。空搜索词表示全部，部位和游标可为 `null`，每页 1–50 条。 |
 | Phase 4–Phase 6 | `get_exercise {rootToken, exerciseRef}` | 仅返回指定版本的卡片字段、原图引用、步骤、呼吸、计数、常见错误、停止条件和可选扩展指导。引用过期需重新选择，不按同名动作替换。 |
+
+首次 `get_root_state` 只尝试重开独立配置目录中记录的新根，失败保留定位并允许另选。新版仅支持常规回滚日志模式下已正常关闭的库；存在未完成标记、数据库旁文件或需要恢复时拒绝接管，不自动清理。应用偏好与最近根定位分开保存，均不随训练库复制。
 
 `rootToken` 是本次接管生成的临时字符串，不是路径。根相关请求必须匹配，切换后丢弃旧响应、游标和缓存。`exerciseRef` 为不透明的版本引用，仅用于调用。图片引用区分内置资源键、自定义资源句柄及不可用状态；组件只通过资源解析器获得可显示的地址。内置映射随包提供，查图不依赖个人库。
 

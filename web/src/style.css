@@ -26,3 +26,16 @@ header {
 
 h1 { margin: .35em 0 .55em; font-size: clamp(2rem, 5vw, 3rem); }
 p { margin: .35rem 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+button {
+  font: inherit;
+  color: inherit;
+  padding: .6rem 1rem;
+  background: transparent;
+  border: 1px solid #209785;
+  border-radius: .5rem;
+}
+button:first-child { background: #116c61; color: white; }
+button:enabled { cursor: pointer; }
+button:disabled { opacity: .6; }
