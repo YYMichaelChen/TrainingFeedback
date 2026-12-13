@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from 'lucide-react';
 import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
 import { Button } from './Button';
-import { Library } from './Reader';
+import { Library, RootToken } from './Reader';
+import { hasEdits } from './dirty';
+import type { ExerciseCard } from './desktop';
 import './style.css';
 
 const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
@@ -11,6 +13,12 @@ type Page = keyof typeof pages;
 
 function App() {
   const [page, setPage] = useState<Page>('训练');
+  const [selection, select] = useState<ExerciseCard | null>(null);
+  function navigate(target: Page) {
+    if (target === page) return;
+    if (hasEdits() && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。')) return;
+    setPage(target);
+  }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
   const [version, setVersion] = useState('');
   const [busy, setBusy] = useState(true);
@@ -39,7 +47,10 @@ function App() {
   function choose(mode: RootMode) {
     void update(async () => {
       const result = await selectRoot(mode, token);
-      if (result.outcome === 'selected') setRoot(result.root);
+      if (result.outcome === 'selected') {
+        select(null);
+        setRoot(result.root);
+      }
     });
   }
   function save(next: Preferences) {
@@ -57,9 +68,10 @@ function App() {
     <aside><div className="brand"><Activity />训练反馈</div>
       <nav aria-label="主导航">{(Object.keys(pages) as Page[]).map(name => {
         const Icon = pages[name];
-        return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => setPage(name)}><Icon />{name}</Button>;
+        return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => navigate(name)}><Icon />{name}</Button>;
       })}</nav>
     </aside>
+    <RootToken.Provider value={token ?? ''}>
     <main key={token} className="stack">
       <h1>{page}</h1>
       {notice && <p role="alert">{notice}</p>}
@@ -67,8 +79,9 @@ function App() {
       {token && page === '训练' && <section className="panel stack"><h2>准备开始训练</h2>
         <div><button className="primary" onClick={() => setPage('计划')}>查看计划</button></div></section>}
       {token && page === '计划' && <section className="panel stack"><h2>准备训练动作</h2>
+        {selection && <p>已选：{selection.name} · 第 {selection.version} 版（未保存）</p>}
         <div><button onClick={() => setPage('动作库')}>浏览动作库</button></div></section>}
-      {token && page === '动作库' && <Library token={token} />}
+      {token && page === '动作库' && <Library token={token} choose={card => { select(card); setPage('计划'); }} />}
       {page === '设置' && <section className="panel stack"><h2>外观</h2>
         <label>主题 <select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
           <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
@@ -79,6 +92,7 @@ function App() {
         <p className="muted">桌面开发版 · {version || '版本未读取'}</p>
       </section>}
     </main>
+    </RootToken.Provider>
   </div>;
 }
 

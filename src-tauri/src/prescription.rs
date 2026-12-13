@@ -315,6 +315,10 @@ pub struct ExercisePin {
     pub body_areas: Vec<String>,
     pub classification: ClassificationPin,
     pub guidance: GuidancePin,
+    #[serde(default)]
+    pub counting: String,
+    #[serde(default)]
+    pub supporting: bool,
     pub assets: Vec<AssetPin>,
     pub enabled: bool,
     pub reviewed: bool,
@@ -323,6 +327,7 @@ pub struct ExercisePin {
 impl ExercisePin {
     pub fn text_complete(&self) -> bool {
         !self.name.trim().is_empty()
+            && !self.counting.trim().is_empty()
             && !self.body_areas.is_empty()
             && self.body_areas.iter().all(|area| !area.trim().is_empty())
             && self.guidance.text_complete()

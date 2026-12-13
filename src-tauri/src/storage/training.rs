@@ -592,7 +592,7 @@ impl Store {
         })
     }
 
-    fn begin_immediate(&self) -> StoreResult<Transaction<'_>> {
+    pub(super) fn begin_immediate(&self) -> StoreResult<Transaction<'_>> {
         Ok(Transaction::new_unchecked(
             &self.conn,
             TransactionBehavior::Immediate,

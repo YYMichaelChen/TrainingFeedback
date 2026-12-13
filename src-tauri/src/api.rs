@@ -7,8 +7,8 @@ use tauri::{
 };
 use training_feedback_desktop::{
     application::{Desktop, Preferences, RootState},
-    catalog::{CatalogError, Detail, Page, Search, Size},
-    storage::{Mode, RootError},
+    catalog::{CatalogError, Size},
+    storage::{Mode, RootError, training::StoreError},
 };
 
 #[derive(Deserialize)]
@@ -88,7 +88,23 @@ impl From<RootError> for CommandError {
     }
 }
 
-fn decode<T: DeserializeOwned>(request: &Request<'_>) -> Result<T, CommandError> {
+impl From<StoreError> for CommandError {
+    fn from(error: StoreError) -> Self {
+        Self {
+            code: error.code(),
+            message: error.message(),
+            field: None,
+        }
+    }
+}
+
+impl CommandError {
+    pub(crate) fn invalid(message: &'static str) -> Self {
+        StoreError::Domain(message).into()
+    }
+}
+
+pub(crate) fn decode<T: DeserializeOwned>(request: &Request<'_>) -> Result<T, CommandError> {
     let InvokeBody::Json(body) = request.body() else {
         return Err(RootError::Invalid.into());
     };
@@ -183,39 +199,6 @@ impl From<CatalogError> for CommandError {
             field: None,
         }
     }
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct ExerciseRequest {
-    root_token: String,
-    exercise_ref: String,
-}
-
-#[tauri::command]
-pub fn list_exercises(
-    state: State<'_, Mutex<Desktop>>,
-    request: Request<'_>,
-) -> Result<Page<'static>, CommandError> {
-    let search = decode::<Search>(&request)?;
-    let catalog = state
-        .lock()
-        .map_err(|_| RootError::Io)?
-        .catalog(&search.root_token)?;
-    Ok(catalog.list(search)?)
-}
-
-#[tauri::command]
-pub fn get_exercise(
-    state: State<'_, Mutex<Desktop>>,
-    request: Request<'_>,
-) -> Result<Detail<'static>, CommandError> {
-    let target = decode::<ExerciseRequest>(&request)?;
-    let catalog = state
-        .lock()
-        .map_err(|_| RootError::Io)?
-        .catalog(&target.root_token)?;
-    Ok(catalog.detail(&target.exercise_ref)?)
 }
 
 // Only built-in keys can cross this root-independent boundary, never a path or user handle.

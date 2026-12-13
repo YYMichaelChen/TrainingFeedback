@@ -1,4 +1,5 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
+import type { RemovalImpact } from './library';
 
 export interface AppInfo {
   appVersion: string;
@@ -20,16 +21,37 @@ export type ImageRef =
   | { kind: 'custom' | 'frozen'; handle: string }
   | { kind: 'unavailable'; reason: string };
 
+export type PositionKey = 'supine' | 'prone' | 'side_lying' | 'quadruped' | 'seated' | 'kneeling' | 'standing' | 'mixed' | 'unknown';
+export type ExerciseOrigin = 'bundled' | 'custom';
+
 export interface ExerciseCard {
   exerciseRef: string;
   name: string;
   primaryAreas: string[];
   position: string;
   thumbnail: ImageRef;
+  origin: ExerciseOrigin;
+  category: 'main' | 'supporting';
+  supporting: boolean;
+  version: number;
+  secondaryAreas: string[];
+  positionKey: PositionKey;
+  familyKey: string | null;
+  enabled: boolean;
+  reviewed: boolean;
+  removed: boolean;
+  eligible: boolean;
+  unavailableReason: string | null;
+  impactCounts: { plans: number; sessions: number; reviews: number; variants: number };
 }
 
 export interface ExerciseDetail extends ExerciseCard {
+  impact: RemovalImpact;
   original: ImageRef;
+  aliases: string[];
+  contentId: string;
+  createdAt: string;
+  assets: { path: string; sha256: string; caption: string; required: boolean; available: boolean }[];
   caption: string;
   purpose: string;
   startingPosition: string;
@@ -47,7 +69,13 @@ export interface ExerciseDetail extends ExerciseCard {
   cautions: string;
 }
 
-interface ExerciseSearch {
+export interface ExerciseSearch {
+  removed?: boolean | null;
+  position?: PositionKey | null;
+  familyKey?: string | null;
+  origin?: ExerciseOrigin | null;
+  enabled?: boolean | null;
+  reviewed?: boolean | null;
   rootToken: string;
   query: string;
   area: string | null;
@@ -73,6 +101,10 @@ export interface Commands {
   };
   get_exercise: { request: { rootToken: string; exerciseRef: string }; response: ExerciseDetail };
   get_exercise_image: { request: Extract<ImageRef, { kind: 'bundled' }>; response: ArrayBuffer };
+  get_library_image: {
+    request: { rootToken: string; kind: 'custom' | 'frozen'; handle: string; size?: 'thumbnail' | 'original' };
+    response: ArrayBuffer;
+  };
   get_app_info: { request: Record<string, never>; response: AppInfo };
   get_root_state: { request: Record<string, never>; response: RootState };
   select_root: {
@@ -127,13 +159,11 @@ export function getExercise(rootToken: string, exerciseRef: string) {
 
 export type ResolvedImage = { url: string; release: () => void } | { reason: string };
 
-export async function resolveImage(ref: ImageRef): Promise<ResolvedImage> {
+export async function resolveImage(ref: ImageRef, rootToken: string, thumbnail: boolean): Promise<ResolvedImage> {
   if (ref.kind === 'unavailable') return { reason: ref.reason };
-  if (ref.kind !== 'bundled') {
-    return { reason: ref.kind === 'frozen' ? '历史示意图不可用。' : '自定义示意图不可用。' };
-  }
   try {
-    const bytes = await call('get_exercise_image', ref);
+    const bytes = ref.kind === 'bundled' ? await call('get_exercise_image', ref) :
+      await call('get_library_image', { rootToken, kind: ref.kind, handle: ref.handle, size: thumbnail ? 'thumbnail' : 'original' });
     const url = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
     return { url, release: () => URL.revokeObjectURL(url) };
   } catch {

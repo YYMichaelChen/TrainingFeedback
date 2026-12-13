@@ -1,6 +1,6 @@
 [package]
 name = "training-feedback-desktop"
-version = "0.9.1-dev.5"
+version = "0.9.2-dev.6"
 edition = "2024"
 publish = false
 
@@ -13,6 +13,8 @@ sha2 = "0.11"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+sha2 = "0.11"
 chrono = { version = "0.4", features = ["serde"] }
 dunce = "1"
 rfd = "0.15"

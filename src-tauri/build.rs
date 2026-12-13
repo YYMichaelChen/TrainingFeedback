@@ -149,7 +149,8 @@ fn main() {
                 "classification": {"familyKey": class["family_key"], "variantRole": class["variant_role"],
                     "variantOrder": class["variant_order"], "parentExercise": class["parent_exercise_key"],
                     "startingPositionClass": class["starting_position_class"]},
-                "guidance": guidance, "enabled": false, "reviewed": false,
+                "guidance": guidance, "counting": counting, "enabled": false, "reviewed": false,
+                "supporting": content["category"] != "main",
                 "assets": [{"path": asset["path"], "sha256": asset["sha256"], "caption": asset["caption"],
                     "availability": "available", "required": true}]
             }

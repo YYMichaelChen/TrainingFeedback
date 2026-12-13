@@ -1,11 +1,9 @@
-use std::{
-    hash::{DefaultHasher, Hash, Hasher},
-    sync::LazyLock,
-};
+use std::sync::LazyLock;
 
 use serde::{Deserialize, Serialize};
 
 use crate::prescription::{ExercisePin, GuidancePin, StartingPosition};
+use crate::storage::library::RemovalImpact;
 
 // Both variants are linked into the executable. No lookup relative to a root or the process cwd.
 type ImagePair = (&'static [u8], &'static [u8]);
@@ -21,17 +19,18 @@ pub struct Family {
 #[serde(rename_all = "camelCase")]
 pub struct Entry {
     pub aliases: Vec<String>,
-    pub category: String,
+    pub category: ExerciseCategory,
     pub secondary_areas: Vec<String>,
     pub pin: ExercisePin,
-    counting: String,
+    #[serde(default)]
+    pub counting: String,
 }
 
 #[derive(Deserialize)]
 pub struct Catalog {
     pub version: String,
     pub families: Vec<Family>,
-    entries: Vec<Entry>,
+    pub entries: Vec<Entry>,
 }
 
 pub fn bundled() -> Option<&'static Catalog> {
@@ -41,59 +40,164 @@ pub fn bundled() -> Option<&'static Catalog> {
     CATALOG.as_ref()
 }
 
-#[derive(Clone, Copy, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Size {
     Original,
     Thumbnail,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ExerciseOrigin {
+    Bundled,
+    Custom,
+}
+
+impl ExerciseOrigin {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Bundled => "bundled",
+            Self::Custom => "custom",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
+        match value {
+            "bundled" => Ok(Self::Bundled),
+            "custom" => Ok(Self::Custom),
+            _ => Err(rusqlite::Error::InvalidQuery),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ExerciseCategory {
+    Main,
+    Supporting,
+}
+
+impl ExerciseCategory {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Main => "main",
+            Self::Supporting => "supporting",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
+        match value {
+            "main" => Ok(Self::Main),
+            "supporting" => Ok(Self::Supporting),
+            _ => Err(rusqlite::Error::InvalidQuery),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "lowercase")]
-pub enum ImageRef<'a> {
-    Bundled { key: &'a str, size: Size },
-    Custom { handle: &'a str },
-    Frozen { handle: &'a str },
-    Unavailable { reason: &'a str },
+pub enum ImageRef {
+    Bundled { key: String, size: Size },
+    Custom { handle: String },
+    Frozen { handle: String },
+    Unavailable { reason: &'static str },
 }
 
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Card<'a> {
-    exercise_ref: &'a str,
-    name: &'a str,
-    primary_areas: &'a [String],
-    position: &'static str,
-    thumbnail: ImageRef<'a>,
+impl ImageRef {
+    pub fn unavailable() -> Self {
+        Self::Unavailable {
+            reason: "示意图不可用，仍可阅读文字指导。",
+        }
+    }
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Page<'a> {
-    items: Vec<Card<'a>>,
-    next_cursor: Option<String>,
+pub struct ImpactCounts {
+    pub plans: usize,
+    pub sessions: usize,
+    pub reviews: usize,
+    pub variants: usize,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Detail<'a> {
+pub struct Card {
+    pub exercise_ref: String,
+    pub name: String,
+    pub primary_areas: Vec<String>,
+    pub position: String,
+    pub thumbnail: ImageRef,
+    pub origin: ExerciseOrigin,
+    pub category: ExerciseCategory,
+    pub supporting: bool,
+    pub version: u32,
+    pub secondary_areas: Vec<String>,
+    pub position_key: String,
+    pub family_key: Option<String>,
+    pub enabled: bool,
+    pub reviewed: bool,
+    pub removed: bool,
+    pub eligible: bool,
+    pub unavailable_reason: Option<String>,
+    pub impact_counts: ImpactCounts,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Page {
+    pub items: Vec<Card>,
+    pub next_cursor: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AssetSummary {
+    pub path: String,
+    pub sha256: String,
+    pub caption: String,
+    pub required: bool,
+    pub available: bool,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Detail {
     #[serde(flatten)]
-    card: Card<'a>,
-    original: ImageRef<'a>,
-    caption: &'a str,
-    counting: &'a str,
+    pub card: Card,
+    pub original: ImageRef,
+    pub caption: String,
+    pub aliases: Vec<String>,
+    pub counting: String,
+    pub content_id: String,
+    pub created_at: String,
+    pub assets: Vec<AssetSummary>,
+    pub impact: RemovalImpact,
     #[serde(flatten)]
-    guidance: &'a GuidancePin,
+    pub guidance: GuidancePin,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Search {
     pub root_token: String,
-    query: String,
-    area: Option<String>,
-    cursor: Option<String>,
-    limit: usize,
+    pub query: String,
+    pub area: Option<String>,
+    pub cursor: Option<String>,
+    pub limit: usize,
+    #[serde(default)]
+    pub position: Option<String>,
+    #[serde(default)]
+    pub family_key: Option<String>,
+    #[serde(default)]
+    pub origin: Option<ExerciseOrigin>,
+    #[serde(default)]
+    pub enabled: Option<bool>,
+    #[serde(default)]
+    pub reviewed: Option<bool>,
+    #[serde(default)]
+    pub removed: Option<bool>,
 }
 
 #[derive(Debug)]
@@ -103,84 +207,50 @@ pub enum CatalogError {
     Unavailable,
 }
 
-impl Entry {
-    fn picture(&self, size: Size) -> ImageRef<'_> {
-        match self.pin.assets.first() {
-            Some(asset) if asset.is_usable() => ImageRef::Bundled {
-                key: &asset.sha256,
-                size,
-            },
-            _ => ImageRef::Unavailable {
-                reason: "示意图不可用，仍可阅读文字指导。",
-            },
-        }
-    }
-
-    fn card(&self) -> Card<'_> {
-        let position = match self.pin.classification.starting_position_class {
-            StartingPosition::Supine => "仰卧",
-            StartingPosition::Prone => "俯卧",
-            StartingPosition::SideLying => "侧卧",
-            StartingPosition::Quadruped => "四点支撑",
-            StartingPosition::Seated => "坐姿",
-            StartingPosition::Kneeling => "跪姿",
-            StartingPosition::Standing => "站姿",
-            StartingPosition::Mixed => "混合体位",
-            StartingPosition::Unknown => "体位未注明",
-        };
-        Card {
-            exercise_ref: &self.pin.content.sha256,
-            name: &self.pin.name,
-            primary_areas: &self.pin.body_areas,
-            position,
-            thumbnail: self.picture(Size::Thumbnail),
-        }
+pub fn position_label(position: StartingPosition) -> &'static str {
+    match position {
+        StartingPosition::Supine => "仰卧",
+        StartingPosition::Prone => "俯卧",
+        StartingPosition::SideLying => "侧卧",
+        StartingPosition::Quadruped => "四点支撑",
+        StartingPosition::Seated => "坐姿",
+        StartingPosition::Kneeling => "跪姿",
+        StartingPosition::Standing => "站姿",
+        StartingPosition::Mixed => "混合体位",
+        StartingPosition::Unknown => "体位未注明",
     }
 }
 
-impl Catalog {
-    pub fn list(&self, request: Search) -> Result<Page<'_>, CatalogError> {
-        if !(1..=50).contains(&request.limit) {
-            return Err(CatalogError::Invalid);
-        }
-        let query = request.query.trim().to_lowercase();
-        let mut scope = DefaultHasher::new();
-        (&self.version, &request.root_token, &query, &request.area).hash(&mut scope);
-        let scope = scope.finish();
-        let start = match request.cursor {
-            None => 0,
-            Some(cursor) => cursor
-                .strip_prefix(&format!("{scope:x}:"))
-                .and_then(|v| v.parse::<usize>().ok())
-                .filter(|i| *i < self.entries.len())
-                .ok_or(CatalogError::Stale)?,
-        };
-        let mut items = Vec::with_capacity(request.limit);
-        let mut next_cursor = None;
-        for (index, entry) in self.entries.iter().enumerate().skip(start) {
-            if request
-                .area
-                .as_ref()
-                .is_some_and(|a| !entry.pin.body_areas.contains(a))
-            {
-                continue;
-            }
-            if !query.is_empty()
-                && !std::iter::once(&entry.pin.name)
-                    .chain(&entry.aliases)
-                    .any(|name| name.to_lowercase().contains(&query))
-            {
-                continue;
-            }
-            if items.len() == request.limit {
-                next_cursor = Some(format!("{scope:x}:{index}"));
-                break;
-            }
-            items.push(entry.card());
-        }
-        Ok(Page { items, next_cursor })
+pub fn position_key(position: StartingPosition) -> &'static str {
+    match position {
+        StartingPosition::Supine => "supine",
+        StartingPosition::Prone => "prone",
+        StartingPosition::SideLying => "side_lying",
+        StartingPosition::Quadruped => "quadruped",
+        StartingPosition::Seated => "seated",
+        StartingPosition::Kneeling => "kneeling",
+        StartingPosition::Standing => "standing",
+        StartingPosition::Mixed => "mixed",
+        StartingPosition::Unknown => "unknown",
     }
+}
 
+pub fn position_from_key(key: &str) -> Option<StartingPosition> {
+    Some(match key {
+        "supine" => StartingPosition::Supine,
+        "prone" => StartingPosition::Prone,
+        "side_lying" => StartingPosition::SideLying,
+        "quadruped" => StartingPosition::Quadruped,
+        "seated" => StartingPosition::Seated,
+        "kneeling" => StartingPosition::Kneeling,
+        "standing" => StartingPosition::Standing,
+        "mixed" => StartingPosition::Mixed,
+        "unknown" => StartingPosition::Unknown,
+        _ => return None,
+    })
+}
+
+impl Catalog {
     pub fn entry(&self, reference: &str) -> Result<&Entry, CatalogError> {
         self.entries
             .iter()
@@ -188,19 +258,11 @@ impl Catalog {
             .ok_or(CatalogError::Stale)
     }
 
-    pub fn detail(&self, reference: &str) -> Result<Detail<'_>, CatalogError> {
-        let entry = self.entry(reference)?;
-        Ok(Detail {
-            card: entry.card(),
-            original: entry.picture(Size::Original),
-            caption: entry
-                .pin
-                .assets
-                .first()
-                .map_or("动作示意图", |asset| asset.caption.as_str()),
-            counting: &entry.counting,
-            guidance: &entry.pin.guidance,
-        })
+    pub fn family_name(&self, key: &str) -> Option<&str> {
+        self.families
+            .iter()
+            .find(|family| family.key == key)
+            .map(|family| family.name.as_str())
     }
 
     pub fn image(&self, key: &str, size: Size) -> Result<&'static [u8], CatalogError> {

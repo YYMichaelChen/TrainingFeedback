@@ -1,3 +1,4 @@
+pub mod library;
 mod root;
 pub mod training;
 
@@ -12,7 +13,7 @@ pub use root::{Candidate, Mode};
 
 const FORMAT: &str = "training-feedback.desktop";
 const FORMAT_VERSION: u32 = 1;
-const SCHEMA: u32 = 1;
+const SCHEMA: u32 = 2;
 
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -87,7 +88,8 @@ fn schema(conn: &Connection) -> rusqlite::Result<()> {
         schema_version INTEGER NOT NULL, root_id TEXT NOT NULL
     ) STRICT;",
     )?;
-    conn.execute_batch(include_str!("training.sql"))
+    conn.execute_batch(include_str!("training.sql"))?;
+    conn.execute_batch(include_str!("library.sql"))
 }
 
 fn initialize(path: &Path) -> RootResult<()> {
@@ -102,7 +104,7 @@ fn initialize(path: &Path) -> RootResult<()> {
     Ok(())
 }
 
-// Schema 1 has no migration path. Reject missing constraints and extra triggers as well as missing tables.
+// Exact schema only: reject missing constraints, extra triggers and missing tables.
 fn definition(conn: &Connection) -> rusqlite::Result<Vec<String>> {
     let mut stmt = conn.prepare("SELECT replace(sql, char(13), '') FROM sqlite_schema WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*' ORDER BY name")?;
     stmt.query_map([], |row| row.get(0))?.collect()

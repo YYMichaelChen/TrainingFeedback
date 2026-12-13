@@ -1,6 +1,6 @@
 # 0.9.0 桌面重构开发计划
 
-**Phase 1–5 已完成。下一步是 Phase 6：动作库。**
+**Phase 1–6 已完成。下一步是 Phase 7：计划。**
 
 [产品规范](../../development-plan.md) · [开发命令与恢复](../../development-workflow.md) · [应用版本与支持范围](../../history/README.md)
 
@@ -15,8 +15,8 @@
 | 已完成 | Phase 3 存储与领域 | 落地新根、数据库初始化、事务、会话状态、处方展开和读写模型，分离应用偏好与训练数据。 |
 | 已完成 | Phase 4 内置资源 | 交付 36 组动作图文映射、构建资源和内容整理记录；区分内置、自定义与冻结资源。 |
 | 已完成 | Phase 5 界面基础 | 实现四入口、中文展示模型、主题与响应式布局；先用真实动作图文贯通资源到页面的路径。 |
-| 下一阶段 | Phase 6 动作库 | 完成图文浏览、搜索筛选、放大阅读、自定义内容与计划选用。 |
-| 待实施 | Phase 7 计划 | 完成草稿、动作组和剂量编辑、排序、执行预览、版本差异与启用。 |
+| 已完成 | Phase 6 动作库 | 完成图文浏览、搜索筛选、放大阅读、自定义内容与计划选用。 |
+| 下一阶段 | Phase 7 计划 | 完成草稿、动作组和剂量编辑、排序、执行预览、版本差异与启用。 |
 | 待实施 | Phase 8 训练 | 完成页内开始、恢复、结果录入、批量确认、撤回、暂停、中止与完成。 |
 | 待实施 | Phase 9 历史与反馈 | 完成历史摘要与详情、首页待反馈、提交、备注审计和冻结指导读取。 |
 | 待实施 | Phase 10 外部交接 | 明确计划和证据合同；完成范围预览、可移植导出、原件保留、校验和导入草稿。 |
@@ -44,16 +44,18 @@
 
 ## 首批桌面接口约定
 
-以下是 Phase 2 起采用的内部 IPC 边界，**动作查询目前仅返回内置内容，不是 AI 文件合同**。命令名用 snake_case，参数统一为 `request` 对象，Serde 字段与 TypeScript 使用 camelCase。Rust 定义响应和错误，前端走单一类型化调用入口。列表不传完整快照、图片字节或数据库行。
+以下是桌面内部 IPC 边界，不是外部文件合同。命令名用 snake_case，参数统一为 `request` 对象，Serde 字段与 TypeScript 使用 camelCase。Rust 定义响应和错误，前端走单一类型化调用入口。列表不传完整快照、图片字节或数据库行。
 
 | 阶段 | 命令与请求字段 | 返回与约束 |
 | --- | --- | --- |
 | Phase 2 | `get_app_info {}` | `{appVersion, platform}`，取自新桌面构建，不读取根，不触发更新请求。作为首条真实 React → Tauri → Rust 往返。 |
 | Phase 3 | `get_root_state {}` | `{state: 'unselected'}` 或 `{state: 'ready', rootToken, displayName}`。无根是正常状态，不隐式建库。 |
 | Phase 3 | `select_root {mode, expectedRootToken}` | `mode` 仅为 `create` 或 `open`。后端调用原生目录选择器；初次选择令牌为 `null`。取消返回 `{outcome: 'cancelled'}`，成功返回 `{outcome: 'selected', root}`，其中 `root` 为就绪状态。按产品规范完成接管后才返回成功。 |
-| Phase 4–Phase 6 | `list_exercises {rootToken, query, area, cursor, limit}` | `{items, nextCursor}`；每项仅含 `exerciseRef, name, primaryAreas, position, thumbnail`。空搜索词表示全部，部位和游标可为 `null`，每页 1–50 条。 |
+| Phase 4–Phase 6 | `list_exercises {rootToken, query, area, cursor, limit, …}` | `{items, nextCursor}`；按名称、别名、部位、体位、动作族、来源和启用状态检索；卡片仅展示名称、主要部位、体位和缩略图。每页 1–50 条。 |
 | Phase 4–Phase 6 | `get_exercise {rootToken, exerciseRef}` | 仅返回指定版本的卡片字段、原图引用、步骤、呼吸、计数、常见错误、停止条件和可选扩展指导。引用过期需重新选择，不按同名动作替换。 |
 | Phase 4 | `get_exercise_image {kind, key, size}` | 仅接受 `bundled` 内置键，按需返回 `thumbnail` 或 `original` 的 PNG 字节，无需用户根。前端通过 `resolveImage` 取得地址并在不再使用时释放。自定义和冻结句柄不进入此接口。 |
+| Phase 5 | `get_preferences {}`、`save_preferences {theme, scalePercent}` | 跟随系统、浅色或深色，缩放跟随系统或 80%–200%。配置独立于训练目录。 |
+| Phase 6 | `get_library_image {rootToken, kind, handle, size}` | 仅在当前根读取受管自定义图和冻结图。原图按指纹去重，与审核原件一并保存在数据库中，不接受客户端提供的磁盘路径。 |
 
 首次 `get_root_state` 只尝试重开独立配置目录中记录的新根，失败保留定位并允许另选。新版仅支持常规回滚日志模式下已正常关闭的库；存在未完成标记、数据库旁文件或需要恢复时拒绝接管，不自动清理。应用偏好与最近根定位分开保存，均不随训练库复制。
 

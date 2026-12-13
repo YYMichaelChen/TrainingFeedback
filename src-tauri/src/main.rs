@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod api;
+mod library_api;
 
 use std::sync::Mutex;
 use tauri::Manager;
@@ -18,8 +19,29 @@ fn main() {
             api::save_preferences,
             api::get_root_state,
             api::select_root,
-            api::list_exercises,
-            api::get_exercise,
+            library_api::list_exercises,
+            library_api::get_exercise,
+            library_api::list_exercise_facets,
+            library_api::save_custom_exercise,
+            library_api::set_exercise_enabled,
+            library_api::list_exercise_versions,
+            library_api::add_exercise_alias,
+            library_api::remove_exercise_alias,
+            library_api::get_library_image,
+            library_api::preview_exercise_action,
+            library_api::request_exercise_action,
+            library_api::review_library_request,
+            library_api::approve_library_request,
+            library_api::apply_library_request,
+            library_api::reject_library_request,
+            library_api::cancel_library_request,
+            library_api::list_library_requests,
+            library_api::get_library_request,
+            library_api::save_exercise_review,
+            library_api::revoke_exercise_review,
+            library_api::list_exercise_reviews,
+            library_api::list_library_audit,
+            library_api::export_library_audit,
             api::get_exercise_image
         ])
         .run(tauri::generate_context!())
