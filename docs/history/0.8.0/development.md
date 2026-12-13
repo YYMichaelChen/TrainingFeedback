@@ -10,17 +10,17 @@ exact obsolete-payload cleanup and explicit relocation. Uninstall keeps data by
 default; interactive deletion covers only the verified locator's current root,
 with confirmation, Windows handle binding and interruption recovery.
 Implementation and actual development checks are in the
-[implementation record](../../releases/0.8.0/implementation.md).
+[implementation record](implementation.md).
 
 Unused historical upgrade and reset writers were retired, with pending/unknown
 states refused unchanged. 36 byte-identical image copies were removed from seed;
 the canonical catalog, hashes and reproducible output remain intact. Hot browse
 and override save improved in synthetic service measurements, while cold decode
 and actual client response remain incomplete. See the
-[slimming and performance evidence](../../releases/0.8.0/slimming-and-performance.md).
+[slimming and performance evidence](slimming-and-performance.md).
 
 The single release-0.8.0 minor scope passed **98/100 unique cases** in 28.37 s;
-the [risk selection](../../releases/0.8.0/release-verification.md) was recorded before
+the [risk selection](release-verification.md) was recorded before
 execution. Ruff, documentation consistency and diff checks passed. Candidate
 preparation has produced the [exact local candidate](local-candidate.md).
 Developer-operated

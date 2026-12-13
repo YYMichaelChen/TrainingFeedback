@@ -1,7 +1,7 @@
 # 0.8.18 计划编辑布局交付记录
 
 日期：2026-10-10（Asia/Shanghai）。用户明确要求“提交推送并release”，承接
-[计划编辑列宽源码跟进](../../designs/plan-interface-scaling.md#2026-10-09-编辑区宽度源码跟进)。
+[计划编辑列宽源码跟进](../designs/plan-interface-scaling.md#2026-10-09-编辑区宽度源码跟进)。
 
 ## 身份与修改
 
@@ -15,7 +15,7 @@
   对比度和可拖动区域，明确组序和动作结束后休息的文案。
 - `pyproject.toml`、`src/training_feedback/__init__.py`：应用补丁版本；
   `src/training_feedback/data/migrations.py` 只扩展 schema 24 的应用实现编号映射。
-- README、文档索引、版本历史、产品规范和[设计](../../releases/0.8.18/design.md)：
+- README、文档索引、版本历史、产品规范和[设计](design.md)：
   当前身份、布局规则和交付证据。
 
 轮换审阅保留的候选记录、schema 23/24 与合同 v4 入口；没有删除历史材料、

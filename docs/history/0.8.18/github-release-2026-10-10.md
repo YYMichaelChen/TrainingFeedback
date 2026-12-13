@@ -4,7 +4,7 @@
 [v0.8.18](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.18)
 已公开并设为 latest，包含紧凑列宽、表内横向滚动、明显的水平滚动条、
 自动换行按钮和计划编辑字段文案。修改文件见[开发记录](development.md)，
-需求与边界见[设计](../../releases/0.8.18/design.md)。
+需求与边界见[设计](design.md)。
 
 ## 分发身份
 

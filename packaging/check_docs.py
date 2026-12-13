@@ -34,7 +34,9 @@ def _git_markdown_files() -> list[Path]:
         text=True,
         encoding="utf-8",
     )
-    return sorted(ROOT / line for line in result.stdout.splitlines() if line)
+    # Git also lists old index paths during an unstaged move. Check the working tree.
+    paths = (ROOT / line for line in result.stdout.splitlines() if line)
+    return sorted(path for path in paths if path.is_file())
 
 
 def _slug(value: str) -> str:
@@ -153,18 +155,30 @@ def check_identities() -> list[str]:
     catalog = json.loads(
         (ROOT / "src/training_feedback/catalog/catalog-manifest.json").read_text(encoding="utf-8")
     )["catalog_version"]
+    desktop = ROOT / "src-tauri"
+    app = tomllib.loads((desktop / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
+    storage = (desktop / "src/storage/mod.rs").read_text(encoding="utf-8")
+    root_format = re.search(r'const FORMAT: &str = "([^"]+)";', storage)
+    layout = re.search(r"const FORMAT_VERSION: u32 = (\d+);", storage)
+    db = re.search(r"const SCHEMA: u32 = (\d+);", storage)
+    content = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf-8"))["version"]
+    index = (ROOT / "docs/history/README.md").read_text(encoding="utf-8")
+    latest = next((line for line in index.splitlines() if line.startswith("| Phase ")), "")
+    if not (root_format and layout and db):
+        errors.append("missing desktop storage identity constants")
+    else:
+        claims = (
+            f"| `{app}` |",
+            f"`{root_format[1]}`，格式 `{layout[1]}`",
+            f"[仅 `{db[1]}`]",
+            f"动作内容 `{content}`",
+        )
+        for claim in claims:
+            if claim not in latest:
+                errors.append(f"desktop support row missing identity claim {claim}")
+
     expected_lines = {
-        ROOT / "README.md": (
-            f"- Application: `{version}`",
-            f"- Database schema: `{schema}`",
-        ),
-        ROOT / "docs/README.md": (
-            f"- Current application: `{version}`",
-            f"- Current database schema: `{schema}`",
-            f"- Current plan/evidence contract: `{plan_contract}`",
-            f"- Current catalog: `{catalog}`",
-        ),
-        ROOT / "docs/history/README.md": (
+        ROOT / "docs/history/legacy.md": (
             f"- Application: **{version}**",
             f"- Database schema: **{schema}**",
             f"- Catalog: **{catalog}**",

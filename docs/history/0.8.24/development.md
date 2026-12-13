@@ -2,7 +2,7 @@
 
 日期：2026-10-20（Asia/Shanghai）。事件：开发更新与应用补丁版本升级；用户授权开发完成后
 只提交并推送一次，明确暂不创建 GitHub Release。本期按
-[全项目审视与版本安排](../../designs/project-review-roadmap-2026-10.md)处理计划编辑体验
+[全项目审视与版本安排](../designs/project-review-roadmap-2026-10.md)处理计划编辑体验
 与职责整理，没有构建安装包。
 
 ## 实现及身份

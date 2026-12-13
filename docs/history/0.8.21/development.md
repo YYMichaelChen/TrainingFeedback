@@ -1,7 +1,7 @@
 # 0.8.21 开发记录
 
 日期：2026-10-18（Asia/Shanghai）。事件：开发更新与应用／schema／合同版本升级。
-源码阶段按[左右交替设计](../../designs/alternating-side-prescriptions.md)实施，
+源码阶段按[左右交替设计](../designs/alternating-side-prescriptions.md)实施，
 同时保留工作区原有的未发布问题提示修复。该阶段未构建、提交或发布安装包；用户随后
 授权的构建分发见文末跟进及[发布记录](github-release-2026-10-18.md)。
 

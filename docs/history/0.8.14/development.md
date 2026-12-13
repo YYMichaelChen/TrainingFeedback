@@ -11,7 +11,7 @@
   不新增或改变数据库迁移。
 - Catalog：`070-illustrated-3`；plan/evidence contract：`4`，均无修改。
 - 当前身份与设计路由：`README.md`、`docs/README.md`、`docs/history/README.md`、
-  `docs/releases/0.8.14/design.md` 和 `docs/designs/plan-interface-scaling.md`。
+  `docs/history/0.8.14/design.md` 和 `docs/history/designs/plan-interface-scaling.md`。
 - 产品规范 §12.12 同步共享相对单位断点和完整图注，不继续保留与源码冲突的旧表述。
 
 版本轮换盘点既有版本文档、schema 23/24 入口、v2/v3/v4 合同及本地规划归档。

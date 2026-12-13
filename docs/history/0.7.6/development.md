@@ -22,7 +22,7 @@ application behavior, schema, bundled catalog content or wire contracts.
   pytest accounting, installed acceptance, content-review gates, version
   history, and local Planscope execution context to their authoritative files.
 - Moved the former 0.7.3 tracked history and local planning records to the
-  ignored local `docs/archive/0.7.3/` holding area as the three-version window
+  ignored local “docs/archive/0.7.3/” holding area as the three-version window
   rotated. Their Git history remains intact.
 - Kept the 0.7.7 new-root directory creation change deferred; opening an
   existing valid root remains a direct selection.

@@ -16,7 +16,7 @@ agent仅只读检查明确合成路径的Windows ACL：A、B和
 均为 `BUILTIN\Administrators`，当前执行账号所有者是个人用户SID，二者不一致。
 没有读取locator内容、训练数据库或修改ACL。无法仅据此断言开发者PowerShell
 是否提权；该组所有权可能与创建环境有关。此拒绝符合现有
-[归属规则](../../releases/0.8.0/uninstall-design.md)，不是放宽删除边界的理由。
+[归属规则](uninstall-design.md)，不是放宽删除边界的理由。
 
 ## 修复
 

@@ -1,36 +1,15 @@
-# Packaged Acceptance Runbook
+# 安装包与独立验收
 
-当前长期个人使用阶段遵循
-[产品规范第 9.1 节](development-plan.md#91-release-and-follow-up-boundaries)。
-本手册不能因为制作安装包、更新版本、个人使用或收尾而增加测试：
-自动验证仅针对具体启动失败风险，每次更新最多 3 项、通常 0～1 项；
-无此风险为 0 项，人工测试默认 0 项。旧批量本机验收要求已取消。
-安装包及后续更新默认通过本仓库 GitHub Releases 分发。上传 Release 不增加测试，
-不自动声明正式兼容支持；说明中记录版本、SHA-256、签名状态和构建来源。
-供 0.8.1 及后续版本自动发现的 Release 必须是稳定发布，tag 为
-`v<MAJOR>.<MINOR>.<PATCH>`，并且只附带一个同版本
-`TrainingFeedback-<version>-Setup.exe`。发布后读取公共 latest-Release 响应，
-核对 tag、资产名、大小、GitHub digest 和下载地址；此身份检查不认证客户端行为。
+桌面重构尚无安装候选。以下是交付边界，不是构建授权；不执行旧客户端的打包脚本。软件验证一律遵守[产品规范 §9.1](development-plan.md#91-release-and-follow-up-boundaries)。
 
-## 1. Build and identify a candidate
+## 候选与分发
 
-Only build when requested or included in the agreed deliverable. Follow the
-[development workflow](development-workflow.md) for source identity and the
-[test instructions](../tests/README.md) for the unchanged startup-only cap.
+1. 按[开发流程](development-workflow.md)确认授权、源码提交和工作树状态，记录应用、根格式、数据库、内容、计划和证据合同版本。含未提交改动的构建仅作预览。
+2. 保存候选、构建清单、文件名、大小、SHA-256、实际签名状态和已知限制。安装目录与数据隔离，构建不授权安装、迁移、删除或发现个人数据。
+3. 获授权后向匹配版本的 GitHub Release 上传已识别的安装包和说明。发布后核对公共响应中的标签、资产、大小、指纹和下载地址。发布不等于正式支持或安装验收。
+4. 旧客户端只识别稳定标签 `v<MAJOR>.<MINOR>.<PATCH>` 下唯一的 `TrainingFeedback-<version>-Setup.exe`。桌面安装身份、签名和更新交接须先按阶段计划确定，不能因此直接覆盖旧安装。
 
-Use the pinned toolchain and PowerShell 7. The build command, when needed, is
-`pwsh -File packaging/build.ps1 -Installer`, with `-ISCC` for a non-default
-Inno Setup compiler. Preserve the generated payload, installer and adjacent
-manifests; identify the source revision/snapshot and application/schema/catalog/
-contract versions. A dirty source snapshot is an informal preview, not a claim
-of complete installed acceptance. Review relevant startup packaging risks only.
-
-Program files stay separate from data. Building does not authorize installation,
-root migration, deletion or discovery of personal data. Any allowed code-level
-root check uses isolated synthetic inputs and an isolated locator. Never use
-personal roots for fault injection or synthetic training.
-
-## 2. Local installed acceptance
+## 本机验收
 
 ### 当前最小观察
 
@@ -60,33 +39,11 @@ personal roots for fault injection or synthetic training.
 更换候选不触发批量重测。原安装、卸载、训练、故障、性能等完整矩阵已退出
 当前本机交付门槛；历史材料只供追溯，不是待办。
 
-## 3. Formal public-support preparation — explicit declaration only
+## 公开支持准备（未启用）
 
-Uploading the identified personal-use installer to GitHub Releases is authorized
-and does not invoke this section. The following scenarios are dormant reference
-material for a future formal compatibility or wider public-support commitment,
-not current work or personal-use prerequisites. Such a declaration must first
-settle its scope and any change to verification policy with the user.
+只有用户明确声明正式兼容或扩大公开支持，且另行确定验证范围与政策后，才讨论下表。下面是独立 Windows 操作员的参考，不是本机开发任务。须使用无源码、无构建环境的独立 Windows x64 普通账户，隔离定位与合成根。首个正式版没有前序正式版；后续仅按明确选定的实际构建、清单和副本比对，保留未打开的原件。不得用重建的同名程序替代原二进制。
 
-Do not start independent acceptance without that declaration. Apply the formal
-compatibility boundary from the product release policy. The local gate must
-first identify the exact candidate. When predecessor endpoints are in scope,
-prepare isolated
-synthetic roots from their **actual** programs and manifests named by the
-current version index. Preserve unopened originals, closed transfer copies,
-logical facts, original text/unknown fields,
-resource hashes and database hashes. A tag rebuilt later is a different binary
-identity. Include one expired root for unchanged refusal and a future-schema
-root; arbitrary intermediate schemas are not upgrade promises.
-
-Transfer only identified programs/installers/manifests, synthetic fixture copies,
-baseline descriptions/hashes, operator instructions and evidence forms. Use an
-independent Windows x64 VM or machine with an ordinary non-administrator account,
-without Python, Conda, source checkout or access to the build environment. A new
-account on the build machine is insufficient. Isolate its locator and close apps
-before copying roots. Never test an old binary on the sole upgraded copy.
-
-## 4. Independent public-support acceptance — explicit declaration only
+### 独立环境证据格式
 
 Execute the following against the exact candidate with actual UI interaction.
 Each row needs input baseline, operations, expected/observed result, logical and

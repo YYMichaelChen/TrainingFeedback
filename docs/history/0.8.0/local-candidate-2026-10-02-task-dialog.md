@@ -4,7 +4,7 @@
 Inno维护的TaskDialog，默认仅卸载并保留数据；有效当前根的删除为独立明确操作，
 再次确认默认“否”，拒绝直接取消。归属拒绝时只显示仅卸载和取消。
 手动窗口、安装/取消/删除和客户端检查全部not run，不把编译当作尺寸通过。
-下一步按 [中文重试步骤](../../releases/0.8.0/uninstall-task-dialog-recheck.md) 仅检查显示与取消。
+下一步按 [中文重试步骤](uninstall-task-dialog-recheck.md) 仅检查显示与取消。
 
 ## 精确身份与实际验证
 

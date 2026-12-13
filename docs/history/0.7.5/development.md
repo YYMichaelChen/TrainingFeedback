@@ -5,7 +5,7 @@
 This version rotates the supported window to application 0.7.5 and schema 23.
 The accepted reset and authoring behavior remains defined by the
 [historical reset design](reset-design.md) and the current
-[plan authoring specification](../../development-plan.md#1211-plan-authoring-and-identity).
+[plan authoring specification](https://github.com/YYMichaelChen/TrainingFeedback/blob/3ba80388800b158e49aea72045293f58626b7421/docs/development-plan.md#1211-plan-authoring-and-identity).
 
 ## Implemented
 

@@ -4,7 +4,7 @@
 [v0.8.20](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.20)
 已公开并设为 latest，包含添加动作与保存计划分离，以及先另存后自行编辑的计划文件
 模板。实现及实际验证见[开发记录](development.md)，范围见
-[版本设计](../../releases/0.8.20/design.md)。
+[版本设计](design.md)。
 
 ## 分发身份
 

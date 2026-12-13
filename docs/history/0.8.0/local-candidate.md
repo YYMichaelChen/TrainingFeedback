@@ -51,7 +51,7 @@ The complete payload is required; the EXE alone is not a portable application.
 The single `release-0.8.0` minor scope passed **98 unique cases out of a 100 cap**
 in 28.37 s. After the directory-handle sharing fix, its affected 28 existing cases
 passed again in 2.48 s under the same scope (still 98 unique). Unaffected earlier
-checks are explicitly reused. [Risk selection and expanded nodes](../../releases/0.8.0/release-verification.md)
+checks are explicitly reused. [Risk selection and expanded nodes](release-verification.md)
 were recorded before first execution. No GUI clicks/keys were automated.
 
 Ruff, documentation consistency, diff checks and Planscope doctor passed.
@@ -70,7 +70,7 @@ combine these two inventories into a misleading installer-slimming claim.
 Service measurements show the large synthetic library hot browse p95 improved
 853.58→117.80 ms and save 101.96→43.90 ms. Cold decode remains 853.28 ms, its
 30% improvement target is unmet; no client 200 ms pause certificate is claimed.
-See [measurement evidence](../../releases/0.8.0/slimming-and-performance.md).
+See [measurement evidence](slimming-and-performance.md).
 
 ## Open acceptance
 
@@ -83,7 +83,7 @@ See [measurement evidence](../../releases/0.8.0/slimming-and-performance.md).
 | Public independent-machine acceptance | not run; no public request |
 | Expert review, personal transition and W4 | not established |
 
-The developer must follow [manual acceptance](../../releases/0.8.0/manual-acceptance.md)
+The developer must follow [manual acceptance](manual-acceptance.md)
 with isolated profiles and synthetic roots. Record actual observations against
 these exact hashes. Remaining response/cold-decode work and manual gates keep
 Planscope v0.8.0 active; no completed-release claim or closeout is made.

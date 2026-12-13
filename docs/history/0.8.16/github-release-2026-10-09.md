@@ -3,7 +3,7 @@
 用户于 2026-10-09（Asia/Shanghai）明确要求提交推送并 release。稳定
 [v0.8.16](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.16)
 已公开并设为 latest，包含完整训练按钮宽度、居中图库文字和均分图库列宽。
-修改文件和规则见[设计](../../releases/0.8.16/design.md)、[开发记录](development.md)
+修改文件和规则见[设计](design.md)、[开发记录](development.md)
 与[源码记录](../0.8.15/layout-follow-up-2026-10-09.md)。
 
 ## 分发身份

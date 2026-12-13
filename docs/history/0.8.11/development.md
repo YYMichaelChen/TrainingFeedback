@@ -7,8 +7,8 @@
   plan/evidence contract：`4`。
 - 事件：用户授权的开发更新及应用版本轮换；源码开发完成后，用户于同日追加授权
   提交、推送、构建安装包和 GitHub Release 分发。
-- 依据：[确认的阅读设计](../../designs/exercise-reading-redesign.md)与
-  [本版本设计](../../releases/0.8.11/design.md)。
+- 依据：[确认的阅读设计](../designs/exercise-reading-redesign.md)与
+  [本版本设计](design.md)。
 - 初次源码开发交付没有构建或分发。追加交付沿用同一验证范围；
   没有正式发布声明或个人数据状态变更。
 
@@ -23,8 +23,8 @@
 | `src/training_feedback/data/migrations.py` | 已实现 schema/application 映射延伸到 0.8.11；没有迁移步骤、schema 或支持政策变化 |
 | `README.md`、`docs/README.md`、`docs/history/README.md` | 当前开发身份及文档路由；保留 v0.8.10 分发身份 |
 | `docs/development-plan.md` | §12.12 归入已实现阅读行为及既有数据/服务边界 |
-| `docs/designs/exercise-reading-redesign.md` | 保留已有确认方案并关联实施版本，区分原落档授权与后续开发授权 |
-| `docs/releases/0.8.11/design.md`、本文 | 本次范围、启动风险、实际验证及证据限制 |
+| `docs/history/designs/exercise-reading-redesign.md` | 保留已有确认方案并关联实施版本，区分原落档授权与后续开发授权 |
+| `docs/history/0.8.11/design.md`、本文 | 本次范围、启动风险、实际验证及证据限制 |
 | `packaging/build.ps1`、`packaging/build_catalog.py` | 打包时仅比较目录资源清单、大小与哈希；保留原完整目录检查入口但不自动执行 |
 
 指导保留字段原文、换行、步骤顺序与编号；安全字段默认展开，空字段显示

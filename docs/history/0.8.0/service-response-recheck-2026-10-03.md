@@ -20,8 +20,8 @@ Python3.12.14、Windows11 build26200、PySide6 6.11.2环境及工具hash与9月3
 
 ## 同口径结果
 
-单位毫秒；原优化前基线见 [基线](../../releases/0.8.0/baseline.md)，
-9月30日首次优化结果见 [优化记录](../../releases/0.8.0/slimming-and-performance.md)。
+单位毫秒；原优化前基线见 [基线](baseline.md)，
+9月30日首次优化结果见 [优化记录](slimming-and-performance.md)。
 “较慢情况”是20样本中的p95，不是最长UI无反馈停顿。
 
 | 数据集 / 操作 | 优化前p95 | 9月30日优化后p95 | 本轮p50 / p95 |

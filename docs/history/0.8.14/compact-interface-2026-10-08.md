@@ -8,8 +8,8 @@
 
 ## 实现与改动文件
 
-产品规则由[产品规范 §4.1.1](../../development-plan.md#411-plan-editor-sizing-and-interface-scale)
-拥有；原生实现映射由[界面设计](../../designs/plan-interface-scaling.md)路由。
+产品规则由[产品规范 §4.1.1](https://github.com/YYMichaelChen/TrainingFeedback/blob/3ba80388800b158e49aea72045293f58626b7421/docs/development-plan.md#411-plan-editor-sizing-and-interface-scale)
+拥有；原生实现映射由[界面设计](../designs/plan-interface-scaling.md)路由。
 
 - `src/training_feedback/ui/sizing.py`：正文基准从约 16 降为 14 逻辑像素，
   Qt 处理系统 DPI，保留本机 80%–200% 自定义字号偏好。澄清后删除第一轮的
@@ -31,7 +31,7 @@
 - `group_training_page.py`：结果、实做、保存及训练结束操作栏使用自然按钮宽度
   并自动换行。
 - `settings_page.py`：内容限宽、数据目录按钮紧凑排列，说明新的分辨率基准。
-- `docs/development-plan.md`、`docs/designs/plan-interface-scaling.md`、
+- `docs/development-plan.md`、`docs/history/designs/plan-interface-scaling.md`、
   `docs/README.md`、`docs/history/README.md` 和本记录：同步规则、实现与证据路由。
 
 ## 实际验证

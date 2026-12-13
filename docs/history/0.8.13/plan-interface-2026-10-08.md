@@ -5,8 +5,8 @@
 
 应用仍为 `0.8.13`，数据库 schema `24`、catalog `070-illustrated-3`、
 plan/evidence contract `4` 不变。没有数据库迁移、外部合同修改、目录内容修改
-或个人数据转移。[设计映射](../../designs/plan-interface-scaling.md)和
-[产品规则](../../development-plan.md#411-plan-editor-sizing-and-interface-scale)承接规格。
+或个人数据转移。[设计映射](../designs/plan-interface-scaling.md)和
+[产品规则](https://github.com/YYMichaelChen/TrainingFeedback/blob/3ba80388800b158e49aea72045293f58626b7421/docs/development-plan.md#411-plan-editor-sizing-and-interface-scale)承接规格。
 
 ## 改动文件
 

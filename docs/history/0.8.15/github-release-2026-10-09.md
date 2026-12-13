@@ -3,7 +3,7 @@
 用户于 2026-10-09（Asia/Shanghai）明确要求“提交推送并release”。
 稳定 [v0.8.15](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.15)
 已公开并设为 latest，包含 4K 上默认 2560×1440 窗口、紧凑字号、响应页面结构
-与独立动作框；[设计](../../releases/0.8.15/design.md)和
+与独立动作框；[设计](design.md)和
 [开发记录](development.md)说明改动文件与证据。
 
 ## 分发身份

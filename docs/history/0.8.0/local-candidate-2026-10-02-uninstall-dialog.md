@@ -3,7 +3,7 @@
 本包修复 [开发者截图暴露的窗口与说明问题](uninstall-dialog-fix-2026-10-02.md)。
 新包未实际安装或操作客户端，手动验收全部not run。原路径修复候选的创建、重启、
 重装、搬迁和卸载存在检查保留在 [原证据](local-candidate-2026-10-02-path-fix.md)，
-不转移认证新构建。下一步只做 [安装、查看和取消重试](../../releases/0.8.0/uninstall-dialog-recheck.md)。
+不转移认证新构建。下一步只做 [安装、查看和取消重试](uninstall-dialog-recheck.md)。
 
 ## 精确身份
 

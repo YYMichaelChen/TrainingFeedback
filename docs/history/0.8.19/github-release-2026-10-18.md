@@ -4,7 +4,7 @@
 [v0.8.19](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.19)
 已公开并设为 latest，包含未完成计划草稿、严格计划文件预览导入、中文问题定位和 Qt
 中文资源，也携带先前未提交的计划编辑和中文报错改动。修改及验证详见
-[开发记录](development.md)，要求见[版本设计](../../releases/0.8.19/design.md)。
+[开发记录](development.md)，要求见[版本设计](design.md)。
 
 ## 分发身份
 

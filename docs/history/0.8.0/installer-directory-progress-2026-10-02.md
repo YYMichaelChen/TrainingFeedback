@@ -46,7 +46,7 @@ PyInstaller6.22.2/hooks2026.7/Inno6.7.3。静态审计核对全部路径、长�
 不能因为Python源码没改而宣称新二进制已安装通过。旧候选实测保留历史。
 
 当前交付位置为`dist/installer/TrainingFeedback-0.8.0-Setup.exe`，替换同名旧包。
-按 [目录页等待复测](../../releases/0.8.0/installer-directory-progress-recheck.md)
+按 [目录页等待复测](installer-directory-progress-recheck.md)
 由开发者检查新进度、错误返回、同路径安装及合成文件保留。实际显示、消息响应
 与耗时改善全部not run；不声明几秒等待已消失。未签名本地候选不建立正式/公开
 发布、个人使用、内容审核或W4资格。Planscope保持v0.8.0/P5/T-014。
@@ -74,7 +74,7 @@ git diff --check通过，Planscope sync/doctor为0错误/0警告。未运行复�
 时间测量，不扩展结论。复测由开发者操作，代理只核对记录，没有自动客户端检查。
 
 二次确认选择No取消、数据正在使用时拒绝删除仍not run，改用
-[全新合成根的两项补验](../../releases/0.8.0/uninstall-cancel-and-in-use-recheck.md)。
+[全新合成根的两项补验](uninstall-cancel-and-in-use-recheck.md)。
 408df076旧候选的删除范围/重装通过仍是历史证据，不转成49de95af的新包通过。
 应用/schema/catalog/contract身份和构建产物不变；本次仅补记证据和准备清单，
 不重新构建或重复pytest。Planscope保持v0.8.0/P5/T-014，响应验收等缺项仍开放。

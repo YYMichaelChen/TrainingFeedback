@@ -3,7 +3,7 @@
 用户于 2026-10-09（Asia/Shanghai）明确要求提交推送并 release。稳定
 [v0.8.17](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.17)
 已公开并设为 latest，包含计划拖动排序修复、默认右侧编辑及按需指导加载。
-修改文件与规则见[设计](../../releases/0.8.17/design.md)、[开发记录](development.md)
+修改文件与规则见[设计](design.md)、[开发记录](development.md)
 和[源码跟进](../0.8.16/plan-editor-follow-up-2026-10-09.md)。
 
 ## 分发身份

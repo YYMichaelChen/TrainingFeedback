@@ -13,7 +13,7 @@
 - `src/training_feedback/data/migrations.py`：仅扩展 schema 24 应用实现版本映射，
   不新增迁移或修改不支持/未来根拒绝规则。
 - `README.md`、`docs/README.md`、`docs/history/README.md`：身份与交付路由。
-- `docs/development-plan.md`、源码记录、本记录及[发布设计](../../releases/0.8.16/design.md)：
+- `docs/development-plan.md`、源码记录、本记录及[发布设计](design.md)：
   产品规则、实现及候选证据；旧候选身份保持不变。
 
 版本轮换审阅当前文档路由、保留版本与 schema 23/24、合同 v4 入口；仍被引用的

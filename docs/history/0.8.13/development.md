@@ -2,7 +2,7 @@
 
 日期：2026-10-08（Asia/Shanghai）。本次用户授权修复数字转换报错、取消训练日
 交互及更正动作详情内容。应用 `0.8.13`、schema `24`、目录 `070-illustrated-3`、
-plan/evidence contract `4`。[设计范围](../../releases/0.8.13/design.md)与
+plan/evidence contract `4`。[设计范围](design.md)与
 [产品规范](../../development-plan.md)承接持久规则。
 
 ## 改动文件

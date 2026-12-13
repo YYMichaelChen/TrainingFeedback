@@ -5,7 +5,7 @@ Inno维护的TaskDialog布局。首项仅卸载保留数据，删除是独立操
 拒绝直接取消，预检不通过时只提供仅卸载和取消。删除归属和范围不变。
 构建时窗口、安装、取消、删除及客户端手动检查全部not run，后续结果见本文追加
 记录，不能凭编译宣称尺寸通过。
-下一步执行 [显示与取消重试](../../releases/0.8.0/uninstall-task-dialog-recheck.md)。
+下一步执行 [显示与取消重试](uninstall-task-dialog-recheck.md)。
 
 | 项目 | 精确值 |
 | --- | --- |
@@ -118,7 +118,7 @@ PowerShell启动、查看设置中的当前路径、打开已有A确认臀桥A�
 结合本候选的两次文件比较结果，默认保留数据卸载、同包重装及恢复使用这一组
 检查通过；M04的删除二次确认拒绝、M05明确删除与M06使用中拒绝仍not run。
 
-下一步按 [新的删除验收清单](../../releases/0.8.0/uninstall-delete-acceptance.md)
+下一步按 [新的删除验收清单](uninstall-delete-acceptance.md)
 先确认普通权限环境，在新的隔离配置和合成根中验删除相关分支。原A/B和原
 locator保留，不改变其ACL、不作为删除目标。新清单只是准备材料，尚未执行。
 本轮仅文档与Planscope变更，不改代码、候选、应用/schema/catalog/contract身份。
@@ -183,7 +183,7 @@ locator指向该确切根，而非“待删除数据 D”。未打开SQLite数�
 说明权限提升时环境可能重建。这只是核对卸载进程配置的排查方向，尚未认证本次
 提升或配置丢失；没有读取真实默认locator或任何旧数据库。
 
-下一步按 [只读预检诊断](../../releases/0.8.0/uninstall-preflight-diagnostic.md)
+下一步按 [只读预检诊断](uninstall-preflight-diagnostic.md)
 由开发者在同一普通PowerShell取消卸载后运行相同EXE的内部probe，取得退出码
 和READY/REFUSED结果。命令在启动前绑定并核对这套隔离配置与实际D，日志只写
 D外；不执行commit或删数据。删除清单第4～7步暂停，不改ACL或重复建根。
@@ -208,7 +208,7 @@ ufPowerUserInstalled与ufAdminInstallMode为False。完整dat SHA-256仍为
 不能声称已经证明其选中了其它根。此前清单只核对新数据的普通权限、借用程序
 乙，却未排除旧安装的管理员标记；现修正这处验收准备遗漏。
 
-下一步 [保留数据重置程序安装](../../releases/0.8.0/uninstall-install-context-reset.md)：
+下一步 [保留数据重置程序安装](uninstall-install-context-reset.md)：
 开发者记录原A/B、原配置、新D/locator及根外文件校验值，以KEEPDATA仅卸载
 程序乙，确认旧EXE/dat消失和数据未变，再由同一普通PowerShell安装同一候选。
 取消自动启动，检查新权限标记为False，再仅查看卸载入口并取消。全部手动步骤
@@ -257,7 +257,7 @@ git diff --check通过，Planscope sync/doctor为0错误/0警告。未运行续�
 整个删除场景不记pass，删除后重装也not run。
 
 当前暂停旧删除清单，由开发者按
-[删除后核对与重装](../../releases/0.8.0/uninstall-unexpected-removal-check.md)
+[删除后核对与重装](uninstall-unexpected-removal-check.md)
 保留原PowerShell和ProtectedBefore，不覆盖基线。只读核对原A/B、原配置及
 新父目录中的根外文件，成功后同一普通权限窗口重装同一候选，并在数据目录
 选择中只取消，确认不会重建D/locator和根外文件未变。此续验尚未运行；取消

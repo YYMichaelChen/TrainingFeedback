@@ -7,7 +7,7 @@
   plan/evidence contract：`4`。
 - 用户明确授权提交、推送、新版安装包和 GitHub Release 分发。
 - 实现依据：[2026-10-06 源码修复记录](../0.8.11/updater-follow-up-2026-10-06.md)
-  与 [0.8.12 交付设计](../../releases/0.8.12/design.md)。
+  与 [0.8.12 交付设计](design.md)。
 
 ## 改动与版本轮换
 
@@ -21,7 +21,7 @@
 | `README.md`、`docs/README.md`、`docs/history/README.md` | 当前版本、分发和证据路由 |
 | `docs/development-plan.md` | §9.1 明确外部退出和精确进程边界 |
 | `docs/history/0.8.11/updater-follow-up-2026-10-06.md` | 保留原源码交付事实并关联追加授权 |
-| `docs/releases/0.8.12/design.md`、本文及本版本候选/分发证据 | 交付范围、构建身份、实际结果及限制 |
+| `docs/history/0.8.12/design.md`、本文及本版本候选/分发证据 | 交付范围、构建身份、实际结果及限制 |
 
 启动器只在安装包已通过大小及 SHA-256 校验后安排；就绪前不请求退出。
 只持有当前应用的等待/结束句柄，不通过程序名或 PID 重新选进程。超时结束

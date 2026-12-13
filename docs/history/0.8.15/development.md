@@ -7,13 +7,13 @@
 
 应用 `0.8.15`；schema `24`、catalog `070-illustrated-3`、contract `4` 不变。
 源码改动文件和最终窗口/字号规则在上述源码记录与
-[发布设计](../../releases/0.8.15/design.md)中列明。本次额外更新：
+[发布设计](design.md)中列明。本次额外更新：
 
 - `pyproject.toml`、`src/training_feedback/__init__.py`：应用版本。
 - `src/training_feedback/data/migrations.py`：仅扩展 schema 24 的应用实现版本
   映射，不新增迁移、不改变拒绝未来或不支持根的边界。
 - `README.md`、`docs/README.md`、`docs/history/README.md`：当前身份及路由。
-- `docs/releases/0.8.15/design.md`、本记录：发布设计及候选/分发证据。
+- `docs/history/0.8.15/design.md`、本记录：发布设计及候选/分发证据。
 - 原界面设计与源码记录追加承接版本路由，旧安装包证据保持原样。
 
 版本轮换审阅当前文档路由、已引用历史版本材料、schema 23/24 与 v4 合同；

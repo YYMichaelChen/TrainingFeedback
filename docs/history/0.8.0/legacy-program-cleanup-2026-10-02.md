@@ -38,7 +38,7 @@ SHA-256 仍是 `8b5fd69ac7babe7da6ebbf9a5eea2e3926e779b93d6bdf5ee52b655b2cb59575
 
 已打开的安装器可能缓存清理前的旧目录，开发者需点击 `Cancel` 退出，再从
 `dist/installer/TrainingFeedback-0.8.0-Setup.exe` 重新打开，按
-[中文步骤](../../releases/0.8.0/manual-acceptance.md) 安装到新的空程序目录。
+[中文步骤](manual-acceptance.md) 安装到新的空程序目录。
 不再要求用户自己卸载已清理的两份旧程序。
 
 本次未修改代码或候选，无新增 pytest 执行，原 release-0.8.0 minor scope

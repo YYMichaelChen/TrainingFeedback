@@ -2,7 +2,7 @@
 
 日期：2026-10-20（Asia/Shanghai）。事件：开发更新、应用补丁版本升级和用户明确授权的
 GitHub Release 分发。本期按
-[全项目审视与版本安排](../../designs/project-review-roadmap-2026-10.md)完成长期读取效率
+[全项目审视与版本安排](../designs/project-review-roadmap-2026-10.md)完成长期读取效率
 与维护配置，不扩展正式兼容支持、外部内容审核、W4 或个人数据转移结论。
 
 ## 实现及身份
