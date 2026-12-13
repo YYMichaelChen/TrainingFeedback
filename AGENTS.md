@@ -1,7 +1,7 @@
 # Project Agent Rules
 
 TrainingFeedback targets Tauri 2, React/TypeScript and Rust on this rebuild branch.
-Read `docs/development-plan.md` (0.9.0 rules), `docs/releases/0.9.0/design.md`
+Read `docs/development-plan.md` (0.9.0 rules), `docs/history/0.9.0/design.md`
 and `docs/development-workflow.md` before implementation. PySide6 paths below
 refer only to the retained 0.8.25 baseline. `Exercises@home` is reference only.
 
@@ -62,9 +62,9 @@ are historical context and never override tracked requirements.
 
 ## Engineering boundaries
 
-- `src/training_feedback/domain/` contains pure rules; `application/` owns use
-  cases; `data/` owns SQLite and root lifecycle; `ui/` owns PySide6. Startup is
-  `main.py` → `bootstrap.py` → `app.py` → `ui/main_window.py`.
+- `src-tauri/src/` owns the desktop entry, commands, application coordination,
+  pure prescription/session rules and `storage/` SQL. `web/src/` owns React
+  presentation and typed IPC. The old Python sources are historical only.
 - Deliberate development exercises, guidance and illustrations belong in owned
   source and the built-in catalog before a development root is retired. Only
   the user can authorize the personal-data transition.

@@ -82,7 +82,7 @@ plan/evidence contract `5`、catalog `070-illustrated-3`；精确候选和分发
 | --- | --- | --- |
 | 5／P2：历史摘要读取 | [会话仓储](../../../src/training_feedback/data/group_session_repository.py)列历史逐条加载完整记录；[训练主页](../../../src/training_feedback/ui/group_session_page.py)判断反馈时再次遍历历史 | 列表查询摘要，选中后读详情；反馈资格避免重复构造全部会话。明确分页／延迟加载后的选择保持，历史原文、冻结解释及导出完整性保持原样；不宣称未经测量的速度改善 |
 | 13／P3：重复启动检查 | [组合根](../../../src/training_feedback/app.py)与[数据根打开](../../../src/training_feedback/data/data_root.py)重复检查同一根 | 梳理单一打开协调入口，减少重复扫描；不得简单缓存“已检查”而忽略检查到写入间的变化。未来／不支持根仍在写入前拒绝，迁移及资源释放有明确边界 |
-| 14／P3：打包资源声明 | [setuptools 配置](../../../pyproject.toml)缺少必需 `.ico` 声明；[PyInstaller 配置](../../../packaging/training_feedback.spec)已显式包含 | 补齐通用 Python 包资源声明，核对与运行加载路径一致；不把该静态发现写成已发布 Setup 缺图标，不扩展正式安装支持平台 |
+| 14／P3：打包资源声明 | [setuptools 配置](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/pyproject.toml)缺少必需 `.ico` 声明；[PyInstaller 配置](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/packaging/training_feedback.spec)已显式包含 | 补齐通用 Python 包资源声明，核对与运行加载路径一致；不把该静态发现写成已发布 Setup 缺图标，不扩展正式安装支持平台 |
 | 15／P3：现行测试限制 | [预算插件](../../../tests/budget_plugin.py)仍有历史 30／50／100／300 容量，[测试说明](../../../tests/README.md)明确当前限制尚非硬拦截 | 为当前更新提供最多 3 项及显式节点选择的硬保护，不把 3 项变成必跑。保留历史账本、scope 和重跑事实；脚本场景及“仅启动风险”仍须人工计入，插件不能被宣称能自动证明全部政策合规 |
 | 16／P3：规范内部一致性 | [产品规范](../../development-plan.md)§12.11 同时残留 version-1 编辑文档与当前格式 2 的表述 | 修正当前规范中的旧身份并梳理入口路由，历史版本的真实旧值保留；不批量改写历史证据或按版本安排删除旧根／资料 |
 

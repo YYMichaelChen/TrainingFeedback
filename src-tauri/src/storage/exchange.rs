@@ -176,12 +176,9 @@ impl Store {
                     .ok_or(StoreError::Domain(
                         "该新建草稿尚未分配基础编号，请导出为新计划或在计划页先建立升级草稿。",
                     ))?;
-                let code = active_code
-                    .clone()
-                    .or_else(|| source_version.clone())
-                    .ok_or(StoreError::Domain(
-                        "找不到对应的已启用计划版本，无法导出升级文件。",
-                    ))?;
+                let code = active_code.ok_or(StoreError::Domain(
+                    "找不到对应的已启用计划版本，无法导出升级文件。",
+                ))?;
                 (Some(base), Some(code))
             }
         };
@@ -201,14 +198,16 @@ impl Store {
         let mut assets: BTreeMap<String, EvidenceAsset> = BTreeMap::new();
         let mut missing_images = Vec::new();
         let mut warnings = Vec::new();
+        let draft = data.status == super::training::PlanRevisionStatus::Draft;
         for pin in prescription_pins(&data.prescription) {
             for asset in &pin.assets {
                 if asset.is_usable() {
                     collect_frozen_asset(
                         &self.conn,
+                        draft,
                         &asset.sha256,
                         &asset.caption,
-                        &pin.exercise_ref.key,
+                        &pin.name,
                         &mut assets,
                         &mut missing_images,
                         &mut warnings,
@@ -262,7 +261,7 @@ impl Store {
             if asset.status == "available" {
                 entries.push(ZipEntry {
                     path: asset.path.clone(),
-                    bytes: frozen_image(&self.conn, &asset.sha256)?,
+                    bytes: export_image(&self.conn, &asset.sha256, draft)?,
                 });
             }
         }
@@ -411,9 +410,10 @@ impl Store {
                     }
                     collect_frozen_asset(
                         &self.conn,
+                        false,
                         &asset.sha256,
                         &asset.caption,
-                        &pin.exercise_ref.key,
+                        &pin.name,
                         &mut assets,
                         &mut missing_images,
                         &mut warnings,
@@ -446,7 +446,18 @@ impl Store {
                 .iter()
                 .map(|o| o.image_paths.len())
                 .sum::<usize>();
-            let missing_count = missing_images.len();
+            let missing_count = session
+                .occurrences
+                .iter()
+                .flat_map(|o| &o.frozen.exercise.assets)
+                .filter(|asset| {
+                    assets
+                        .get(&asset.sha256)
+                        .is_none_or(|a| a.status != "available")
+                })
+                .map(|asset| &asset.sha256)
+                .collect::<BTreeSet<_>>()
+                .len();
             summaries.push(EvidenceSessionSummary {
                 session_id: session.id.clone(),
                 plan_name: session.plan_name.clone(),
@@ -810,8 +821,29 @@ impl Store {
     }
 }
 
+fn export_image(conn: &rusqlite::Connection, hash: &str, draft: bool) -> StoreResult<Vec<u8>> {
+    if !draft {
+        return frozen_image(conn, hash);
+    }
+    if let Some(data) =
+        crate::catalog::bundled().and_then(|c| c.image(hash, crate::catalog::Size::Original).ok())
+    {
+        return Ok(data.to_vec());
+    }
+    let bytes: Vec<u8> = conn.query_row(
+        "SELECT bytes FROM library_asset WHERE sha256=?1",
+        [hash],
+        |r| r.get(0),
+    )?;
+    if exchange::sha256_hex(&bytes) != hash {
+        return Err(StoreError::StaleTarget);
+    }
+    Ok(bytes)
+}
+
 fn collect_frozen_asset(
     conn: &rusqlite::Connection,
+    draft: bool,
     sha256: &str,
     caption: &str,
     exercise_key: &str,
@@ -828,14 +860,14 @@ fn collect_frozen_asset(
         }
         return Ok(());
     }
-    match frozen_image(conn, sha256) {
+    match export_image(conn, sha256, draft) {
         Ok(bytes) => {
             let is_png = bytes.starts_with(b"\x89PNG\r\n\x1a\n");
             let status = if is_png { "available" } else { "invalid" };
             if !is_png {
                 missing_images.push(format!("{exercise_key} ({sha256})"));
                 warnings.push(format!(
-                    "动作 {exercise_key} 的冻结图片 {sha256} 不是有效 PNG，已标记为无效。"
+                    "动作「{exercise_key}」的图片不是有效 PNG，已标记为无效。"
                 ));
             }
             assets.insert(
@@ -857,7 +889,7 @@ fn collect_frozen_asset(
         Err(StoreError::NotFound(_) | StoreError::Domain(_)) => {
             missing_images.push(format!("{exercise_key} ({sha256})"));
             warnings.push(format!(
-                "动作 {exercise_key} 的冻结图片 {sha256} 缺失或指纹不符，已如实标记，未用其他图片替代。"
+                "动作「{exercise_key}」的图片缺失或指纹不符，未用其他图片替代。"
             ));
             assets.insert(
                 sha256.to_owned(),

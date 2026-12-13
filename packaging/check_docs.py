@@ -114,7 +114,7 @@ def _constant(text: str, name: str) -> int:
 def check_identities() -> list[str]:
     errors: list[str] = []
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    version = pyproject["project"]["version"]
+    version = pyproject["tool"]["training_feedback"]["legacy"]["version"]
 
     package_text = (ROOT / "src/training_feedback/__init__.py").read_text(encoding="utf-8")
     package_match = re.search(r'^__version__\s*=\s*"([^"]+)"', package_text, re.MULTILINE)
@@ -157,6 +157,9 @@ def check_identities() -> list[str]:
     )["catalog_version"]
     desktop = ROOT / "src-tauri"
     app = tomllib.loads((desktop / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
+    packages = tomllib.loads((desktop / "Cargo.lock").read_text(encoding="utf-8"))["package"]
+    if not any(p["name"] == "training-feedback-desktop" and p["version"] == app for p in packages):
+        errors.append("desktop application version missing from Cargo.lock")
     storage = (desktop / "src/storage/mod.rs").read_text(encoding="utf-8")
     root_format = re.search(r'const FORMAT: &str = "([^"]+)";', storage)
     layout = re.search(r"const FORMAT_VERSION: u32 = (\d+);", storage)
@@ -164,6 +167,10 @@ def check_identities() -> list[str]:
     content = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf-8"))["version"]
     index = (ROOT / "docs/history/README.md").read_text(encoding="utf-8")
     latest = next((line for line in index.splitlines() if line.startswith("| Phase ")), "")
+    exchange = (desktop / "src/exchange.rs").read_text(encoding="utf-8")
+    contracts = re.search(r"const EXCHANGE_SCHEMA_VERSION: u32 = (\d+);", exchange)
+    if not contracts or f"计划与证据合同均为 `{contracts[1]}`" not in latest:
+        errors.append("desktop plan/evidence contract version missing from support row")
     if not (root_format and layout and db):
         errors.append("missing desktop storage identity constants")
     else:

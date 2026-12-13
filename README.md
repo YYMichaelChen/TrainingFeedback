@@ -1,8 +1,10 @@
 # TrainingFeedback
 
-Windows 离线训练记录应用。此分支正在用 Tauri 2、Rust 和 React 重建桌面客户端，尚未分发。
+Windows 离线训练记录应用。桌面开发版使用 Tauri 2、Rust 和 React，尚未分发。
 
-**[开发计划与进度](docs/releases/0.9.0/design.md)** · [文档首页](docs/README.md) · [版本与支持范围](docs/history/README.md)
+从动作库选择并启用准确版本，在计划页保存草稿、预览并确认启用。训练页可开始、恢复训练，查看历史、填写次日反馈和导出证据。设置页可更换数据目录、备份和打开发布页。
+
+**[桌面重构交付记录](docs/history/0.9.0/design.md)** · [文档首页](docs/README.md) · [版本与支持范围](docs/history/README.md)
 
 ## 启动桌面开发版
 

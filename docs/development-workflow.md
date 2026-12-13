@@ -1,14 +1,14 @@
 # 桌面开发流程
 
-[阶段计划](releases/0.9.0/design.md)决定做什么，[产品规范](development-plan.md)决定行为，[版本映射](history/README.md)记录实际支持范围。
+[桌面重构记录](history/0.9.0/design.md)说明交付范围，[产品规范](development-plan.md)决定行为，[版本映射](history/README.md)记录实际支持范围。
 
 ## 0.9.0 重构工作树
 
 - 在 `feature/0.9.0-rebuild` 的独立工作树实施，原目录留给 `main`。不复制其他工作树的未提交文件或 `.planning/`，不从 `main` 重建已有重构分支。
 - 开工先核对分支、工作区和任务。微小改动直做；恢复用已安装 Planscope 的 `plan.py brief --git`。本地 `PLAN.md` 管当前阶段、任务、阻塞和下一步，更新后 `sync`；结构变化再做 `compact` 和 `doctor`。
-- 新克隆没有本地计划时，核对远端分支、已落档阶段和实际代码，再 `init --local`、`open v0.9.0` 接续。不要用应用版本号猜进度。临时发现只记不可从仓库复原的内容，验证记录只保留恢复所需信息。
+- 新克隆没有本地计划时，核对远端分支、已归档阶段和实际代码，按需 `init --local`。只为在做的任务或明确版本开启计划，不按应用版本推测进度或重开已归档版本。
 - `web/` 只处理展示与交互，经类型化 IPC 调用。`src-tauri/` 中桌面适配层编解码，应用层协调，领域规则不依赖 Tauri 或 SQLite，存储层独占 SQL。旧 Python 工程只用作基线。
-- 每阶段完成时更新[阶段表](releases/0.9.0/design.md#开发顺序与阶段交付物)，独立提交，经授权推送同名分支。本地工作树不是备份。合并、打包、标签和 Release 分别授权。
+- 每阶段完成时更新阶段表，独立提交，经授权推送同名分支。本地工作树不是备份。合并、打包、标签和 Release 分别授权。
 
 ## 桌面开发命令
 
@@ -21,7 +21,8 @@
 | TypeScript 静态检查 | `npm.cmd --prefix web run check` |
 | Rust 格式与编译检查 | `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` 和 `cargo check --locked --manifest-path src-tauri/Cargo.toml` |
 | 前端生产资源 | `npm.cmd --prefix web run build` |
-| 本地 Windows 可执行文件，不生成安装包 | `npm.cmd --prefix web run desktop:build -- --ci -- --locked` |
+| 本地 Windows 可执行文件，不生成安装包 | `pwsh -NoProfile -File packaging/build.ps1` |
+| 仅经单独授权构建 NSIS 候选 | `pwsh -NoProfile -File packaging/build.ps1 -Installer` |
 
 桌面编译嵌入前端资源和内置图文。应用版本取自 `src-tauri/Cargo.toml`，通过 `get_app_info` 显示。正式文档用 Phase 5 等阶段名；`P0`～`P3` 只作优先级。
 

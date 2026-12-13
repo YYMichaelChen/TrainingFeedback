@@ -2,10 +2,11 @@
 
 ## 0.9.0 重构分支（未分发）
 
-[桌面开发版](../releases/0.9.0/design.md#首批桌面接口约定) 以 [Cargo.toml](../../src-tauri/Cargo.toml) 为版本源。0.9.0 是重构计划名；首次引入数据库按[升版规则](../development-plan.md#131-application-versions-and-schema-changes)提升补丁号。
+[桌面开发版](0.9.0/design.md#首批桌面接口约定) 以 [Cargo.toml](../../src-tauri/Cargo.toml) 为版本源。0.9.0 是重构计划名；数据库和文件合同按[升版规则](../development-plan.md#131-application-versions-and-schema-changes)独立定版。
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 | `0.9.4-dev.12` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1` |
 | Phase 11 | `0.9.4-dev.11` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1` |
 | Phase 10 | `0.9.4-dev.10` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1` |
 | Phase 9 | `0.9.3-dev.9` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；外部合同未接入 |
@@ -17,7 +18,7 @@
 | Phase 3 | `0.9.1-dev.3` | `training-feedback.desktop`，格式 `1` | [仅 `1`](../../src-tauri/src/storage/mod.rs) | 均未接入 |
 | Phase 2 | `0.9.0-dev.2` | 无 | 无 | 均未接入 |
 
-仅接受表列的新根组合，不支持旧库、旧合同、其他中间或未来格式。无安装候选或兼容性声明。
+每一行仅说明对应阶段的支持组合。当前开发版只接管格式 1、schema 3 的新根，不迁移旧库或早期开发库。无安装候选或兼容性声明。更新入口只打开发布页，不执行自动安装。
 
 ## 已分发版本与历史证据
 

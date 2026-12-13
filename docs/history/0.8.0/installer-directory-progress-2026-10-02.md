@@ -4,7 +4,7 @@
 同步解压完整payload，同路径重装还会在旧程序完整验证之后再次完整验证同一
 目标，期间目录页没有等待反馈。未测量精确耗时，不能把代码路径计数当秒数。
 
-`packaging/training_feedback.iss` 现在使用
+[旧安装脚本](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/packaging/training_feedback.iss) 当时使用
 [Inno标准等待进度页](https://jrsoftware.org/ishelp/topic_isxfunc_createoutputmarqueeprogresspage.htm)：
 点击Next进入“正在检查安装目录”，显示当前路径与“请稍候”，检查后在finally
 隐藏进度页，回到原页面再显示错误或继续。静默安装不显示该页。

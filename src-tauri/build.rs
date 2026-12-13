@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 mod prescription;
 
 const SOURCE: &str = "../content/catalog.json";
-const IMAGES: &str = "../src/training_feedback/catalog/images";
+const IMAGES: &str = "../content/images";
 
 fn digest(data: &[u8]) -> String {
     Sha256::digest(data)

@@ -2,9 +2,8 @@
 
 from pathlib import Path
 
-# The shipped catalog owns the sole illustration copy. Rebuilds read these
-# bytes into a separate output directory; they never replace this source.
-IMAGE_DIRECTORY = Path(__file__).resolve().parents[2] / "catalog" / "images"
+# Historical source reader only. The desktop build owns the illustrations.
+IMAGE_DIRECTORY = Path(__file__).resolve().parents[4] / "content" / "images"
 
 BUNDLED_IMAGE_FILENAMES = {
     "臀桥": "01-glute-bridge.png",

@@ -27,7 +27,7 @@
 - `src/training_feedback/ui/release_updates.py`：更新临时文件创建、下载落盘和安装启动失败
   使用中文原因，路径和错误码保留。
 - `src/training_feedback/application/installer_cli.py`、
-  `src/training_feedback/application/uninstall_cli.py`、`packaging/training_feedback.iss`：
+  `src/training_feedback/application/uninstall_cli.py`、[旧安装脚本](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/packaging/training_feedback.iss)：
   安装和卸载辅助程序输出中文失败原因，安装器自身的英文错误出口改成中文。
   机器状态、判断分支和清理授权保持原义，持久化恢复记录不改写。
 - `tests/test_installation.py`：仅将原有辅助程序断言中的英文预期改为中文，未执行该用例。

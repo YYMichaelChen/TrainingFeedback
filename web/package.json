@@ -10,7 +10,8 @@
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
     "desktop": "cd .. && tauri dev",
-    "desktop:build": "cd .. && tauri build --no-bundle"
+    "desktop:build": "cd .. && tauri build --no-bundle",
+    "desktop:installer": "cd .. && tauri build --bundles nsis"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",
