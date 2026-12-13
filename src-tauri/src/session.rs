@@ -421,7 +421,7 @@ impl Session {
     pub fn feedback_areas(&self) -> Vec<String> {
         let mut areas = Vec::new();
         for occurrence in &self.occurrences {
-            if occurrence.frozen.phase != Phase::Main {
+            if occurrence.frozen.phase != Phase::Main || occurrence.frozen.exercise.supporting {
                 continue;
             }
             let performed = occurrence

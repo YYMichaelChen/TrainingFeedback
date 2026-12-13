@@ -440,7 +440,7 @@ impl Store {
 const SESSION_SUMMARY_SELECT: &str =
     "SELECT id, plan_name, training_date, status, started_at, ended_at FROM training_session";
 
-fn map_session_summary_row(row: &Row<'_>) -> rusqlite::Result<SessionSummary> {
+pub(super) fn map_session_summary_row(row: &Row<'_>) -> rusqlite::Result<SessionSummary> {
     let status: String = row.get(3)?;
     let training_date: String = row.get(2)?;
     let started_at: String = row.get(4)?;

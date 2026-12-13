@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod api;
+mod history_api;
 mod library_api;
 mod plan_api;
 mod training_api;
@@ -56,6 +57,7 @@ fn main() {
             plan_api::discard_plan,
             plan_api::list_plan_revisions,
             training_api::training,
+            history_api::history,
             api::get_exercise_image
         ])
         .run(tauri::generate_context!())

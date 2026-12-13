@@ -7,6 +7,7 @@ import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
 import { Training } from './TrainingPage';
+import { History } from './History';
 import type { ExerciseCard } from './desktop';
 import './style.css';
 
@@ -83,7 +84,8 @@ function App() {
       {!focused && <h1>{page}</h1>}
       {notice && <p role="alert">{notice}</p>}
       {(!token || page === '设置') && directory}
-      {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus} />}
+      {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus}
+        history={active => active ? null : <History token={token} />} />}
       {token && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
           <Plans token={token} selection={selection} consume={() => select(null)} library={() => navigate('动作库')} />

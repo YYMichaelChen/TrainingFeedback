@@ -1,3 +1,4 @@
+mod history;
 pub mod library;
 pub mod plans;
 mod root;
