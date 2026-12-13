@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod api;
+mod exchange_api;
 mod history_api;
 mod library_api;
 mod plan_api;
@@ -58,6 +59,13 @@ fn main() {
             plan_api::list_plan_revisions,
             training_api::training,
             history_api::history,
+            exchange_api::preview_plan_import,
+            exchange_api::confirm_plan_import,
+            exchange_api::preview_plan_export,
+            exchange_api::export_plan_bundle,
+            exchange_api::get_plan_template,
+            exchange_api::preview_evidence_export,
+            exchange_api::export_evidence_bundle,
             api::get_exercise_image
         ])
         .run(tauri::generate_context!())

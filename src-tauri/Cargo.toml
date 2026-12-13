@@ -1,6 +1,6 @@
 [package]
 name = "training-feedback-desktop"
-version = "0.9.3-dev.9"
+version = "0.9.4-dev.10"
 edition = "2024"
 publish = false
 

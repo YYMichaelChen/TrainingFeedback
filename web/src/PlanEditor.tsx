@@ -578,7 +578,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
   </section>;
 }
 
-function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
+export function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
   if (!diff.length) return <p className="muted">与启用版本相比没有差异；仅修改理由不会形成新版本。</p>;
   return <div className="stack">
     {diff.map((entry, index) => <div className="diff-row" key={`${entry.path}-${index}`}>
@@ -592,7 +592,7 @@ function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
   </div>;
 }
 
-function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] }) {
+export function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] }) {
   if (!occurrences.length) return <p className="muted">完善处方后可查看展开的训练位置。</p>;
   return <div className="stack">
     <p className="muted">按当前处方展开为 {occurrences.length} 个训练位置；实际执行仍由训练页确认。</p>

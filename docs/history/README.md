@@ -6,6 +6,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 10 | `0.9.4-dev.10` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1` |
 | Phase 9 | `0.9.3-dev.9` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；外部合同未接入 |
 | Phase 8 | `0.9.3-dev.8` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；外部合同未接入 |
 | Phase 7 | `0.9.3-dev.7` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；外部合同未接入 |

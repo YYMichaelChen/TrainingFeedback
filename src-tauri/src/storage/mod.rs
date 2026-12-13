@@ -1,3 +1,4 @@
+pub mod exchange;
 mod history;
 pub mod library;
 pub mod plans;

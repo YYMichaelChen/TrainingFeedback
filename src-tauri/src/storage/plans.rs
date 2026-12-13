@@ -121,7 +121,7 @@ impl RawPlanItem {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RawAction {
     pub id: String,
     #[serde(default)]
@@ -151,7 +151,7 @@ pub struct RawAction {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RawGroup {
     pub id: String,
     #[serde(default)]
@@ -179,7 +179,7 @@ pub struct RawGroup {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RawMember {
     pub id: String,
     #[serde(default)]
@@ -203,7 +203,7 @@ pub struct RawMember {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RawDose {
     #[serde(default)]
     pub id: Option<String>,
@@ -441,6 +441,9 @@ pub struct StandalonePlanPreview {
     pub intent: DraftKind,
     pub issues: Vec<PlanIssue>,
     pub warnings: Vec<PlanIssue>,
+    pub diff: Vec<PlanDiffEntry>,
+    pub occurrences: Vec<PlanOccurrence>,
+    pub unreviewed: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -691,14 +694,18 @@ fn compile_action_parts(
         }
     };
 
-    let rest_after = parse_rest(
-        rest_after_raw,
-        &format!("{path}.restAfterSeconds"),
-        item_id,
-        "restAfterSeconds",
-        &format!("{label} → 结束后休息（秒）"),
-        issues,
-    );
+    let rest_after = if is_group_member {
+        0.0
+    } else {
+        parse_rest(
+            rest_after_raw,
+            &format!("{path}.restAfterSeconds"),
+            item_id,
+            "restAfterSeconds",
+            &format!("{label} → 结束后休息（秒）"),
+            issues,
+        )
+    };
 
     if raw_sets.is_empty() {
         issues.push(PlanIssue::error(
@@ -736,7 +743,7 @@ fn compile_action_parts(
                 issues,
             )
         };
-        let set_rest = if index + 1 == raw_sets.len() && raw.rest_after_seconds.trim().is_empty() {
+        let set_rest = if index + 1 == raw_sets.len() {
             0.0
         } else {
             parse_rest(
@@ -2133,7 +2140,6 @@ struct VersionMeta {
 struct RevisionRecord {
     id: String,
     plan_id: String,
-    revision_number: u32,
     status: super::training::PlanRevisionStatus,
     name: String,
     prescription_json: String,
@@ -2183,7 +2189,6 @@ fn map_revision_row(row: &Row<'_>) -> rusqlite::Result<RevisionRecord> {
     Ok(RevisionRecord {
         id: row.get(0)?,
         plan_id: row.get(1)?,
-        revision_number: row.get::<_, i64>(2)? as u32,
         status: parse_revision_status(&status)?,
         name: row.get(4)?,
         prescription_json: row.get(5)?,
@@ -3179,12 +3184,14 @@ impl Store {
             return Err(StoreError::StaleTarget);
         }
         let referenced: bool = tx.query_row(
-            "SELECT EXISTS(SELECT 1 FROM training_session WHERE plan_revision_id = ?1)",
+            "SELECT EXISTS(SELECT 1 FROM training_session WHERE plan_revision_id = ?1) OR EXISTS(SELECT 1 FROM plan_draft WHERE revision_id = ?1 AND original_bytes IS NOT NULL)",
             [revision_id],
             |row| row.get(0),
         )?;
         if referenced {
-            return Err(StoreError::Domain("该计划版本已被训练记录引用，不能删除。"));
+            return Err(StoreError::Domain(
+                "该计划已被引用或保留导入原件，不能删除。",
+            ));
         }
         tx.execute(
             "DELETE FROM plan_draft WHERE revision_id = ?1",
@@ -3280,8 +3287,12 @@ fn insert_new_plan_rows(
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 struct StandalonePlanFile {
-    schema: String,
-    schema_version: u32,
+    #[serde(rename = "schema")]
+    _schema: String,
+    #[serde(rename = "schema_version")]
+    _schema_version: u32,
+    #[serde(default)]
+    source_version: Option<String>,
     intent: ImportIntent,
     #[serde(default)]
     target_base_number: Option<u32>,
@@ -3302,6 +3313,8 @@ enum ImportIntent {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct StandalonePlanBody {
+    #[serde(default = "default_format_version")]
+    format_version: u32,
     name: String,
     #[serde(default)]
     purpose: String,
@@ -3312,6 +3325,9 @@ struct StandalonePlanBody {
 }
 
 struct ParsedStandalone {
+    diff: Vec<PlanDiffEntry>,
+    occurrences: Vec<PlanOccurrence>,
+    unreviewed: Vec<String>,
     intent: DraftKind,
     target_base_number: Option<u32>,
     draft: RawPlanDraft,
@@ -3368,27 +3384,93 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
     {
         return Err(StoreError::Domain("计划基础编号必须在 001 到 999 之间。"));
     }
-    if let Some(code) = file.plan_code.as_deref() {
-        let base = parse_base_from_code(code).ok_or(StoreError::Domain(
-            "plan_code 格式无效，应为 plan-NNN.AA.DD。",
-        ))?;
-        if file.target_base_number.is_some_and(|target| target != base) {
-            return Err(StoreError::Domain("plan_code 与目标基础编号不一致。"));
-        }
+    if file
+        .source_version
+        .as_deref()
+        .is_some_and(|v| parse_base_from_code(v).is_none())
+    {
+        return Err(StoreError::Domain("计划来源版本格式无效。"));
     }
+    let baseline = match file.intent {
+        ImportIntent::New => {
+            if file.plan_code.is_some() || file.target_base_number.is_some() {
+                return Err(StoreError::Domain(
+                    "新建计划不能指定目标编号或替代现有版本。",
+                ));
+            }
+            None
+        }
+        ImportIntent::Upgrade => {
+            let code = file
+                .plan_code
+                .as_deref()
+                .ok_or(StoreError::Domain("升级需要指定原计划版本。"))?;
+            let id: String = conn.query_row(
+                "SELECT r.id FROM training_plan_revision r JOIN plan_revision_meta m ON m.revision_id=r.id
+                 WHERE r.status='active' AND m.public_version=?1 AND m.base_number=?2
+                 AND NOT EXISTS(SELECT 1 FROM training_plan_revision d WHERE d.plan_id=r.plan_id AND d.status='draft')",
+                params![code,file.target_base_number], |r| r.get(0)).optional()?.ok_or(StoreError::Domain("升级目标不是当前启用版或已有草稿，请重新核对计划。"))?;
+            Some(parse_prescription(&load_revision(conn, &id)?)?)
+        }
+    };
     let rationale = if file.plan.rationale.trim().is_empty() {
         file.change_description.unwrap_or_default()
     } else {
         file.plan.rationale
     };
     let draft = RawPlanDraft {
-        format_version: DRAFT_FORMAT_VERSION,
+        format_version: file.plan.format_version,
         name: file.plan.name,
         purpose: file.plan.purpose,
         rationale,
         items: file.plan.items,
     };
-    let (prescription, issues) = compile_draft(conn, &draft, false)?;
+    for item in &draft.items {
+        let check = |reference: Option<&str>, name: &str, sets: &[RawDose]| -> StoreResult<()> {
+            if let Some(reference) = reference {
+                let pin = eligible_pin(conn, reference, false)?;
+                if !name.is_empty() && pin.name != name {
+                    return Err(StoreError::Domain(
+                        "文件中的动作名与指定动作版本不符，请核对后重试。",
+                    ));
+                }
+            }
+            let mut ids = HashSet::new();
+            for (index, dose) in sets.iter().enumerate() {
+                if dose
+                    .id
+                    .as_deref()
+                    .is_some_and(|id| !is_stable_key(id) || !ids.insert(id))
+                    || dose.order.is_some_and(|order| order as usize != index + 1)
+                {
+                    return Err(StoreError::Domain(
+                        "同一动作的剂量组编号重复或顺序与文件不符。",
+                    ));
+                }
+            }
+            Ok(())
+        };
+        match item {
+            RawPlanItem::Action(a) => check(a.exercise_ref.as_deref(), &a.exercise_name, &a.sets)?,
+            RawPlanItem::Group(g) => {
+                for m in &g.members {
+                    check(m.exercise_ref.as_deref(), &m.exercise_name, &m.sets)?;
+                }
+            }
+        }
+    }
+    let (prescription, issues) = compile_draft(conn, &draft, true)?;
+    let mut diff = Vec::new();
+    let mut occurrences = Vec::new();
+    let mut unreviewed = Vec::new();
+    if let Some(plan) = prescription.as_ref() {
+        diff = diff_prescriptions(baseline.as_ref(), plan);
+        if baseline.is_some() && diff.is_empty() {
+            return Err(StoreError::Domain("升级文件未改变处方。"));
+        }
+        occurrences = plan.expand()?.iter().map(PlanOccurrence::from).collect();
+        unreviewed = unreviewed_names(plan);
+    }
     let mut warnings = Vec::new();
     if prescription.is_some() && issues.is_empty() {
         warnings.push(PlanIssue::warning(
@@ -3404,6 +3486,9 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
         ImportIntent::Upgrade => DraftKind::Upgrade,
     };
     Ok(ParsedStandalone {
+        diff,
+        occurrences,
+        unreviewed,
         intent,
         target_base_number: file.target_base_number,
         draft,
@@ -3429,6 +3514,9 @@ impl Store {
                     intent: parsed.intent,
                     issues: parsed.issues,
                     warnings: parsed.warnings,
+                    diff: parsed.diff,
+                    occurrences: parsed.occurrences,
+                    unreviewed: parsed.unreviewed,
                 })
             }
             Err(error) => Ok(StandalonePlanPreview {
@@ -3444,6 +3532,9 @@ impl Store {
                     error.message(),
                 )],
                 warnings: Vec::new(),
+                diff: Vec::new(),
+                occurrences: Vec::new(),
+                unreviewed: Vec::new(),
             }),
         }
     }
@@ -3456,7 +3547,8 @@ impl Store {
         bytes: &[u8],
         now: DateTime<Utc>,
     ) -> StoreResult<PlanEditorData> {
-        let parsed = parse_standalone(&self.conn, bytes)?;
+        let tx = self.begin_immediate()?;
+        let parsed = parse_standalone(&tx, bytes)?;
         if parsed
             .issues
             .iter()
@@ -3468,7 +3560,6 @@ impl Store {
         if file_name.is_some_and(|name| name.len() > 512) {
             return Err(StoreError::Domain("导入文件名过长。"));
         }
-        let tx = self.begin_immediate()?;
         let plan_id = Uuid::new_v4().to_string();
         let revision_id = Uuid::new_v4().to_string();
         let sha256 = hex_sha256(bytes);
@@ -3588,6 +3679,18 @@ impl Store {
             return Err(StoreError::Domain(
                 "草稿尚未完善，不能导出计划文件；请先补全并保存。",
             ));
+        }
+        if record.status == super::training::PlanRevisionStatus::Draft {
+            let raw: RawPlanDraft = serde_json::from_str(
+                record
+                    .document_json
+                    .as_deref()
+                    .ok_or(StoreError::StaleTarget)?,
+            )?;
+            let (preview, _, _) = evaluate_draft(&self.conn, &record, &raw)?;
+            if !preview.can_activate {
+                return Err(StoreError::Domain("计划当前无法启用，请修正后再导出。"));
+            }
         }
         let original: Option<(Option<String>, Option<Vec<u8>>)> = self
             .conn
