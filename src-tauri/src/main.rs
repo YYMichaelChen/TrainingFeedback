@@ -15,7 +15,10 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             api::get_app_info,
             api::get_root_state,
-            api::select_root
+            api::select_root,
+            api::list_exercises,
+            api::get_exercise,
+            api::get_exercise_image
         ])
         .run(tauri::generate_context!())
         .expect("训练反馈启动失败");

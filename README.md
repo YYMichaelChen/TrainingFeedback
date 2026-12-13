@@ -3,7 +3,7 @@
 > **0.9.0 重构分支**：[产品边界](docs/development-plan.md#090-重构适用规则) · [阶段与接口](docs/releases/0.9.0/design.md) · [工作树流程](docs/development-workflow.md#090-重构工作树)。
 > 当前桌面开发版可新建和打开独立的开发数据目录，不读取旧版数据。以下两套工程独立运行。
 
-## 0.9.0 桌面工程 Phase 3
+## 0.9.0 桌面工程 Phase 4
 
 在 Windows x64 上准备 Node.js 24 LTS（含 npm）、Rust stable MSVC、Visual Studio 2022 Build Tools 的 C++ 桌面工具、Windows SDK 和 WebView2 Runtime。安装后新开 PowerShell 7，从重构工作树根目录执行：
 
@@ -16,7 +16,7 @@ npm.cmd --prefix web run desktop
 
 首次使用请在程序和工作树之外选择已有空目录新建，或直接打开[受支持的新版目录](docs/history/README.md#090-重构分支未分发)。下次启动尝试重开上次成功使用的目录。不要选择个人数据或旧版目录。当前没有计划编辑或训练操作界面。
 
-[静态检查和本地编译命令](docs/development-workflow.md#桌面开发命令)不依赖旧 Python 客户端。
+桌面版已内置 36 组动作图文和查询接口，尚未提供动作库页面。[静态检查和本地编译命令](docs/development-workflow.md#桌面开发命令)不依赖旧 Python 客户端。
 
 ## 保留的 0.8.25 基线
 

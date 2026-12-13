@@ -15,7 +15,7 @@ Combining events does not add checks or increase the three-scenario cap.
 
 ### 桌面开发命令
 
-使用 [Windows 前置条件](../README.md#090-桌面工程-phase-3)。在重构工作树根目录用 `npm.cmd --prefix web ci` 按 `web/package-lock.json` 还原前端和 CLI；Rust 的直接和传递依赖由 `src-tauri/Cargo.lock` 锁定。除有意更新依赖外不要重新生成锁文件。
+使用 [Windows 前置条件](../README.md#090-桌面工程-phase-4)。在重构工作树根目录用 `npm.cmd --prefix web ci` 按 `web/package-lock.json` 还原前端和 CLI；Rust 的直接和传递依赖由 `src-tauri/Cargo.lock` 锁定。除有意更新依赖外不要重新生成锁文件。
 
 | 目的 | PowerShell 7 命令 |
 | --- | --- |

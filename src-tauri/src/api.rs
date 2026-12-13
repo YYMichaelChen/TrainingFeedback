@@ -7,6 +7,7 @@ use tauri::{
 };
 use training_feedback_desktop::{
     application::{Desktop, RootState},
+    catalog::{CatalogError, Detail, Page, Search, Size},
     storage::{Mode, RootError},
 };
 
@@ -146,4 +147,68 @@ pub async fn select_root(
         .map_err(|_| RootError::Io)?
         .select(folder.path(), mode, expected)?;
     Ok(Selection::Selected { root })
+}
+
+impl From<CatalogError> for CommandError {
+    fn from(error: CatalogError) -> Self {
+        let (code, message) = match error {
+            CatalogError::Invalid => ("INVALID_INPUT", "每页请读取 1 至 50 个动作。"),
+            CatalogError::Stale => ("STALE_TARGET", "动作版本或查询条件已变化，请重新选择。"),
+            CatalogError::Unavailable => ("IMAGE_UNAVAILABLE", "示意图不可用，仍可阅读文字指导。"),
+        };
+        Self {
+            code,
+            message,
+            field: None,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct ExerciseRequest {
+    root_token: String,
+    exercise_ref: String,
+}
+
+#[tauri::command]
+pub fn list_exercises(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<Page<'static>, CommandError> {
+    let search = decode::<Search>(&request)?;
+    let catalog = state
+        .lock()
+        .map_err(|_| RootError::Io)?
+        .catalog(&search.root_token)?;
+    Ok(catalog.list(search)?)
+}
+
+#[tauri::command]
+pub fn get_exercise(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<Detail<'static>, CommandError> {
+    let target = decode::<ExerciseRequest>(&request)?;
+    let catalog = state
+        .lock()
+        .map_err(|_| RootError::Io)?
+        .catalog(&target.root_token)?;
+    Ok(catalog.detail(&target.exercise_ref)?)
+}
+
+// Only built-in keys can cross this root-independent boundary, never a path or user handle.
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "lowercase", deny_unknown_fields)]
+enum PackageImage {
+    Bundled { key: String, size: Size },
+}
+
+#[tauri::command]
+pub fn get_exercise_image(request: Request<'_>) -> Result<tauri::ipc::Response, CommandError> {
+    let PackageImage::Bundled { key, size } = decode(&request)?;
+    let catalog = training_feedback_desktop::catalog::bundled().ok_or(CatalogError::Unavailable)?;
+    Ok(tauri::ipc::Response::new(
+        catalog.image(&key, size)?.to_vec(),
+    ))
 }
