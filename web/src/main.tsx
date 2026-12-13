@@ -3,13 +3,16 @@ import { createRoot } from 'react-dom/client';
 import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from 'lucide-react';
 import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
 import { Button } from './Button';
+import { Maintenance } from './Maintenance';
+import { isTauri } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
 import { Training } from './TrainingPage';
 import { History } from './History';
 import { PlanExchange, Evidence } from './ExchangePanel';
-import type { ExerciseCard } from './desktop';
+import { hasPendingCommands, type ExerciseCard } from './desktop';
 import './style.css';
 
 const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
@@ -49,6 +52,22 @@ function App() {
     setNotice('');
     try { await action(); } catch (e) { setNotice(message(e)); } finally { setBusy(false); }
   }
+  useEffect(() => {
+    if (!isTauri()) return;
+    const win = getCurrentWindow();
+    const unlisten = win.onCloseRequested(event => {
+      event.preventDefault();
+      if (hasPendingCommands()) {
+        setNotice('正在处理操作，请等待操作完成后再退出。');
+        return;
+      }
+      if (!hasEdits() || confirm('有未保存的输入。确定放弃并退出？取消可返回页面保存或继续编辑。')) {
+        void win.destroy().catch(e => setNotice(message(e)));
+      }
+    });
+    unlisten.catch(e => setNotice(message(e)));
+    return () => { void unlisten.then(stop => stop(), () => undefined); };
+  }, []);
   function choose(mode: RootMode) {
     if (hasEdits()) {
       setNotice('还有未保存的输入。请返回计划页保存或放弃修改再切换目录。');
@@ -106,6 +125,7 @@ function App() {
         </select></label>
         <p className="muted">桌面开发版 · {version || '版本未读取'}</p>
       </section>}
+      {page === '设置' && <Maintenance token={token} />}
     </main>
     </RootToken.Provider>
   </div>;

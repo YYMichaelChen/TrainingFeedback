@@ -91,6 +91,11 @@ impl Desktop {
         }
     }
 
+    pub fn backup(&mut self, token: &str, path: &Path) -> Result<(), RootError> {
+        let config = self.config.clone();
+        self.store(token)?.backup_to(path, &config)
+    }
+
     pub fn preferences(&self) -> Result<Preferences, RootError> {
         let prefs: Preferences = load(self.config.join("preferences.json"))?.unwrap_or_default();
         Self::validate_preferences(&prefs)?;

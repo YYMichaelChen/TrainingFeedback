@@ -1,3 +1,4 @@
+mod backup;
 pub mod exchange;
 mod history;
 pub mod library;

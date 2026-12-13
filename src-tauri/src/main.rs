@@ -4,6 +4,7 @@ mod api;
 mod exchange_api;
 mod history_api;
 mod library_api;
+mod maintenance_api;
 mod plan_api;
 mod training_api;
 
@@ -66,6 +67,8 @@ fn main() {
             exchange_api::get_plan_template,
             exchange_api::preview_evidence_export,
             exchange_api::export_evidence_bundle,
+            maintenance_api::backup_root,
+            maintenance_api::open_releases,
             api::get_exercise_image
         ])
         .run(tauri::generate_context!())

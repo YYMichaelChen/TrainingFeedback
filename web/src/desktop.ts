@@ -124,16 +124,22 @@ function commandError(error: unknown): CommandError {
   return { code: 'IPC_FAILED', message: '无法与桌面应用通信，请重新打开应用。' };
 }
 
+let pending = 0;
+export function hasPendingCommands() { return pending > 0; }
+
 export async function call<K extends keyof Commands>(
   command: K, request: Commands[K]['request'],
 ): Promise<Commands[K]['response']> {
   if (!isTauri()) {
     throw { code: 'NO_DESKTOP', message: '请从桌面应用打开，浏览器无法连接本机服务。' };
   }
+  pending++;
   try {
     return await invoke<Commands[K]['response']>(command, { request });
   } catch (error) {
     throw commandError(error);
+  } finally {
+    pending--;
   }
 }
 

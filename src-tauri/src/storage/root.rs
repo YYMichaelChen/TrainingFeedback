@@ -11,8 +11,8 @@ use super::{
     FORMAT, FORMAT_VERSION, Marker, RootError, RootResult, Store, connect, identity, initialize,
 };
 
-const MARKER: &str = "training-feedback-root.json";
-const DATABASE: &str = "desktop.sqlite3";
+pub(super) const MARKER: &str = "training-feedback-root.json";
+pub(super) const DATABASE: &str = "desktop.sqlite3";
 
 #[derive(Clone, Copy, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -50,7 +50,7 @@ fn check_layout(dir: &Path) -> RootResult<()> {
     Ok(())
 }
 
-fn location(path: &Path, config: &Path) -> RootResult<PathBuf> {
+pub(super) fn location(path: &Path, config: &Path) -> RootResult<PathBuf> {
     if !path.is_absolute() {
         return Err(RootError::UnsafeLocation);
     }
@@ -79,7 +79,7 @@ fn location(path: &Path, config: &Path) -> RootResult<PathBuf> {
 }
 
 // On Windows keep directory and file names pinned (no FILE_SHARE_DELETE) through takeover.
-fn pin(path: &Path, directory: bool, create: bool) -> RootResult<File> {
+pub(super) fn pin(path: &Path, directory: bool, create: bool) -> RootResult<File> {
     let mut options = OpenOptions::new();
     options.read(true).write(create).create_new(create);
     #[cfg(windows)]

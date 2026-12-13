@@ -1,5 +1,5 @@
 {
-  "productName": "TrainingFeedback",
+  "productName": "TrainingFeedback Desktop",
   "identifier": "com.yymichaelchen.trainingfeedback.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -17,7 +17,16 @@
     }
   },
   "bundle": {
-    "active": false,
+    "active": true,
+    "targets": ["nsis"],
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "startMenuFolder": "TrainingFeedback Desktop"
+      }
+    },
     "icon": ["../icon/TrainingFeedback.ico"]
   }
 }
