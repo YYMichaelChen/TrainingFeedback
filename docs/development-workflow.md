@@ -10,8 +10,21 @@ Combining events does not add checks or increase the three-scenario cap.
 
 - 在 `feature/0.9.0-rebuild` 实施[阶段计划](releases/0.9.0/design.md)，以[重构适用规则](development-plan.md#090-重构适用规则)判定新旧边界。原目录 `main` 不用于重构；不要把原工作树未提交的改动或 `.planning/` 复制过来。
 - 用本工作树的 `plan.py brief --git` 恢复；新克隆无本地状态时先核对远程分支提交和已落档阶段，`init --local` 后根据实际进度接续 `v0.9.0`。不要仅按版本号猜进度。每个可恢复阶段单独提交，经授权推送同名分支。合并、打包、标签和 Release 分别授权。
-- P2 起前端工程放在 `web/`，Tauri 和 Rust 放在 `src-tauri/`，避免与保留的 Python 源码混用。前端仅经类型化 IPC 调用；Rust 桌面适配层只编解码和转交用例，领域规则不依赖 Tauri 或 SQLite，存储层独占 SQL。新工程锁文件入库，依赖和构建输出不入库。
+- Phase 2 起前端工程放在 `web/`，Tauri 和 Rust 放在 `src-tauri/`，避免与保留的 Python 源码混用。前端仅经类型化 IPC 调用；Rust 桌面适配层只编解码和转交用例，领域规则不依赖 Tauri 或 SQLite，存储层独占 SQL。新工程锁文件入库，依赖和构建输出不入库。
 - 下面的 Python 版本入口、pytest、PyInstaller 与 Inno Setup 步骤仅适用旧应用；文档检查在替换前仍使用现有脚本。新工程引入可执行入口时同时登记对应版本来源和静态检查命令；新工具链不重置或放宽 §9.1 的验证范围。未实施的阶段不标记为可运行。
+
+### Phase 2 开发命令
+
+使用 [Windows 前置条件](../README.md#090-桌面工程-phase-2)。在重构工作树根目录用 `npm.cmd --prefix web ci` 按 `web/package-lock.json` 还原前端和 CLI；Rust 的直接和传递依赖由 `src-tauri/Cargo.lock` 锁定。除有意更新依赖外不要重新生成锁文件。
+
+| 目的 | PowerShell 7 命令 |
+| --- | --- |
+| TypeScript 静态检查 | `npm.cmd --prefix web run check` |
+| 前端生产资源（含类型检查） | `npm.cmd --prefix web run build` |
+| Rust 格式和编译检查 | `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` 和 `cargo check --locked --manifest-path src-tauri/Cargo.toml` |
+| 本地 Windows 可执行文件，不生成安装包 | `npm.cmd --prefix web run desktop:build -- --ci -- --locked` |
+
+桌面编译先生成 `web/dist` 再将其嵌入程序，不依赖开发服务器。版本以 `src-tauri/Cargo.toml` 为唯一来源；Tauri 读取包信息，前端通过 `get_app_info` 显示，不从 Python 基线或前端清单猜测。文档和对话用 `Phase 2` 等阶段名，`P0`～`P3` 用作优先级；本地计划按已安装 Planscope 格式保存。
 
 ## Authority and current state
 

@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  background: light-dark(#f4f7f6, #121b1c);
+  color: light-dark(#183032, #eef6f4);
+}
+
+body {
+  margin: 0;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+main {
+  padding: 1.5rem 2rem;
+  border-inline-start: 4px solid #209785;
+}
+
+header {
+  color: light-dark(#116c61, #72d6c9);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+h1 { margin: .35em 0 .55em; font-size: clamp(2rem, 5vw, 3rem); }
+p { margin: .35rem 0; }

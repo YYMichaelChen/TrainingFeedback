@@ -8,6 +8,11 @@ build/
 dist/
 *.egg-info/
 
+# Desktop worktree: keep lockfiles, not downloaded or generated files.
+/web/node_modules/
+/src-tauri/target/
+/src-tauri/gen/
+
 # Local Planscope execution context. Tracked product rules and formal retained
 # release evidence live under docs/. A fresh clone is valid without .planning/.
 .planning/

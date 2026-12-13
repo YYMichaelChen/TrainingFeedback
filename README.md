@@ -1,7 +1,22 @@
 # TrainingFeedback
 
 > **0.9.0 重构分支**：[产品边界](docs/development-plan.md#090-重构适用规则) · [阶段与接口](docs/releases/0.9.0/design.md) · [工作树流程](docs/development-workflow.md#090-重构工作树)。
-> 以下运行与打包命令适用于保留的 0.8.25 基线，不是新桌面客户端的启动方式。
+> 当前桌面开发版只显示应用信息，不加载个人训练数据。以下两套工程独立运行。
+
+## 0.9.0 桌面工程 Phase 2
+
+在 Windows x64 上准备 Node.js 24 LTS（含 npm）、Rust stable MSVC、Visual Studio 2022 Build Tools 的 C++ 桌面工具、Windows SDK 和 WebView2 Runtime。安装后新开 PowerShell 7，从重构工作树根目录执行：
+
+```powershell
+npm.cmd --prefix web ci
+npm.cmd --prefix web run desktop
+```
+
+第二条命令由本地 Tauri CLI 启动 Vite 和桌面窗口，不需要单独安装全局 CLI。开发服务器只监听 `127.0.0.1:1420`；如果端口已被占用，先关闭自己的旧开发进程。单独在浏览器打开不是桌面客户端，不会模拟 Rust 数据。
+
+[静态检查和本地编译命令](docs/development-workflow.md#phase-2-开发命令)不依赖旧 Python 客户端。
+
+## 保留的 0.8.25 基线
 
 TrainingFeedback is a new local-first PySide6 training desktop application. It
 is intentionally independent from the existing `Exercises@home` application,

@@ -5,6 +5,10 @@ candidate-specific evidence. Product retention and compatibility rules are
 owned by [development plan §13](../development-plan.md#13-version-retention-and-development-data-policy);
 the [development workflow](../development-workflow.md) owns version rotation.
 
+## 0.9.0 重构分支（未分发）
+
+[Phase 2 桌面开发版](../releases/0.9.0/design.md#首批桌面接口约定) `0.9.0-dev.2` 的版本源为 [Cargo.toml](../../src-tauri/Cargo.toml)。仅有应用信息命令；尚未实现数据根、数据库、动作库或外部合同，不能套用下列旧版数据身份。无安装候选或兼容性声明。
+
 ## Current implementation
 
 - Application: **0.8.25**
