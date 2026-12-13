@@ -4,7 +4,8 @@ import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from
 import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
 import { Button } from './Button';
 import { Library, RootToken } from './Reader';
-import { hasEdits } from './dirty';
+import { EditScope, hasEdits } from './dirty';
+import { Plans } from './PlanEditor';
 import type { ExerciseCard } from './desktop';
 import './style.css';
 
@@ -16,7 +17,7 @@ function App() {
   const [selection, select] = useState<ExerciseCard | null>(null);
   function navigate(target: Page) {
     if (target === page) return;
-    if (hasEdits() && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。')) return;
+    if (busy || (hasEdits('page') && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。'))) return;
     setPage(target);
   }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
@@ -45,6 +46,10 @@ function App() {
     try { await action(); } catch (e) { setNotice(message(e)); } finally { setBusy(false); }
   }
   function choose(mode: RootMode) {
+    if (hasEdits()) {
+      setNotice('还有未保存的输入。请返回计划页保存或放弃修改再切换目录。');
+      return;
+    }
     void update(async () => {
       const result = await selectRoot(mode, token);
       if (result.outcome === 'selected') {
@@ -78,10 +83,15 @@ function App() {
       {(!token || page === '设置') && directory}
       {token && page === '训练' && <section className="panel stack"><h2>准备开始训练</h2>
         <div><button className="primary" onClick={() => setPage('计划')}>查看计划</button></div></section>}
-      {token && page === '计划' && <section className="panel stack"><h2>准备训练动作</h2>
-        {selection && <p>已选：{selection.name} · 第 {selection.version} 版（未保存）</p>}
-        <div><button onClick={() => setPage('动作库')}>浏览动作库</button></div></section>}
-      {token && page === '动作库' && <Library token={token} choose={card => { select(card); setPage('计划'); }} />}
+      {token && <div hidden={page !== '计划'}>
+        <EditScope.Provider value="plan">
+          <Plans token={token} selection={selection} consume={() => select(null)} library={() => navigate('动作库')} />
+        </EditScope.Provider>
+      </div>}
+      {token && page === '动作库' && <Library token={token} choose={card => {
+        if (hasEdits('page') && !confirm('放弃尚未保存的动作编辑并进入计划？')) return;
+        select(card); setPage('计划');
+      }} />}
       {page === '设置' && <section className="panel stack"><h2>外观</h2>
         <label>主题 <select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
           <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>

@@ -282,6 +282,7 @@ function ExerciseEditor({ token, detail, exerciseKey, facets, busy, invalidField
     const input: CustomExerciseInput = {
       rootToken: token,
       exerciseKey: draft.exerciseKey,
+      expectedRef: detail?.origin === 'custom' ? detail.exerciseRef : null,
       name: draft.name.trim(),
       aliases: draft.aliases.map(a => a.trim()).filter(Boolean),
       category: draft.category,
@@ -572,7 +573,7 @@ function GovernancePanel({ token, detail, busy, run, refresh }: MaintenanceProps
             <ImpactSummary impact={preview.impact} />
             {preview.issues.map((issue, index) => <p className="danger" key={index}>{issue}</p>)}
             <label className="stack">申请理由
-              <textarea value={reason} onChange={e => setReason(e.target.value)} placeholder="记录本次{ACTION_LABELS[preview.action]}的原始理由" />
+              <textarea value={reason} onChange={e => setReason(e.target.value)} placeholder={`记录本次${ACTION_LABELS[preview.action]}的原始理由`} />
             </label>
             <label className="stack">发生时间（可选，保留原精度）
               <input value={occurredAt} onChange={e => setOccurredAt(e.target.value)} placeholder="如 2026-12-14 或带时区时间，可留空" />
@@ -580,7 +581,7 @@ function GovernancePanel({ token, detail, busy, run, refresh }: MaintenanceProps
             <div className="row">
               <Button className="primary" disabled={busy || !preview.canRequest || !reason.trim()} onClick={() => void run(async () => {
                 const created = await requestExerciseAction(
-                  token, preview.action, [detail.exerciseRef], reason.trim(), occurredAt.trim() || null);
+                  token, preview.action, [detail.exerciseRef], reason, occurredAt.trim() || null);
                 setPreview(null);
                 setActive(created);
                 await loadRequests();

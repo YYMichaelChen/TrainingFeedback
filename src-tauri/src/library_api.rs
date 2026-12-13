@@ -50,6 +50,7 @@ struct SetEnabled {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct SaveCustomExercise {
+    expected_ref: Option<String>,
     root_token: String,
     exercise_key: Option<String>,
     name: String,
@@ -70,6 +71,7 @@ struct SaveCustomExercise {
 impl From<SaveCustomExercise> for CustomExerciseInput {
     fn from(request: SaveCustomExercise) -> Self {
         Self {
+            expected_ref: request.expected_ref,
             exercise_key: request.exercise_key,
             name: request.name,
             aliases: request.aliases,

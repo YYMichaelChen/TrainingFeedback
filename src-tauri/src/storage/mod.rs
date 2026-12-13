@@ -1,4 +1,5 @@
 pub mod library;
+pub mod plans;
 mod root;
 pub mod training;
 
@@ -13,7 +14,7 @@ pub use root::{Candidate, Mode};
 
 const FORMAT: &str = "training-feedback.desktop";
 const FORMAT_VERSION: u32 = 1;
-const SCHEMA: u32 = 2;
+const SCHEMA: u32 = 3;
 
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -89,7 +90,8 @@ fn schema(conn: &Connection) -> rusqlite::Result<()> {
     ) STRICT;",
     )?;
     conn.execute_batch(include_str!("training.sql"))?;
-    conn.execute_batch(include_str!("library.sql"))
+    conn.execute_batch(include_str!("library.sql"))?;
+    conn.execute_batch(include_str!("plans.sql"))
 }
 
 fn initialize(path: &Path) -> RootResult<()> {

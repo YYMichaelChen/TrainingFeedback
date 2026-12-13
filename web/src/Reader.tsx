@@ -140,7 +140,7 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
     <Browse token={token} filters={filters} update={update} select={refresh} />
   </div>;
   return <div className="stack">
-    <div><button onClick={() => { if (!hasEdits() || confirm('放弃未保存的动作输入并返回？')) refresh(''); }}>返回动作库</button></div>
+    <div><button onClick={() => { if (!hasEdits('page') || confirm('放弃未保存的动作输入并返回？')) refresh(''); }}>返回动作库</button></div>
     {error && <p role="alert">{error}</p>}
     {detail && <Guidance detail={detail} />}
     {(creating || detail) && <Manage token={token} detail={detail ?? null} refresh={refresh} choose={choose} />}

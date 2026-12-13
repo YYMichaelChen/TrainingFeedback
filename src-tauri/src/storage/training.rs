@@ -4,7 +4,6 @@ use std::hash::{Hash, Hasher};
 use chrono::{DateTime, NaiveDate, Utc};
 use rusqlite::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
-use uuid::Uuid;
 
 use super::Store;
 use crate::prescription::{Occurrence, Prescription, Side, Unit};
@@ -15,11 +14,6 @@ use crate::session::{
     SessionController, SessionEvent, SessionEventKind, SessionOccurrence, SessionSnapshot,
     SessionStatus,
 };
-
-const PLAN_SUMMARY_SELECT: &str = "\
-    SELECT id, plan_id, revision_number, status, name, edit_version, \
-    COALESCE(json_array_length(occurrences_json), 0), created_at, activated_at \
-    FROM training_plan_revision";
 
 #[derive(Debug)]
 pub enum StoreError {
@@ -94,7 +88,7 @@ pub enum PlanRevisionStatus {
 }
 
 impl PlanRevisionStatus {
-    fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
+    pub(super) fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
         match value {
             "draft" => Ok(Self::Draft),
             "active" => Ok(Self::Active),
@@ -102,28 +96,6 @@ impl PlanRevisionStatus {
             _ => Err(rusqlite::Error::InvalidQuery),
         }
     }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PlanRevisionSummary {
-    pub id: String,
-    pub plan_id: String,
-    pub revision_number: u32,
-    pub status: PlanRevisionStatus,
-    pub name: String,
-    pub edit_version: u64,
-    pub occurrence_count: usize,
-    pub created_at: DateTime<Utc>,
-    pub activated_at: Option<DateTime<Utc>>,
-}
-
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PlanRevisionDetail {
-    pub summary: PlanRevisionSummary,
-    pub prescription: Prescription,
-    pub occurrences: Vec<Occurrence>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -166,191 +138,6 @@ impl Store {
             [],
             |row| row.get(0),
         )
-    }
-
-    pub fn create_plan_draft(
-        &self,
-        prescription: &Prescription,
-        now: DateTime<Utc>,
-    ) -> StoreResult<PlanRevisionSummary> {
-        let tx = self.begin_immediate()?;
-        let plan_id = Uuid::new_v4().to_string();
-        let revision_id = Uuid::new_v4().to_string();
-        let timestamp = format_ts(now);
-        tx.execute(
-            "INSERT INTO training_plan (id, created_at, updated_at) VALUES (?1, ?2, ?2)",
-            params![plan_id, timestamp],
-        )?;
-        tx.execute(
-            "INSERT INTO training_plan_revision \
-             (id, plan_id, revision_number, status, name, prescription_json, occurrences_json, edit_version, created_at) \
-             VALUES (?1, ?2, 1, 'draft', ?3, ?4, '[]', 1, ?5)",
-            params![
-                revision_id,
-                plan_id,
-                prescription.name,
-                serde_json::to_string(prescription)?,
-                timestamp,
-            ],
-        )?;
-        let summary = load_plan_summary(&tx, &revision_id)?;
-        tx.commit()?;
-        Ok(summary)
-    }
-
-    pub fn save_plan_draft(
-        &self,
-        revision_id: &str,
-        expected_edit_version: u64,
-        prescription: &Prescription,
-        now: DateTime<Utc>,
-    ) -> StoreResult<PlanRevisionSummary> {
-        let tx = self.begin_immediate()?;
-        let summary = load_plan_summary(&tx, revision_id)?;
-        if summary.status != PlanRevisionStatus::Draft
-            || summary.edit_version != expected_edit_version
-        {
-            return Err(StoreError::StaleTarget);
-        }
-        let timestamp = format_ts(now);
-        tx.execute(
-            "UPDATE training_plan_revision \
-             SET name = ?1, prescription_json = ?2, occurrences_json = '[]', edit_version = edit_version + 1 \
-             WHERE id = ?3 AND status = 'draft' AND edit_version = ?4",
-            params![
-                prescription.name,
-                serde_json::to_string(prescription)?,
-                revision_id,
-                expected_edit_version as i64,
-            ],
-        )?;
-        tx.execute(
-            "UPDATE training_plan SET updated_at = ?1 WHERE id = ?2",
-            params![timestamp, summary.plan_id],
-        )?;
-        let updated = load_plan_summary(&tx, revision_id)?;
-        tx.commit()?;
-        Ok(updated)
-    }
-
-    /// Compiles and validates the latest draft, supersedes the previously active
-    /// revision of the same plan, and activates the target in one transaction.
-    pub fn activate_plan_revision(
-        &self,
-        revision_id: &str,
-        expected_edit_version: u64,
-        now: DateTime<Utc>,
-    ) -> StoreResult<PlanRevisionSummary> {
-        let tx = self.begin_immediate()?;
-        let summary = load_plan_summary(&tx, revision_id)?;
-        if summary.status != PlanRevisionStatus::Draft
-            || summary.edit_version != expected_edit_version
-        {
-            return Err(StoreError::StaleTarget);
-        }
-        let prescription: Prescription = serde_json::from_str(&tx.query_row(
-            "SELECT prescription_json FROM training_plan_revision WHERE id = ?1",
-            [revision_id],
-            |row| row.get::<_, String>(0),
-        )?)?;
-        prescription.validate_for_activation()?;
-        let occurrences = prescription.expand()?;
-        if occurrences.is_empty() {
-            return Err(StoreError::Domain("计划至少需要一个可执行动作才能启用。"));
-        }
-        let timestamp = format_ts(now);
-        tx.execute(
-            "UPDATE training_plan_revision SET status = 'superseded' \
-             WHERE plan_id = ?1 AND status = 'active'",
-            [&summary.plan_id],
-        )?;
-        tx.execute(
-            "UPDATE training_plan_revision \
-             SET status = 'active', prescription_json = ?1, occurrences_json = ?2, activated_at = ?3 \
-             WHERE id = ?4 AND status = 'draft' AND edit_version = ?5",
-            params![
-                serde_json::to_string(&prescription)?,
-                serde_json::to_string(&occurrences)?,
-                timestamp,
-                revision_id,
-                expected_edit_version as i64,
-            ],
-        )?;
-        tx.execute(
-            "UPDATE training_plan SET updated_at = ?1 WHERE id = ?2",
-            params![timestamp, summary.plan_id],
-        )?;
-        let activated = load_plan_summary(&tx, revision_id)?;
-        tx.commit()?;
-        Ok(activated)
-    }
-
-    pub fn list_plan_revisions(&self, plan_id: &str) -> StoreResult<Vec<PlanRevisionSummary>> {
-        let mut stmt = self.conn.prepare(&format!(
-            "{PLAN_SUMMARY_SELECT} WHERE plan_id = ?1 ORDER BY revision_number DESC"
-        ))?;
-        let rows = stmt.query_map([plan_id], map_plan_summary_row)?;
-        rows.collect::<Result<Vec<_>, _>>()
-            .map_err(StoreError::from)
-    }
-
-    pub fn get_plan_revision(&self, revision_id: &str) -> StoreResult<Option<PlanRevisionDetail>> {
-        self.conn
-            .query_row(
-                "SELECT id, plan_id, revision_number, status, name, edit_version, prescription_json, occurrences_json, created_at, activated_at \
-                 FROM training_plan_revision WHERE id = ?1",
-                [revision_id],
-                |row| {
-                    let status: String = row.get(3)?;
-                    let occurrences_json: String = row.get(7)?;
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, String>(1)?,
-                        row.get::<_, i64>(2)? as u32,
-                        PlanRevisionStatus::from_db(&status)?,
-                        row.get::<_, String>(4)?,
-                        row.get::<_, i64>(5)? as u64,
-                        row.get::<_, String>(6)?,
-                        occurrences_json,
-                        row.get::<_, String>(8)?,
-                        row.get::<_, Option<String>>(9)?,
-                    ))
-                },
-            )
-            .optional()?
-            .map(
-                |(
-                    id,
-                    plan_id,
-                    revision_number,
-                    status,
-                    name,
-                    edit_version,
-                    prescription_json,
-                    occurrences_json,
-                    created_at,
-                    activated_at,
-                )| {
-                    let prescription = serde_json::from_str(&prescription_json)?;
-                    let occurrences: Vec<Occurrence> = serde_json::from_str(&occurrences_json)?;
-                    Ok(PlanRevisionDetail {
-                        summary: PlanRevisionSummary {
-                            id,
-                            plan_id,
-                            revision_number,
-                            status,
-                            name,
-                            edit_version,
-                            occurrence_count: occurrences.len(),
-                            created_at: parse_ts(&created_at)?,
-                            activated_at: activated_at.map(|v| parse_ts(&v)).transpose()?,
-                        },
-                        prescription,
-                        occurrences,
-                    })
-                },
-            )
-            .transpose()
     }
 
     pub fn get_unfinished_session_summary(&self) -> StoreResult<Option<SessionSummary>> {
@@ -652,39 +439,6 @@ impl Store {
 
 const SESSION_SUMMARY_SELECT: &str =
     "SELECT id, plan_name, training_date, status, started_at, ended_at FROM training_session";
-
-fn load_plan_summary(conn: &Connection, revision_id: &str) -> StoreResult<PlanRevisionSummary> {
-    conn.query_row(
-        &format!("{PLAN_SUMMARY_SELECT} WHERE id = ?1"),
-        [revision_id],
-        map_plan_summary_row,
-    )
-    .map_err(|error| match error {
-        rusqlite::Error::QueryReturnedNoRows => {
-            StoreError::NotFound("找不到指定的计划版本，请刷新计划列表。")
-        }
-        other => StoreError::from(other),
-    })
-}
-
-fn map_plan_summary_row(row: &Row<'_>) -> rusqlite::Result<PlanRevisionSummary> {
-    let status: String = row.get(3)?;
-    Ok(PlanRevisionSummary {
-        id: row.get(0)?,
-        plan_id: row.get(1)?,
-        revision_number: row.get::<_, i64>(2)? as u32,
-        status: PlanRevisionStatus::from_db(&status)?,
-        name: row.get(4)?,
-        edit_version: row.get::<_, i64>(5)? as u64,
-        occurrence_count: row.get::<_, i64>(6)? as usize,
-        created_at: parse_ts(&row.get::<_, String>(7)?)
-            .map_err(|_| rusqlite::Error::InvalidQuery)?,
-        activated_at: row
-            .get::<_, Option<String>>(8)?
-            .map(|value| parse_ts(&value).map_err(|_| rusqlite::Error::InvalidQuery))
-            .transpose()?,
-    })
-}
 
 fn map_session_summary_row(row: &Row<'_>) -> rusqlite::Result<SessionSummary> {
     let status: String = row.get(3)?;

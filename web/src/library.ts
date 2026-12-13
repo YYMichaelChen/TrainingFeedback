@@ -91,6 +91,7 @@ export interface CustomImageInput {
 }
 
 export interface CustomExerciseInput {
+  expectedRef: string | null;
   rootToken: string;
   exerciseKey: string | null;
   name: string;

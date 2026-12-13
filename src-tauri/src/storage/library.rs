@@ -216,6 +216,7 @@ pub struct CustomImageInput {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct CustomExerciseInput {
+    pub expected_ref: Option<String>,
     pub exercise_key: Option<String>,
     pub name: String,
     pub aliases: Vec<String>,
@@ -1031,6 +1032,11 @@ pub fn save_custom_exercise(
             record
         }
     };
+    if previous.as_ref().map(|p| p.content_sha256.as_str()) != input.expected_ref.as_deref()
+        || (previous.is_none() && input.exercise_key.is_some())
+    {
+        return Err(StoreError::StaleTarget);
+    }
     let exercise_key = input
         .exercise_key
         .clone()
@@ -1616,8 +1622,9 @@ fn build_reference_index(
     if table_exists(conn, "training_plan_revision")? {
         let mut stmt = conn.prepare(
             "SELECT r.id, r.plan_id, r.revision_number, r.status, r.name, t.value, count(*) \
-             FROM training_plan_revision r, json_tree(r.prescription_json) t \
-             WHERE r.status IN ('draft', 'active') AND t.key = 'sha256' \
+             FROM training_plan_revision r LEFT JOIN plan_draft d ON d.revision_id = r.id, \
+             json_tree(CASE WHEN r.status='draft' THEN d.document_json ELSE r.prescription_json END) t \
+             WHERE r.status IN ('draft', 'active') AND t.type='text' AND t.key IN ('exerciseRef','sha256') \
              GROUP BY r.id, t.value",
         )?;
         let rows = stmt.query_map([], |row| {
@@ -1728,11 +1735,11 @@ fn load_all_records(conn: &Connection, include_removed: bool) -> StoreResult<Vec
     let mut seen_bundled = HashSet::new();
     let mut records = Vec::new();
     for record in persisted {
-        if !include_removed && record.removed_at.is_some() {
-            continue;
-        }
         if record.origin == ExerciseOrigin::Bundled {
             seen_bundled.insert(record.content_sha256.clone());
+        }
+        if !include_removed && record.removed_at.is_some() {
+            continue;
         }
         records.push(record);
     }
@@ -1768,6 +1775,23 @@ pub fn list_exercises(store: &Store, search: &Search) -> StoreResult<Page> {
     }
 
     let mut records = load_all_records(&store.conn, true)?;
+    if !query.is_empty() {
+        let mut aliases = store
+            .conn
+            .prepare("SELECT exercise_key, alias FROM library_alias")?;
+        let mut extra = HashMap::<String, Vec<String>>::new();
+        for row in aliases.query_map([], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })? {
+            let (key, alias) = row?;
+            extra.entry(key).or_default().push(alias);
+        }
+        for record in &mut records {
+            if let Some(items) = extra.get(&record.exercise_key) {
+                record.aliases.extend_from_slice(items);
+            }
+        }
+    }
     records.retain(|record| {
         if search.origin.is_some_and(|origin| record.origin != origin) {
             return false;
@@ -1854,6 +1878,10 @@ pub fn list_exercises(store: &Store, search: &Search) -> StoreResult<Page> {
     });
 
     let mut hasher = DefaultHasher::new();
+    search.root_token.hash(&mut hasher);
+    for record in &records {
+        record.content_sha256.hash(&mut hasher);
+    }
     (
         root_scope(&store.conn)?,
         &query,
