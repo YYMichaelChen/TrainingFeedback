@@ -6,7 +6,7 @@ use tauri::{
     ipc::{InvokeBody, Request},
 };
 use training_feedback_desktop::{
-    application::{Desktop, RootState},
+    application::{Desktop, Preferences, RootState},
     catalog::{CatalogError, Detail, Page, Search, Size},
     storage::{Mode, RootError},
 };
@@ -106,6 +106,27 @@ pub fn get_app_info(app: AppHandle, request: Request<'_>) -> Result<AppInfo, Com
         app_version: app.package_info().version.to_string(),
         platform: std::env::consts::OS,
     })
+}
+
+#[tauri::command]
+pub fn get_preferences(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<Preferences, CommandError> {
+    decode::<Empty>(&request)?;
+    Ok(state.lock().map_err(|_| RootError::Io)?.preferences()?)
+}
+
+#[tauri::command]
+pub fn save_preferences(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<(), CommandError> {
+    let prefs: Preferences = decode(&request)?;
+    Ok(state
+        .lock()
+        .map_err(|_| RootError::Io)?
+        .save_preferences(&prefs)?)
 }
 
 #[tauri::command]

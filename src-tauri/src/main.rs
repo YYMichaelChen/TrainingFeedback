@@ -14,6 +14,8 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             api::get_app_info,
+            api::get_preferences,
+            api::save_preferences,
             api::get_root_state,
             api::select_root,
             api::list_exercises,

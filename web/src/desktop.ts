@@ -55,7 +55,18 @@ interface ExerciseSearch {
   limit: number;
 }
 
-interface Commands {
+export interface Preferences {
+  theme: 'system' | 'light' | 'dark';
+  scalePercent: number | null;
+}
+
+export function message(error: unknown): string {
+  return commandError(error).message;
+}
+
+export interface Commands {
+  get_preferences: { request: Record<string, never>; response: Preferences };
+  save_preferences: { request: Preferences; response: null };
   list_exercises: {
     request: ExerciseSearch;
     response: { items: ExerciseCard[]; nextCursor: string | null };
@@ -81,7 +92,7 @@ function commandError(error: unknown): CommandError {
   return { code: 'IPC_FAILED', message: '无法与桌面应用通信，请重新打开应用。' };
 }
 
-async function call<K extends keyof Commands>(
+export async function call<K extends keyof Commands>(
   command: K, request: Commands[K]['request'],
 ): Promise<Commands[K]['response']> {
   if (!isTauri()) {

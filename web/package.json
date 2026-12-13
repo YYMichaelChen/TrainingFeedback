@@ -2,7 +2,9 @@
   "name": "training-feedback-web",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
@@ -11,9 +13,13 @@
     "desktop:build": "cd .. && tauri build --no-bundle"
   },
   "dependencies": {
+    "@radix-ui/react-slot": "^1.5.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/api": "^2.10.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.10.0",

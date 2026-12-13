@@ -1,71 +1,85 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import {
-  getAppInfo, getRootState, selectRoot,
-  type AppInfo, type CommandError, type RootMode, type RootState,
-} from './desktop';
+import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from 'lucide-react';
+import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
+import { Button } from './Button';
+import { Library } from './Reader';
 import './style.css';
 
-type Startup = { state: 'loading' } | { state: 'ready'; info: AppInfo }
-  | { state: 'failed'; error: CommandError };
+const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
+type Page = keyof typeof pages;
 
 function App() {
-  const [startup, setStartup] = useState<Startup>({ state: 'loading' });
+  const [page, setPage] = useState<Page>('训练');
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
+  const [version, setVersion] = useState('');
   const [busy, setBusy] = useState(true);
   const [notice, setNotice] = useState('');
-
-  function report(error: CommandError) {
-    setNotice(error.message);
-  }
-
+  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null });
+  const token = root.state === 'ready' ? root.rootToken : null;
   useEffect(() => {
-    getAppInfo().then(info => {
-      setStartup({ state: 'ready', info });
-      return getRootState().then(setRoot, report);
-    }, (error: CommandError) => setStartup({ state: 'failed', error }))
-      .finally(() => setBusy(false));
+    Promise.allSettled([
+      getAppInfo().then(info => setVersion(info.appVersion)),
+      getRootState().then(setRoot), call('get_preferences', {}).then(setPrefs),
+    ]).then(results => {
+      setNotice(results.flatMap(r => r.status === 'rejected' ? [message(r.reason)] : []).filter((v,i,a) => a.indexOf(v) === i).join(' '));
+      setBusy(false);
+    });
   }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = prefs.theme;
+    document.documentElement.style.fontSize = `${prefs.scalePercent ?? 100}%`;
+  }, [prefs]);
 
-  async function choose(mode: RootMode) {
+  async function update(action: () => Promise<void>) {
     setBusy(true);
     setNotice('');
-    try {
-      const result = await selectRoot(mode, root.state === 'ready' ? root.rootToken : null);
-      if (result.outcome === 'selected') setRoot(result.root);
-    } catch (error) {
-      const failure = error as CommandError;
-      report(failure);
-      if (failure.code === 'STALE_TARGET') await getRootState().then(setRoot, report);
-    } finally {
-      setBusy(false);
-    }
+    try { await action(); } catch (e) { setNotice(message(e)); } finally { setBusy(false); }
   }
-
-  return (
-    <main>
-      <header>TRAINING FEEDBACK</header>
-      <h1>训练反馈</h1>
-      <div role="status">
-        {startup.state === 'loading' && '正在读取应用信息…'}
-        {startup.state === 'failed' && startup.error.message}
-        {startup.state === 'ready' && (
-          <>
-            <p>桌面开发版 · {startup.info.appVersion}</p>
-            <p>{root.state === 'ready' ? `当前数据目录：${root.displayName}` :
-              busy ? '正在读取数据目录…' : '尚未选择数据目录'}</p>
-            {notice && <p>{notice}</p>}
-          </>
-        )}
-      </div>
-      {startup.state === 'ready' && (
-        <div className="actions">
-          <button disabled={busy} onClick={() => choose('open')}>打开数据目录</button>
-          <button disabled={busy} onClick={() => choose('create')}>在空目录新建</button>
-        </div>
-      )}
+  function choose(mode: RootMode) {
+    void update(async () => {
+      const result = await selectRoot(mode, token);
+      if (result.outcome === 'selected') setRoot(result.root);
+    });
+  }
+  function save(next: Preferences) {
+    void update(async () => { await call('save_preferences', next); setPrefs(next); });
+  }
+  const directory = <section className="panel stack">
+    <h2>训练数据目录</h2>
+    <p>{root.state === 'ready' ? root.displayName : busy ? '正在读取数据目录…' : '先选择独立的数据目录。新建时请使用程序目录外的空文件夹。'}</p>
+    <div className="row">
+      <Button className="primary" disabled={busy} onClick={() => choose('open')}><FolderOpen />打开数据目录</Button>
+      <button disabled={busy} onClick={() => choose('create')}>在空目录新建</button>
+    </div>
+  </section>;
+  return <div className="shell">
+    <aside><div className="brand"><Activity />训练反馈</div>
+      <nav aria-label="主导航">{(Object.keys(pages) as Page[]).map(name => {
+        const Icon = pages[name];
+        return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => setPage(name)}><Icon />{name}</Button>;
+      })}</nav>
+    </aside>
+    <main key={token} className="stack">
+      <h1>{page}</h1>
+      {notice && <p role="alert">{notice}</p>}
+      {(!token || page === '设置') && directory}
+      {token && page === '训练' && <section className="panel stack"><h2>准备开始训练</h2>
+        <div><button className="primary" onClick={() => setPage('计划')}>查看计划</button></div></section>}
+      {token && page === '计划' && <section className="panel stack"><h2>准备训练动作</h2>
+        <div><button onClick={() => setPage('动作库')}>浏览动作库</button></div></section>}
+      {token && page === '动作库' && <Library token={token} />}
+      {page === '设置' && <section className="panel stack"><h2>外观</h2>
+        <label>主题 <select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
+          <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+        </select></label>
+        <label>界面缩放 <select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
+          <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}
+        </select></label>
+        <p className="muted">桌面开发版 · {version || '版本未读取'}</p>
+      </section>}
     </main>
-  );
+  </div>;
 }
 
 createRoot(document.getElementById('root')!).render(<App />);

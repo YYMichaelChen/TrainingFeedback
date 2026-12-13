@@ -92,16 +92,23 @@ impl Desktop {
     }
 
     pub fn preferences(&self) -> Result<Preferences, RootError> {
-        Ok(load(self.config.join("preferences.json"))?.unwrap_or_default())
+        let prefs: Preferences = load(self.config.join("preferences.json"))?.unwrap_or_default();
+        Self::validate_preferences(&prefs)?;
+        Ok(prefs)
     }
 
-    pub fn save_preferences(&self, prefs: &Preferences) -> Result<(), RootError> {
+    fn validate_preferences(prefs: &Preferences) -> Result<(), RootError> {
         if prefs
             .scale_percent
             .is_some_and(|n| !(80..=200).contains(&n) || n % 10 != 0)
         {
             return Err(RootError::Invalid);
         }
+        Ok(())
+    }
+
+    pub fn save_preferences(&self, prefs: &Preferences) -> Result<(), RootError> {
+        Self::validate_preferences(prefs)?;
         save(&self.config, "preferences.json", prefs)
     }
 
