@@ -1,7 +1,9 @@
 # Project Agent Rules
 
-TrainingFeedback is a native PySide6 Windows application with its own SQLite
-data root. The old `Exercises@home` repository is reference material only.
+TrainingFeedback targets Tauri 2, React/TypeScript and Rust on this rebuild branch.
+Read `docs/development-plan.md` (0.9.0 rules), `docs/releases/0.9.0/design.md`
+and `docs/development-workflow.md` before implementation. PySide6 paths below
+refer only to the retained 0.8.25 baseline. `Exercises@home` is reference only.
 
 ## Hard invariants
 

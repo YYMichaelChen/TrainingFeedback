@@ -1,5 +1,8 @@
 # TrainingFeedback
 
+> **0.9.0 重构分支**：[产品边界](docs/development-plan.md#090-重构适用规则) · [阶段与接口](docs/releases/0.9.0/design.md) · [工作树流程](docs/development-workflow.md#090-重构工作树)。
+> 以下运行与打包命令适用于保留的 0.8.25 基线，不是新桌面客户端的启动方式。
+
 TrainingFeedback is a new local-first PySide6 training desktop application. It
 is intentionally independent from the existing `Exercises@home` application,
 database, Streamlit UI, wardrobe data, and submission format.
@@ -8,7 +11,7 @@ database, Streamlit UI, wardrobe data, and submission format.
 
 - Application: `0.8.25`
 - Database schema: `26`
-- Current development release: [`0.8.25`](docs/designs/project-review-roadmap-2026-10.md)
+- Development target: [`0.9.0`](docs/releases/0.9.0/design.md) (rebuild branch only)
 - Latest GitHub distribution: [`v0.8.25`](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.25)
 - Version and candidate status: [`docs/history/README.md`](docs/history/README.md)
 

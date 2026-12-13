@@ -1,6 +1,6 @@
 # 0.9.0 开发计划：重建本地桌面应用
 
-**状态：已规划，尚未实施。** 这是一次重新开发，不是恢复旧的 0.9.0 源码，也不是在 PySide6 上更换主题。
+**状态：P1 规则与接口已确定，工程实现从 P2 开始。** 这是一次重新开发，不是恢复旧的 0.9.0 源码，也不是在 PySide6 上更换主题。
 从 [0.8.25 源码基线](https://github.com/YYMichaelChen/TrainingFeedback/tree/v0.8.25) 提取内置内容和业务规则，
 直接进入 0.9.0，不以 0.8.26～0.8.28 为前置版本。当前运行版本、支持范围与发布事实以[版本历史](../../history/README.md)为准。
 
@@ -23,9 +23,25 @@
 | 数据与通信 | SQLite + rusqlite，Serde 序列化。按用途定义列表摘要、详情、命令和错误类型，同步 TypeScript 类型。禁止把整行数据库记录或整份快照直接当页面模型。 |
 | 分发 | Tauri NSIS 安装包，GitHub Releases 分发。优先评估官方更新机制；先明确签名、产物和旧客户端交接边界，再决定应用内更新路径。 |
 
-采用独立的新根格式标识和初始化结构。只使用用户明确选择的新空目录或受支持的新格式根；旧版、未知、未来格式均在写入前拒绝，提示另选空目录，不自动发现、迁移、清空或覆盖旧数据。程序、用户数据与工作树分离。
+[重构适用规则](../../development-plan.md#090-重构适用规则)规定新根标识、旧目录拒绝顺序、版本身份和页面约束。
 
 一次业务操作的数据库写入同一事务完成；涉及附件的操作使用暂存、失败清理和恢复机制。保存时校验目标版本，避免用旧界面覆盖新状态。保留用户原文，未知不补零。应用、数据库、动作内容、计划和证据合同分别定版；不假定旧合同继续可导入。首次落地新 schema 或外部格式时按[版本政策](../../development-plan.md#131-application-versions-and-schema-changes)同步应用身份和支持映射。
+
+## 首批桌面接口约定
+
+以下是 P2 起采用的内部 IPC 边界，**不是已注册命令，也不是 AI 文件合同**。命令名用 snake_case，参数统一为 `request` 对象，Serde 字段与 TypeScript 使用 camelCase。Rust 定义响应和错误，前端走单一类型化调用入口。列表不传完整快照、图片字节或数据库行。
+
+| 阶段 | 命令与请求字段 | 返回与约束 |
+| --- | --- | --- |
+| P2 | `get_app_info {}` | `{appVersion, platform}`，取自新桌面构建，不读取根，不触发更新请求。作为首条真实 React → Tauri → Rust 往返。 |
+| P3 | `get_root_state {}` | `{state: 'unselected'}` 或 `{state: 'ready', rootToken, displayName}`。无根是正常状态，不隐式建库。 |
+| P3 | `select_root {mode, expectedRootToken}` | `mode` 仅为 `create` 或 `open`。后端调用原生目录选择器；初次选择令牌为 `null`。取消返回 `{outcome: 'cancelled'}`，成功返回 `{outcome: 'selected', root}`，其中 `root` 为就绪状态。按产品规范完成接管后才返回成功。 |
+| P4–P6 | `list_exercises {rootToken, query, area, cursor, limit}` | `{items, nextCursor}`；每项仅含 `exerciseRef, name, primaryAreas, position, thumbnail`。空搜索词表示全部，部位和游标可为 `null`，每页 1–50 条。 |
+| P4–P6 | `get_exercise {rootToken, exerciseRef}` | 仅返回指定版本的卡片字段、原图引用、步骤、呼吸、计数、常见错误、停止条件和可选扩展指导。引用过期需重新选择，不按同名动作替换。 |
+
+`rootToken` 是本次接管生成的临时字符串，不是路径。根相关请求必须匹配，切换后丢弃旧响应、游标和缓存。`exerciseRef` 为不透明的版本引用，仅用于调用。图片引用区分内置资源键、自定义资源句柄及不可用状态；组件只通过资源解析器获得可显示的地址。内置映射随包提供，查图不依赖个人库。
+
+命令失败以 `{code, message, field?}` 拒绝，`message` 为可直接展示的中文，`field` 仅用于定位控件。至少区分 `ROOT_NOT_EMPTY`、`ROOT_LEGACY`、`ROOT_UNSUPPORTED`、`ROOT_INCOMPLETE`、`STALE_TARGET`、`INVALID_INPUT` 和 `IO_FAILED`；不显示原始异常或代码。通知只在提交成功后发送，用于局部失效，不代替命令结果或触发整页历史重载。
 
 ## 四个一级页面
 

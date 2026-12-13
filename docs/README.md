@@ -9,15 +9,16 @@ routes current execution work; this file routes tracked project authority.
 - Current database schema: `26`
 - Current plan/evidence contract: `5`
 - Current catalog: `070-illustrated-3`
-- Current development release: [`0.8.25`](designs/project-review-roadmap-2026-10.md)
+- Current development target: [`0.9.0`](releases/0.9.0/design.md) (rebuild branch only)
 - GitHub distribution: `v0.8.25`
 - Formal compatibility baseline declared: no
 
-## 后续版本安排
+## 重构分支入口
 
-下一版为 [0.9.0 本地桌面应用重构开发计划](releases/0.9.0/design.md)：
-Tauri 2、React / TypeScript、Rust 和 SQLite，保留内置动作图文，重新设计四个一级页面。
-这是开发计划，不代表已实施或发布。当前交付事实见[版本历史](history/README.md)。
+[0.9.0 产品规则](development-plan.md#090-重构适用规则)规定新旧数据边界和日常使用方式；
+[开发计划](releases/0.9.0/design.md)定义首批 IPC 接口与阶段交付物；
+[工作树流程](development-workflow.md#090-重构工作树)说明如何接续开发。
+上面的应用、数据库、合同和动作库身份仍为可追溯的旧实现，见[版本历史](history/README.md)。
 
 ## 当前验证政策
 
