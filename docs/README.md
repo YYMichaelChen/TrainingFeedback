@@ -15,9 +15,9 @@ routes current execution work; this file routes tracked project authority.
 
 ## 后续版本安排
 
-`0.8.25` 按[全项目审视与版本安排](designs/project-review-roadmap-2026-10.md)
-处理历史摘要读取、根打开协调、包资源声明、当前测试硬限制和规范一致性。
-实际交付事实归版本历史；规划文档不代替实现与候选证据。
+下一版为 [0.9.0 本地桌面应用重构开发计划](releases/0.9.0/design.md)：
+Tauri 2、React / TypeScript、Rust 和 SQLite，保留内置动作图文，重新设计四个一级页面。
+这是开发计划，不代表已实施或发布。当前交付事实见[版本历史](history/README.md)。
 
 ## 当前验证政策
 
@@ -33,7 +33,8 @@ routes current execution work; this file routes tracked project authority.
 | Need | Authoritative document |
 | --- | --- |
 | Product, domain, data-root and release rules | [Product specification](development-plan.md) |
-| Review findings and assigned future versions 0.8.22–0.8.25 | [全项目审视与版本安排](designs/project-review-roadmap-2026-10.md) |
+| Planned 0.9.0 desktop rebuild, scope and milestones | [0.9.0 开发计划](releases/0.9.0/design.md) |
+| Historical review and scope for 0.8.22–0.8.25 | [全项目审视与版本安排](designs/project-review-roadmap-2026-10.md) |
 | Catalog content and initial-plan proposal | [Catalog and plan specification](initial-exercises-and-plan.md) |
 | Current release design | [v0.8.25 long-term reading and maintenance scope](designs/project-review-roadmap-2026-10.md) |
 | Separate action addition and plan saving; Save As plan-file templates | [0.8.20 开发记录](history/0.8.20/development.md) |
