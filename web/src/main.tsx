@@ -6,6 +6,7 @@ import { Button } from './Button';
 import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
+import { Training } from './TrainingPage';
 import type { ExerciseCard } from './desktop';
 import './style.css';
 
@@ -14,6 +15,7 @@ type Page = keyof typeof pages;
 
 function App() {
   const [page, setPage] = useState<Page>('训练');
+  const [focused, focus] = useState(false);
   const [selection, select] = useState<ExerciseCard | null>(null);
   function navigate(target: Page) {
     if (target === page) return;
@@ -70,7 +72,7 @@ function App() {
     </div>
   </section>;
   return <div className="shell">
-    <aside><div className="brand"><Activity />训练反馈</div>
+    <aside hidden={focused}><div className="brand"><Activity />训练反馈</div>
       <nav aria-label="主导航">{(Object.keys(pages) as Page[]).map(name => {
         const Icon = pages[name];
         return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => navigate(name)}><Icon />{name}</Button>;
@@ -78,11 +80,10 @@ function App() {
     </aside>
     <RootToken.Provider value={token ?? ''}>
     <main key={token} className="stack">
-      <h1>{page}</h1>
+      {!focused && <h1>{page}</h1>}
       {notice && <p role="alert">{notice}</p>}
       {(!token || page === '设置') && directory}
-      {token && page === '训练' && <section className="panel stack"><h2>准备开始训练</h2>
-        <div><button className="primary" onClick={() => setPage('计划')}>查看计划</button></div></section>}
+      {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus} />}
       {token && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
           <Plans token={token} selection={selection} consume={() => select(null)} library={() => navigate('动作库')} />

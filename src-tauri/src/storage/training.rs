@@ -480,7 +480,35 @@ fn build_start_preview(
     if PlanRevisionStatus::from_db(&status)? != PlanRevisionStatus::Active {
         return Err(StoreError::Domain("只能使用已启用的计划版本开始训练。"));
     }
-    let prescription: Prescription = serde_json::from_str(&prescription_json)?;
+    let mut prescription: Prescription = serde_json::from_str(&prescription_json)?;
+    // Re-read current eligibility, but never substitute a new version or rebind a name.
+    let mut checked = HashMap::new();
+    let mut verify = |pin: &mut crate::prescription::ExercisePin| -> StoreResult<()> {
+        let reference = &pin.content.sha256;
+        if !checked.contains_key(reference) {
+            let live = super::library::eligible_pin(conn, reference, false)?;
+            for asset in live.assets.iter().filter(|a| a.required || a.is_usable()) {
+                super::library::frozen_image(conn, &asset.sha256)?;
+            }
+            checked.insert(reference.clone(), live);
+        }
+        let live = &checked[reference];
+        pin.reviewed = live.reviewed;
+        if pin != live {
+            return Err(StoreError::StaleTarget);
+        }
+        Ok(())
+    };
+    for item in &mut prescription.items {
+        match item {
+            crate::prescription::PlanItem::Action(action) => verify(&mut action.exercise)?,
+            crate::prescription::PlanItem::Group(group) => {
+                for member in &mut group.members {
+                    verify(&mut member.exercise)?;
+                }
+            }
+        }
+    }
     prescription.validate_for_activation()?;
     let occurrences = prescription.expand()?;
     if occurrences.is_empty() {
@@ -500,7 +528,7 @@ fn build_start_preview(
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     plan_revision_id.hash(&mut hasher);
     edit_version.hash(&mut hasher);
-    prescription_json.hash(&mut hasher);
+    serde_json::to_vec(&prescription)?.hash(&mut hasher);
     training_date.hash(&mut hasher);
     let token = format!("{:016x}", hasher.finish());
     Ok((

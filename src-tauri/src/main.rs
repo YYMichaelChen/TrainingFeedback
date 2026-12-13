@@ -3,6 +3,7 @@
 mod api;
 mod library_api;
 mod plan_api;
+mod training_api;
 
 use std::sync::Mutex;
 use tauri::Manager;
@@ -54,6 +55,7 @@ fn main() {
             plan_api::diff_plans,
             plan_api::discard_plan,
             plan_api::list_plan_revisions,
+            training_api::training,
             api::get_exercise_image
         ])
         .run(tauri::generate_context!())

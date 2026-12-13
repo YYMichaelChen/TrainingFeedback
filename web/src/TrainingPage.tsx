@@ -1,0 +1,339 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { call, message } from './desktop';
+import { useDirty } from './dirty';
+import { Prescription, Recorded } from './Execution';
+import { Guidance } from './Reader';
+import {
+  label, outcomes, reasons, sides, statuses, units,
+  type Action, type Actual, type Change, type HomePlan, type Outcome,
+  type PreviewView, type Reason, type RecordingScope, type Round, type SessionView,
+  type Step, type View,
+} from './training';
+
+type Row = { amount: string; side: '' | 'left' | 'right'; order: number; note: string };
+
+function nextAlternatingOrder(step: Step, rows: Row[]): number {
+  for (const dose of step.sets) {
+    const total = rows.some(row => row.order === dose.order && row.side === '');
+    const left = rows.some(row => row.order === dose.order && row.side === 'left');
+    const right = rows.some(row => row.order === dose.order && row.side === 'right');
+    if (!total && !(left && right)) return dose.order;
+  }
+  return step.sets[0]?.order ?? 1;
+}
+
+function validateActual(rows: Row[], step: Step, alternate: boolean): string {
+  if (!rows.length) return '请至少添加一行实际完成的剂量。';
+  const seen = new Set<string>();
+  const scopes = new Map<number, RecordingScope>();
+  for (const row of rows) {
+    const text = row.amount.trim();
+    if (!text) {
+      if (alternate) return '请填写交替动作的实际次数。';
+      if (step.unit !== 'free' || !row.note.trim()) {
+        return '请填写实际剂量；自由剂量不填数值时需填写本组说明。';
+      }
+    } else {
+      const value = Number(text);
+      if (!Number.isFinite(value) || value < 0) return '实做剂量必须是有限且非负的数值。';
+      if (alternate && !Number.isInteger(value)) return '交替动作的实际次数必须是非负整数。';
+    }
+    if (alternate) {
+      const scope: RecordingScope = row.side ? 'sides' : 'total';
+      const key = `${row.order}:${row.side || 'total'}`;
+      if (seen.has(key)) return '同一计划组的同一侧不能重复记录。';
+      seen.add(key);
+      const previous = scopes.get(row.order);
+      if (previous && previous !== scope) return '同一计划组不能同时记录总次数和左右次数。';
+      scopes.set(row.order, scope);
+    }
+  }
+  return '';
+}
+
+function Home({ plans, openPlans, preview }: {
+  plans: HomePlan[];
+  openPlans: () => void;
+  preview: (revision: string) => void;
+}) {
+  return <section className="stack">
+    <h2>今天练什么？</h2>
+    {plans.length > 0 ? <>
+      <p className="muted">选择一个已启用的计划，先核对展开后的动作、轮次、侧别和休息，再确认开始。</p>
+      {plans.map(plan => <div className="panel row" key={plan.revision}>
+        <strong>{plan.name}</strong>
+        <span className="muted">版本 {plan.version}</span>
+        <button className="primary" onClick={() => preview(plan.revision)}>预览并开始</button>
+      </div>)}
+      <div><button onClick={openPlans}>管理或启用其他计划</button></div>
+    </> : <div className="panel stack">
+      <p>还没有已启用的计划。</p>
+      <p className="muted">在计划页新建并启用计划，或导入外部计划文件保存为草稿后再启用。</p>
+      <div><button className="primary" onClick={openPlans}>前往计划页创建或导入</button></div>
+    </div>}
+  </section>;
+}
+
+function Preview({ view, back, start, retry }: {
+  view: PreviewView;
+  back: () => void;
+  start: () => void;
+  retry: () => void;
+}) {
+  return <section className="stack">
+    <div className="row"><h2>{view.name}</h2><span className="muted">训练日期 {view.date} · 共 {view.steps.length} 个位置</span></div>
+    {view.unreviewed.length > 0 && <p className="danger">以下动作尚未通过外部审核，确认开始将按当前冻结内容执行：{view.unreviewed.join('、')}</p>}
+    <div className="stack">{view.steps.map(step => <section className="panel" key={step.position}><Prescription step={step} /></section>)}</div>
+    <div className="row">
+      <button onClick={back}>返回</button>
+      <button onClick={retry}>重新核对</button>
+      <button className="primary" onClick={start}>确认开始训练</button>
+    </div>
+  </section>;
+}
+
+function Runner({ session: s, round, cancelRound, send }: {
+  session: SessionView;
+  round: Round | null;
+  cancelRound: () => void;
+  send: (change: Change) => void;
+}) {
+  const [note, setNote] = useState('');
+  const [outcome, setOutcome] = useState<Outcome>('completed');
+  const [rows, setRows] = useState<Row[]>([]);
+  const [abort, setAbort] = useState(false);
+  const [reason, setReason] = useState<Reason | ''>('');
+  const [abortNote, setAbortNote] = useState('');
+  const [error, setError] = useState('');
+  const dirty = Boolean(note || outcome !== 'completed' || rows.length || reason || abortNote);
+  useDirty(dirty);
+
+  const step = s.step;
+  const paused = s.status === 'paused';
+  const alternate = typeof step.mode === 'object';
+  const manual = outcome === 'partial' || outcome === 'exceeded';
+  const next = s.progress[step.position + 1];
+  const recordedCount = s.progress.filter(item => item.outcome !== null).length;
+
+  function change(action: Change) {
+    if (dirty && !confirm('有未保存的记录。确定放弃并继续？取消可返回保存。')) return;
+    send(action);
+  }
+
+  function update(index: number, patch: Partial<Row>) {
+    setRows(rows.map((row, i) => i === index ? { ...row, ...patch } : row));
+  }
+
+  function record() {
+    const problem = manual ? validateActual(rows, step, alternate) : '';
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    const actual: Actual[] = manual ? rows.map(row => ({
+      unit: step.unit,
+      value: row.amount.trim() ? Number(row.amount) : null,
+      note: row.note,
+      side: alternate ? row.side || null : step.side,
+      ...(alternate ? {
+        plannedSetOrder: row.order,
+        recordingScope: (row.side ? 'sides' : 'total') as RecordingScope,
+      } : {}),
+    })) : [];
+    setError('');
+    send({ kind: 'record', occurrence: s.occurrence, outcome, actual, note });
+  }
+
+  return <div className="stack">
+    <div className="row">
+      <strong>{s.name} · {s.date} · {label(statuses, s.status)}</strong>
+      <span className="muted">已记录 {recordedCount} / {s.progress.length}</span>
+      {s.previous && <strong className="danger">前一天训练未完成</strong>}
+      {paused
+        ? <button className="primary" onClick={() => change({ kind: 'resume' })}>继续训练</button>
+        : <button onClick={() => change({ kind: 'pause' })}>暂停训练</button>}
+      <button className="danger" onClick={() => setAbort(!abort)}>中止训练</button>
+    </div>
+    {s.previous && <p className="muted">凌晨 02:00 后，早于当天的未结束训练会标记为前一天训练；继续执行仍按 {s.date} 记录。</p>}
+    {paused && <section className="panel stack">
+      <h3>训练已暂停</h3>
+      <p className="muted">暂停于 {s.pausedAt ? new Date(s.pausedAt).toLocaleString() : '未记录'}。暂停不会保存未提交的输入，恢复后可继续当前位置。</p>
+    </section>}
+    {abort && <section className="panel stack">
+      <h3>中止后不能恢复</h3>
+      <label>中止原因 <select aria-label="中止原因" value={reason} onChange={e => setReason(e.target.value as Reason)}>
+        <option value="">请选择中止原因</option>
+        {Object.entries(reasons).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+      </select></label>
+      <textarea value={abortNote} onChange={e => setAbortNote(e.target.value)} placeholder="中止补充说明（可选，保留原文）" />
+      <div className="row">
+        <button onClick={() => { setAbort(false); setReason(''); setAbortNote(''); }}>取消</button>
+        <button className="danger" disabled={!reason} onClick={() => {
+          if (reason && confirm('确认中止训练？中止后不能恢复或撤回，未保存的输入将放弃。')) {
+            send({ kind: 'abort', reason, note: abortNote });
+          }
+        }}>确认中止</button>
+      </div>
+    </section>}
+    <div className="split">
+      <section className="panel stack">
+        <Prescription step={step} />
+        <p className="muted">{next
+          ? `下一位置：${next.position + 1}. ${next.name}${next.round ? ` · 第 ${next.round} 轮` : ''}${next.side ? ` · ${label(sides, next.side)}` : ''}`
+          : '已到最后一个位置'}</p>
+        {s.result ? <>
+          <Recorded result={s.result} />
+          {!paused && !abort && <div className="row">
+            <button onClick={() => {
+              const batch = s.result?.batchId;
+              if (confirm(batch ? '撤回这一整批结果？对应实做组和备注会归档后清空。' : '撤回该结果和实做剂量？原内容会归档后清空。')) {
+                send(batch ? { kind: 'retractBatch', batch } : { kind: 'retract', occurrence: s.occurrence });
+              }
+            }}>{s.result.batchId ? '整批撤回' : '撤回结果'}</button>
+          </div>}
+        </> : !paused && !abort && <>
+          <label>执行结果 <select value={outcome} onChange={e => {
+            const value = e.target.value as Outcome;
+            if ((value === 'completed' || value === 'not_completed') && rows.length) {
+              if (!confirm('切换将清空已填的实做剂量。确定继续？')) return;
+              setRows([]);
+            }
+            setOutcome(value);
+            setError('');
+          }}>{Object.entries(outcomes).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>
+          {outcome === 'completed' && <p className="muted">只确认完成处方剂量，不推断动作质量、疼痛或疲劳。</p>}
+          {outcome === 'not_completed' && <p className="muted">未完成不会生成实际剂量，可保留本次原文备注。</p>}
+          {manual && <>
+            <h3>实做记录（每行一组或一侧）</h3>
+            {alternate && <p className="muted">同一计划组只能选择总次数或分别记录左右，不会自动补齐另一侧；未记录的起始侧保持未知。</p>}
+            {rows.map((row, index) => <div key={index} className="row">
+              {alternate && <>
+                <select aria-label="计划剂量组" value={row.order} onChange={e => update(index, { order: Number(e.target.value) })}>
+                  {step.sets.map(dose => <option key={dose.order} value={dose.order}>计划第 {dose.order} 组</option>)}
+                </select>
+                <select aria-label="记录口径" value={row.side} onChange={e => update(index, { side: e.target.value as Row['side'] })}>
+                  <option value="">总次数</option>
+                  <option value="left">左侧</option>
+                  <option value="right">右侧</option>
+                </select>
+              </>}
+              <label>实做 {index + 1} <input size={6} inputMode="decimal" value={row.amount} onChange={e => update(index, { amount: e.target.value })} /> {label(units, step.unit)}</label>
+              <input aria-label={`第 ${index + 1} 行说明`} placeholder={step.unit === 'free' && !alternate ? '本组说明（自由剂量必填）' : '本组说明（可选）'} value={row.note} onChange={e => update(index, { note: e.target.value })} />
+              <button onClick={() => setRows(rows.filter((_, i) => i !== index))}>移除</button>
+            </div>)}
+            <div><button onClick={() => setRows([...rows, {
+              amount: '',
+              side: '',
+              note: '',
+              order: alternate ? nextAlternatingOrder(step, rows) : step.sets[0]?.order ?? 1,
+            }])}>添加实做记录</button></div>
+          </>}
+          <textarea aria-label="本次动作备注" value={note} onChange={e => setNote(e.target.value)} placeholder="本次动作备注（可选，保留原文）" />
+          {error && <p role="alert">{error}</p>}
+          <div><button className="primary" disabled={manual && rows.length === 0} onClick={record}>
+            {outcome === 'completed' ? '按计划完成' : '保存结果（停在当前位置）'}
+          </button></div>
+        </>}
+        {step.group && !paused && !abort && !s.proposed && <div>
+          {!round && <button disabled={dirty} onClick={() => send({ kind: 'previewRound' })}>预览整轮确认</button>}
+          {round && <section className="panel stack">
+            <h3>整轮确认预览</h3>
+            <p className="muted">只确认以下尚未记录的位置；确认后如需修改须整批撤回。</p>
+            {round.steps.map(item => <Prescription key={item.position} step={item} />)}
+            <div className="row">
+              <button className="primary" disabled={dirty} onClick={() => send({ kind: 'confirmRound', token: round.token })}>全部按计划完成</button>
+              <button onClick={cancelRound}>取消</button>
+            </div>
+          </section>}
+        </div>}
+        {!paused && !abort && <div className="row">
+          <select aria-label="选择训练位置" value={step.position} onChange={e => change({ kind: 'navigate', position: Number(e.target.value) })}>
+            {s.progress.map(item => <option key={item.position} value={item.position}>
+              {item.position + 1}. {item.name} {item.round && `第${item.round}轮`} {item.side && label(sides, item.side)} · {item.outcome ? label(outcomes, item.outcome) : '未记录'}
+            </option>)}
+          </select>
+          <button disabled={step.position === 0} onClick={() => change({ kind: 'navigate', position: step.position - 1 })}>上一位置</button>
+          <button disabled={step.position + 1 >= s.progress.length} onClick={() => change({ kind: 'navigate', position: step.position + 1 })}>下一位置</button>
+          {s.proposed
+            ? <button className="primary" onClick={() => { if (confirm('确认结束？结束后不能撤回结果。')) send({ kind: 'finish' }); }}>结束训练 · {label(statuses, s.proposed)}</button>
+            : <button onClick={() => change({ kind: 'next' })}>下一未记录位置</button>}
+        </div>}
+      </section>
+      <Guidance detail={s.guidance} />
+    </div>
+  </div>;
+}
+
+export function Training({ token, plans, history, focus }: {
+  token: string;
+  plans: () => void;
+  history?: (active: boolean) => ReactNode;
+  focus: (value: boolean) => void;
+}) {
+  const [view, setView] = useState<View>();
+  const [round, setRound] = useState<Round | null>(null);
+  const [focused, setFocused] = useState(false);
+  const [historyEpoch, setHistoryEpoch] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const focusRef = useRef(focus);
+  useEffect(() => { focusRef.current = focus; }, [focus]);
+
+  async function send(action: Action) {
+    setError('');
+    setBusy(true);
+    try {
+      const result = await call('training', { rootToken: token, action });
+      if (result.kind === 'round') {
+        setRound(result);
+      } else {
+        if (view?.kind === 'session' && result.kind !== 'session') {
+          setFocused(false);
+          setHistoryEpoch(epoch => epoch + 1);
+        }
+        setRound(null);
+        setView(result);
+      }
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useDirty(busy);
+  useEffect(() => {
+    setView(undefined);
+    setRound(null);
+    setFocused(false);
+    void send({ kind: 'home' });
+  }, [token]);
+  const active = view?.kind === 'session';
+  useEffect(() => { focus(active && focused); }, [active, focused, focus]);
+  useEffect(() => () => focusRef.current(false), []);
+
+  return <div className="stack">
+    {error && <p role="alert">{error}</p>}
+    {active && <div className="row">
+      <button onClick={() => setFocused(value => !value)}>{focused ? '退出专注布局' : '进入专注布局'}</button>
+      <span className="muted">专注布局可收起侧栏，在原页面继续当前训练。</span>
+    </div>}
+    <fieldset disabled={busy} className="stack">
+      {!view && (busy ? <p role="status">正在读取训练…</p> : <button onClick={() => void send({ kind: 'home' })}>重新读取</button>)}
+      {view?.kind === 'home' && <Home plans={view.plans} openPlans={plans} preview={revision => void send({ kind: 'preview', revision })} />}
+      {view?.kind === 'preview' && <Preview view={view}
+        back={() => void send({ kind: 'home' })}
+        retry={() => void send({ kind: 'preview', revision: view.revision })}
+        start={() => void send({ kind: 'start', revision: view.revision, token: view.token })} />}
+      {view?.kind === 'session' && <Runner key={`${view.id}:${view.version}`} session={view} round={round}
+        cancelRound={() => setRound(null)}
+        send={change => void send({ kind: 'update', id: view.id, version: view.version, change })} />}
+      {view?.kind === 'ended' && <section className="panel stack">
+        <h2>训练已结束 · {label(statuses, view.status)}</h2>
+        <p className="muted">训练结果已冻结保存；可在下方历史中查看详情，并在次日填写反馈。</p>
+        <div><button className="primary" onClick={() => void send({ kind: 'home' })}>返回训练首页</button></div>
+      </section>}
+    </fieldset>
+    <div key={historyEpoch} className="stack">{history?.(active)}</div>
+  </div>;
+}
