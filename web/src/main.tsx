@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from 'lucide-react';
 import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
@@ -20,6 +20,11 @@ type Page = keyof typeof pages;
 
 function App() {
   const [page, setPage] = useState<Page>('训练');
+  const main = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    main.current?.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+  }, [page]);
   const [focused, focus] = useState(false);
   const [selection, select] = useState<ExerciseCard | null>(null);
   function navigate(target: Page) {
@@ -100,7 +105,7 @@ function App() {
       })}</nav>
     </aside>
     <RootToken.Provider value={token ?? ''}>
-    <main key={token} className="stack">
+    <main key={token} ref={main} className="stack">
       {!focused && <h1>{page}</h1>}
       {notice && <p role="alert">{notice}</p>}
       {(!token || page === '设置') && directory}
@@ -113,7 +118,6 @@ function App() {
         </EditScope.Provider>
       </div>}
       {token && page === '动作库' && <Library token={token} choose={card => {
-        if (hasEdits('page') && !confirm('放弃尚未保存的动作编辑并进入计划？')) return;
         select(card); setPage('计划');
       }} />}
       {page === '设置' && <section className="panel stack"><h2>外观</h2>

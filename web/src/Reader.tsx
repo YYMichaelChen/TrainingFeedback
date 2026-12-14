@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { call, getExercise, listExercises, message, resolveImage, type Commands, type ExerciseCard, type ExerciseDetail, type ExerciseSearch, type ImageRef, type PositionKey } from './desktop';
-import { Manage } from './Manage';
+import { CustomActions, ImportExercise } from './Manage';
 import { Zoom } from './Zoom';
-import { hasEdits } from './dirty';
 
 export const RootToken = createContext('');
 
@@ -28,7 +27,7 @@ export function Picture({ image, alt, thumbnail = false }: { image: ImageRef; al
     <img src={source} alt={alt} onError={() => setReason('图片损坏，请参考文字指导。')} />;
 }
 
-export function Guidance({ detail: d }: { detail: ExerciseDetail }) {
+export function Guidance({ detail: d, showName = true }: { detail: ExerciseDetail; showName?: boolean }) {
   const [text, showText] = useState(true);
   return <div className="stack">
     <div className="readTabs row">
@@ -38,7 +37,8 @@ export function Guidance({ detail: d }: { detail: ExerciseDetail }) {
     <article className={`reader split ${text ? 'showText' : 'showImage'}`}>
       <Zoom caption={d.caption} key={d.exerciseRef}><Picture image={d.original} alt={d.caption} /></Zoom>
       <section className="stack">
-        <h2>{d.name}</h2><p>{d.purpose}</p>
+        {showName && <h2>{d.name}</h2>}
+        <p>{d.purpose}</p>
         <h3>起始姿势</h3><p>{d.startingPosition}</p>
         <ol>{d.steps.map(s => <li key={s.order}>{s.text}</li>)}</ol>
         <p>呼吸：{d.breathing}</p><p>计数：{d.counting}</p>
@@ -104,8 +104,6 @@ function Browse({ token, select, filters, update }: {
       <select aria-label="动作来源" value={filters.origin ?? ''} onChange={e => filter({ origin: e.target.value as 'bundled'|'custom' || null })}>
         <option value="">全部来源</option><option value="bundled">内置</option><option value="custom">自定义</option>
       </select>
-      <label><input type="checkbox" checked={!!filters.enabled} onChange={e => filter({ enabled: e.target.checked || null })} />仅已启用</label>
-      <label><input type="checkbox" checked={!!filters.removed} onChange={e => filter({ removed: e.target.checked })} />查看已移除</label>
     </div>
     {error && <p role="alert">{error}</p>}
     {!cards.length && !busy && !error && <p>未找到匹配动作，请调整搜索条件。</p>}
@@ -119,11 +117,20 @@ function Browse({ token, select, filters, update }: {
 }
 
 export function Library({ token, choose }: { token: string; choose: (card: ExerciseCard) => void }) {
-  const [filters, update] = useState<ExerciseSearch>({ rootToken: token, query: '', area: null, cursor: null, limit: 16, removed: false });
+  const [filters, update] = useState<ExerciseSearch>({ rootToken: token, query: '', area: null, cursor: null, limit: 16 });
   const [selected, select] = useState('');
-  const [creating, create] = useState(false);
   const [detail, setDetail] = useState<ExerciseDetail>();
-  const [revision, reload] = useState(0);
+  const summary = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const header = summary.current;
+    const container = header?.parentElement;
+    if (!header || !container) return;
+    const observer = new ResizeObserver(() => {
+      container.style.setProperty('--summary-height', `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [detail]);
   const [error, setError] = useState('');
   useEffect(() => {
     if (!selected) return;
@@ -131,18 +138,39 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
     getExercise(token, selected).then(d => { if (active) setDetail(d); })
       .catch(e => { if (active) setError(message(e)); });
     return () => { active = false; };
-  }, [token, selected, revision]);
-  function refresh(ref = selected) {
-    setError(''); setDetail(undefined); create(false); select(ref); reload(r => r + 1);
+  }, [token, selected]);
+
+  function open(ref: string) {
+    setError('');
+    setDetail(undefined);
+    select(ref);
+    document.querySelector('main')?.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
-  if (!selected && !creating) return <div className="stack">
-    <div><button className="primary" onClick={() => create(true)}>新建自定义动作</button></div>
-    <Browse token={token} filters={filters} update={update} select={refresh} />
+
+  if (!selected) return <div className="stack">
+    <ImportExercise token={token} imported={open} />
+    <Browse token={token} filters={filters} update={update} select={open} />
   </div>;
-  return <div className="stack">
-    <div><button onClick={() => { if (!hasEdits('page') || confirm('放弃未保存的动作输入并返回？')) refresh(''); }}>返回动作库</button></div>
+  return <div className="stack libraryDetail">
+    <div><button onClick={() => open('')}>返回动作库</button></div>
     {error && <p role="alert">{error}</p>}
-    {detail && <Guidance detail={detail} />}
-    {(creating || detail) && <Manage token={token} detail={detail ?? null} refresh={refresh} choose={choose} />}
+    {!detail && !error && <p role="status">正在读取动作指导…</p>}
+    {detail && <>
+      <header ref={summary} className="panel row exerciseSummary">
+        <div>
+          <div className="row">
+            <h2>{detail.name}</h2>
+            <span className="muted">{detail.origin === 'bundled' ? '内置' : '自定义'} · {detail.category === 'main' ? '主动作' : '辅助动作'}</span>
+          </div>
+          <p className="muted">{detail.position} · 主要部位：{detail.primaryAreas.join('、')}
+            {detail.secondaryAreas.length > 0 && ` · 次要部位：${detail.secondaryAreas.join('、')}`}</p>
+          {detail.unavailableReason && <p role="alert">{detail.unavailableReason}</p>}
+        </div>
+        <button className="primary" disabled={!detail.eligible} onClick={() => choose(detail)}>用于计划</button>
+      </header>
+      {detail.origin === 'custom' && <CustomActions token={token} detail={detail} done={open} />}
+      <Guidance detail={detail} showName={false} />
+    </>}
   </div>;
 }

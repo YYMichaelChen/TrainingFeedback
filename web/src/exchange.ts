@@ -13,7 +13,6 @@ export interface PlanImportPreview {
   warnings: PlanIssue[];
   diff: PlanDiffEntry[];
   occurrences: PlanOccurrence[];
-  unreviewed: string[];
 }
 
 export interface ExportedFile {

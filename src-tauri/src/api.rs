@@ -40,7 +40,7 @@ pub struct AppInfo {
 #[derive(Serialize)]
 pub struct CommandError {
     code: &'static str,
-    message: &'static str,
+    message: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     field: Option<&'static str>,
 }
@@ -82,7 +82,7 @@ impl From<RootError> for CommandError {
         };
         Self {
             code,
-            message,
+            message: message.into(),
             field: matches!(error, RootError::Invalid).then_some("request"),
         }
     }
@@ -92,15 +92,19 @@ impl From<StoreError> for CommandError {
     fn from(error: StoreError) -> Self {
         Self {
             code: error.code(),
-            message: error.message(),
+            message: error.message().into(),
             field: None,
         }
     }
 }
 
 impl CommandError {
-    pub(crate) fn invalid(message: &'static str) -> Self {
-        StoreError::Domain(message).into()
+    pub(crate) fn invalid(message: impl Into<String>) -> Self {
+        Self {
+            code: "INVALID_INPUT",
+            message: message.into(),
+            field: None,
+        }
     }
 }
 
@@ -195,7 +199,7 @@ impl From<CatalogError> for CommandError {
         };
         Self {
             code,
-            message,
+            message: message.into(),
             field: None,
         }
     }

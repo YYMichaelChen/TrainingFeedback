@@ -141,7 +141,6 @@ export type PreviewView = {
   name: string;
   date: string;
   steps: Step[];
-  unreviewed: string[];
 };
 
 export type EndedView = { kind: 'ended'; status: EndedStatus };

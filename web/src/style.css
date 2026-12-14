@@ -22,6 +22,7 @@ h3 { font-size: 1.08rem; }
 p, li { white-space: pre-wrap; }
 img { width: 100%; object-fit: contain; display: block; }
 figcaption, .muted { color: var(--muted); font-size: .93rem; }
+#root { container: viewport / inline-size; }
 .shell { display: flex; flex-wrap: wrap; align-items: start; }
 aside { flex: 1 0 min(12rem,100%); background: var(--paper); padding: 1rem; border-bottom: 1px solid var(--edge); }
 .brand { display: flex; gap: .65rem; align-items: center; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
@@ -29,6 +30,12 @@ nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(7.5rem,10
 nav button { border: none; font-weight: 600; }
 nav [aria-current], button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
 main { flex: 8 0 min(32rem,100%); padding: clamp(.7rem,3vw,2.25rem); margin-inline: auto; max-width: 95rem; }
+@container viewport (min-width: 44rem) {
+  .shell { height: 100dvh; flex-wrap: nowrap; }
+  aside, main { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  aside { border-bottom: 0; border-right: 1px solid var(--edge); }
+  main { scrollbar-gutter: stable; }
+}
 .stack { display: grid; gap: 1rem; align-content: start; }
 .row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .split, .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(22rem,100%),1fr)); gap: 1rem; align-items: start; }
@@ -52,6 +59,27 @@ dialog[open] { width: 95vw; height: 95vh; background: var(--paper); border: 1px 
 dialog::backdrop { background: #0009; }
 .canvas { min-height: 8rem; overflow: auto; touch-action: none; background: white; cursor: grab; }
 .canvas img { height: 100%; pointer-events: none; user-select: none; }
+.importBody { margin-top: 1rem; }
+.fileError { user-select: text; margin-block: .5rem; }
+.fileError p { max-height: 12rem; overflow-y: auto; margin-bottom: .5rem; }
+.libraryDetail { container-type: inline-size; }
+.exerciseSummary { justify-content: space-between; }
+.exerciseSummary > div { flex: 1 1 18rem; }
+@container viewport (min-width: 44rem) {
+  @media (min-height: 38rem) {
+    .exerciseSummary { position: sticky; top: 0; z-index: 1; max-height: 35dvh; overflow-y: auto; }
+    @container (min-width: 45rem) {
+      .libraryDetail .reader { grid-template-columns: 1fr 1fr; }
+      .libraryDetail .reader > figure {
+        position: sticky;
+        top: calc(var(--summary-height, 0px) + 1rem);
+      }
+      .libraryDetail .imageButton img {
+        max-height: min(70dvh, calc(100dvh - var(--summary-height, 0px) - 7rem));
+      }
+    }
+  }
+}
 .readTabs { display: none; }
 @media (max-width: 52rem) {
   .readTabs { display: flex; }

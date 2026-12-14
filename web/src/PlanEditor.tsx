@@ -62,7 +62,6 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
   token: string; title: string; onPick: (card: ExerciseCard) => void; onClose: () => void; onLibrary: () => void;
 }) {
   const [query, setQuery] = useState('');
-  const [onlyEnabled, setOnlyEnabled] = useState(true);
   const [cards, setCards] = useState<ExerciseCard[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -76,7 +75,6 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
     const timer = window.setTimeout(() => {
       listExercises({
         rootToken: token, query, area: null, cursor, limit: 20,
-        enabled: onlyEnabled ? true : null, removed: false,
       }).then(page => {
         if (!active) return;
         setCards(old => cursor ? [...old, ...page.items] : page.items);
@@ -88,7 +86,7 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
       });
     }, cursor ? 0 : 200);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [token, query, onlyEnabled, cursor]);
+  }, [token, query, cursor]);
 
   function search(next: string) {
     setCursor(null);
@@ -97,7 +95,7 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
   }
 
   return <Modal title={title} onClose={onClose} footer={<>
-    <button type="button" onClick={onLibrary}><BookOpen />去动作库浏览与管理</button>
+    <button type="button" onClick={onLibrary}><BookOpen />去动作库浏览或导入</button>
     <span className="muted">选择动作只会加入当前草稿，不会自动保存或启用计划。</span>
   </>}>
     <div className="toolbar">
@@ -105,18 +103,18 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
         <Search />{' '}
         <input type="search" aria-label="搜索动作名称或别名" placeholder="名称或别名" value={query} onChange={event => search(event.target.value)} />
       </label>
-      <label className="check"><input type="checkbox" checked={onlyEnabled} onChange={event => { setCursor(null); setCards([]); setOnlyEnabled(event.target.checked); }} />仅显示已启用</label>
     </div>
     {error && <p role="alert">{error}</p>}
     <div className="picker-results">
-      {cards.map(card => <button type="button" className="picker-row" key={card.exerciseRef} disabled={!card.enabled || !card.eligible} onClick={() => onPick(card)}>
+      {cards.map(card => <button type="button" className="picker-row" key={card.exerciseRef} disabled={!card.eligible} onClick={() => onPick(card)}>
         <Thumb image={card.thumbnail} name={card.name} />
         <span>
-          <strong>{card.name}</strong> <span className="muted">第 {card.version} 版</span>
-          <br /><span className="muted">{card.primaryAreas.join('、')} · {card.position}{card.reviewed ? '' : ' · 未审核'}</span>
+          <strong>{card.name}</strong> <span className="muted">{card.origin === 'bundled' ? '内置' : '自定义'}</span>
+          <br /><span className="muted">{card.primaryAreas.join('、')} · {card.position}</span>
+          {card.unavailableReason && <p className="danger">{card.unavailableReason}</p>}
         </span>
       </button>)}
-      {!busy && !cards.length && !error && <p>未找到匹配动作，可调整搜索或前往动作库新建自定义动作。</p>}
+      {!busy && !cards.length && !error && <p>未找到匹配动作，可调整搜索或前往动作库导入。</p>}
     </div>
     {busy && <p role="status">正在加载动作…</p>}
     {nextCursor && <button type="button" disabled={busy} onClick={() => setCursor(nextCursor)}>加载更多动作</button>}
@@ -233,7 +231,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         <Thumb image={thumb} name={value.exerciseName ?? ''} />
         <span className="meta">
           <strong>{value.exerciseRef ? (value.exerciseName || '已选动作') : '尚未选择动作'}</strong>
-          <span className="muted">{value.exerciseRef ? '已绑定精确动作版本' : '请选择动作库中的动作，或稍后再补。'}</span>
+          <span className="muted">{value.exerciseRef ? '已关联动作指导' : '请选择动作库中的动作，或稍后再补。'}</span>
         </span>
       </div>
       <button type="button" onClick={onPick}><Search />{value.exerciseRef ? '更换动作' : '选择动作'}</button>
@@ -684,7 +682,6 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       issues: [],
       diff: [],
       occurrences: [],
-      unreviewed: [],
       originalFileName: null,
     };
     applyEditor(local);
@@ -1084,7 +1081,6 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       </>}
     >
       <p>目标版本：<strong>{preview.planCode || '首次完整保存时分配编号'}</strong> · {preview.canActivate ? '可启用' : '尚有阻断问题'}</p>
-      {preview.unreviewed.length > 0 && <p className="danger">以下动作尚未完成外部审核，启用将披露并冻结当前内容：{preview.unreviewed.join('、')}</p>}
       {preview.issues.length > 0 && <section className="stack">
         <h3>问题清单</h3>
         <div className="issue-list">

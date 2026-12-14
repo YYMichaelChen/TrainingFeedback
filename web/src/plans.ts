@@ -134,7 +134,6 @@ export interface PlanPreview {
   issues: PlanIssue[];
   diff: PlanDiffEntry[];
   occurrences: PlanOccurrence[];
-  unreviewed: string[];
 }
 
 export interface PlanEditorData {
@@ -145,7 +144,6 @@ export interface PlanEditorData {
   issues: PlanIssue[];
   diff: PlanDiffEntry[];
   occurrences: PlanOccurrence[];
-  unreviewed: string[];
   originalFileName: string | null;
 }
 

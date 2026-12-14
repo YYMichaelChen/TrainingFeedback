@@ -3,7 +3,6 @@ use std::sync::LazyLock;
 use serde::{Deserialize, Serialize};
 
 use crate::prescription::{ExercisePin, GuidancePin, StartingPosition};
-use crate::storage::library::RemovalImpact;
 
 // Both variants are linked into the executable. No lookup relative to a root or the process cwd.
 type ImagePair = (&'static [u8], &'static [u8]);
@@ -112,15 +111,6 @@ impl ImageRef {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ImpactCounts {
-    pub plans: usize,
-    pub sessions: usize,
-    pub reviews: usize,
-    pub variants: usize,
-}
-
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Card {
@@ -131,17 +121,9 @@ pub struct Card {
     pub thumbnail: ImageRef,
     pub origin: ExerciseOrigin,
     pub category: ExerciseCategory,
-    pub supporting: bool,
-    pub version: u32,
     pub secondary_areas: Vec<String>,
-    pub position_key: String,
-    pub family_key: Option<String>,
-    pub enabled: bool,
-    pub reviewed: bool,
-    pub removed: bool,
     pub eligible: bool,
     pub unavailable_reason: Option<String>,
-    pub impact_counts: ImpactCounts,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -153,27 +135,12 @@ pub struct Page {
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AssetSummary {
-    pub path: String,
-    pub sha256: String,
-    pub caption: String,
-    pub required: bool,
-    pub available: bool,
-}
-
-#[derive(Clone, Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct Detail {
     #[serde(flatten)]
     pub card: Card,
     pub original: ImageRef,
     pub caption: String,
-    pub aliases: Vec<String>,
     pub counting: String,
-    pub content_id: String,
-    pub created_at: String,
-    pub assets: Vec<AssetSummary>,
-    pub impact: RemovalImpact,
     #[serde(flatten)]
     pub guidance: GuidancePin,
 }
@@ -192,12 +159,6 @@ pub struct Search {
     pub family_key: Option<String>,
     #[serde(default)]
     pub origin: Option<ExerciseOrigin>,
-    #[serde(default)]
-    pub enabled: Option<bool>,
-    #[serde(default)]
-    pub reviewed: Option<bool>,
-    #[serde(default)]
-    pub removed: Option<bool>,
 }
 
 #[derive(Debug)]

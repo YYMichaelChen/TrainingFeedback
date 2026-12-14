@@ -345,8 +345,39 @@ impl ExercisePin {
         available > 0
     }
 
-    pub fn is_eligible(&self) -> bool {
-        self.enabled && self.text_complete() && self.images_valid()
+    /// New imports and bundled entries share the same minimum content contract.
+    pub fn validate_guidance(&self, secondary_areas: &[String]) -> Result<(), &'static str> {
+        if self.name.trim().is_empty() || self.name.chars().count() > 120 {
+            return Err("动作名称不能为空，且不能超过 120 个字。");
+        }
+        if self.body_areas.is_empty()
+            || self
+                .body_areas
+                .iter()
+                .chain(secondary_areas)
+                .any(|s| s.trim().is_empty())
+        {
+            return Err("请至少填写一个主要部位，部位列表不能包含空项。");
+        }
+        if !self.text_complete()
+            || !self
+                .guidance
+                .steps
+                .iter()
+                .enumerate()
+                .all(|(index, step)| step.order as usize == index + 1)
+        {
+            return Err("指导文字不完整，请按模板补全步骤、计数和其他必填项，列表不能包含空项。");
+        }
+        if !self.images_valid()
+            || self
+                .assets
+                .iter()
+                .any(|asset| asset.caption.trim().is_empty())
+        {
+            return Err("缺少有效示意图或图片说明，请检查图片和指导文件。");
+        }
+        Ok(())
     }
 }
 
@@ -608,13 +639,6 @@ impl Prescription {
             }
         }
         Ok(())
-    }
-
-    pub fn has_unreviewed_content(&self) -> bool {
-        self.items.iter().any(|item| match item {
-            PlanItem::Action(action) => !action.exercise.reviewed,
-            PlanItem::Group(group) => group.members.iter().any(|member| !member.exercise.reviewed),
-        })
     }
 
     /// Expands standalone actions and group rounds/side sequences into uniquely
@@ -1061,7 +1085,7 @@ fn validate_exercise_pin(pin: &ExercisePin) -> Result<(), &'static str> {
 
 fn validate_eligible_exercise(exercise: &ExercisePin) -> Result<(), &'static str> {
     if !exercise.enabled {
-        return Err("计划包含未启用的动作，请先在动作库中启用后再激活。");
+        return Err("计划包含不可用的动作，请从动作库重新选择。");
     }
     if !exercise.text_complete() {
         return Err("计划包含指导文字不完整的动作，请补全指导内容后再激活。");

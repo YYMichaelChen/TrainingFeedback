@@ -1,5 +1,4 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import type { RemovalImpact } from './library';
 
 export interface AppInfo {
   appVersion: string;
@@ -32,26 +31,13 @@ export interface ExerciseCard {
   thumbnail: ImageRef;
   origin: ExerciseOrigin;
   category: 'main' | 'supporting';
-  supporting: boolean;
-  version: number;
   secondaryAreas: string[];
-  positionKey: PositionKey;
-  familyKey: string | null;
-  enabled: boolean;
-  reviewed: boolean;
-  removed: boolean;
   eligible: boolean;
   unavailableReason: string | null;
-  impactCounts: { plans: number; sessions: number; reviews: number; variants: number };
 }
 
 export interface ExerciseDetail extends ExerciseCard {
-  impact: RemovalImpact;
   original: ImageRef;
-  aliases: string[];
-  contentId: string;
-  createdAt: string;
-  assets: { path: string; sha256: string; caption: string; required: boolean; available: boolean }[];
   caption: string;
   purpose: string;
   startingPosition: string;
@@ -70,12 +56,9 @@ export interface ExerciseDetail extends ExerciseCard {
 }
 
 export interface ExerciseSearch {
-  removed?: boolean | null;
   position?: PositionKey | null;
   familyKey?: string | null;
   origin?: ExerciseOrigin | null;
-  enabled?: boolean | null;
-  reviewed?: boolean | null;
   rootToken: string;
   query: string;
   area: string | null;
@@ -99,6 +82,13 @@ export interface Commands {
     request: ExerciseSearch;
     response: { items: ExerciseCard[]; nextCursor: string | null };
   };
+  import_exercise: { request: { rootToken: string; replaceRef?: string }; response: string | null };
+  delete_exercise: { request: { rootToken: string; exerciseRef: string }; response: null };
+  list_exercise_facets: { request: { rootToken: string }; response: {
+    areas: { name: string }[];
+    positions: { key: PositionKey; label: string }[];
+    families: { key: string; name: string }[];
+  } };
   get_exercise: { request: { rootToken: string; exerciseRef: string }; response: ExerciseDetail };
   get_exercise_image: { request: Extract<ImageRef, { kind: 'bundled' }>; response: ArrayBuffer };
   get_library_image: {

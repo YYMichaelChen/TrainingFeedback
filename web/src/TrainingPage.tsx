@@ -82,7 +82,6 @@ function Preview({ view, back, start, retry }: {
 }) {
   return <section className="stack">
     <div className="row"><h2>{view.name}</h2><span className="muted">训练日期 {view.date} · 共 {view.steps.length} 个位置</span></div>
-    {view.unreviewed.length > 0 && <p className="danger">以下动作尚未通过外部审核，确认开始将按当前冻结内容执行：{view.unreviewed.join('、')}</p>}
     <div className="stack">{view.steps.map(step => <section className="panel" key={step.position}><Prescription step={step} /></section>)}</div>
     <div className="row">
       <button onClick={back}>返回</button>

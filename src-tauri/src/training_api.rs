@@ -109,9 +109,6 @@ pub(crate) fn frozen_detail(pin: &ExercisePin) -> Value {
     detail["origin"] = json!(pin.exercise_ref.source);
     detail["supporting"] = json!(pin.supporting);
     detail["category"] = json!(if pin.supporting { "supporting" } else { "main" });
-    detail["version"] = json!(pin.content.version);
-    detail["enabled"] = json!(pin.enabled);
-    detail["reviewed"] = json!(pin.reviewed);
     detail["thumbnail"] = picture.clone();
     detail["original"] = picture;
     detail["caption"] = json!(caption);
@@ -218,7 +215,6 @@ pub fn training(
                 "name": preview.plan_name,
                 "date": preview.training_date,
                 "token": preview.token,
-                "unreviewed": preview.unreviewed_exercises,
                 "steps": preview.occurrences.iter().map(step).collect::<Vec<_>>(),
             }));
         }

@@ -415,7 +415,6 @@ pub struct PlanPreview {
     pub issues: Vec<PlanIssue>,
     pub diff: Vec<PlanDiffEntry>,
     pub occurrences: Vec<PlanOccurrence>,
-    pub unreviewed: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -428,7 +427,6 @@ pub struct PlanEditorData {
     pub issues: Vec<PlanIssue>,
     pub diff: Vec<PlanDiffEntry>,
     pub occurrences: Vec<PlanOccurrence>,
-    pub unreviewed: Vec<String>,
     pub original_file_name: Option<String>,
 }
 
@@ -443,7 +441,6 @@ pub struct StandalonePlanPreview {
     pub warnings: Vec<PlanIssue>,
     pub diff: Vec<PlanDiffEntry>,
     pub occurrences: Vec<PlanOccurrence>,
-    pub unreviewed: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -2477,28 +2474,6 @@ fn unique_copy_name(conn: &Connection, base: &str) -> StoreResult<String> {
     Err(StoreError::Domain("无法生成唯一的副本名称，请手动重命名。"))
 }
 
-fn unreviewed_names(prescription: &Prescription) -> Vec<String> {
-    let mut names = Vec::new();
-    for item in &prescription.items {
-        match item {
-            PlanItem::Action(action) if !action.exercise.reviewed => {
-                if !names.contains(&action.exercise.name) {
-                    names.push(action.exercise.name.clone());
-                }
-            }
-            PlanItem::Group(group) => {
-                for member in &group.members {
-                    if !member.exercise.reviewed && !names.contains(&member.exercise.name) {
-                        names.push(member.exercise.name.clone());
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
-    names
-}
-
 fn preview_token(
     record: &RevisionRecord,
     draft: &RawPlanDraft,
@@ -2532,7 +2507,7 @@ fn build_editor_data(conn: &Connection, record: &RevisionRecord) -> StoreResult<
         None => None,
     };
     let baseline = source.as_ref().or(active_ref);
-    let (prescription, mut issues, occurrences, unreviewed) =
+    let (prescription, mut issues, occurrences) =
         if record.status == super::training::PlanRevisionStatus::Draft {
             let (prescription, issues) = compile_draft(conn, &draft, true)?;
             let occurrences = prescription
@@ -2543,19 +2518,14 @@ fn build_editor_data(conn: &Connection, record: &RevisionRecord) -> StoreResult<
                 })
                 .transpose()?
                 .unwrap_or_default();
-            let unreviewed = prescription
-                .as_ref()
-                .map(unreviewed_names)
-                .unwrap_or_default();
-            (prescription, issues, occurrences, unreviewed)
+            (prescription, issues, occurrences)
         } else {
             let prescription = parse_prescription(record)?;
             let occurrences = parse_occurrences(&record)?
                 .iter()
                 .map(PlanOccurrence::from)
                 .collect();
-            let unreviewed = unreviewed_names(&prescription);
-            (Some(prescription), Vec::new(), occurrences, unreviewed)
+            (Some(prescription), Vec::new(), occurrences)
         };
     let diff = prescription
         .as_ref()
@@ -2583,7 +2553,6 @@ fn build_editor_data(conn: &Connection, record: &RevisionRecord) -> StoreResult<
         issues,
         diff,
         occurrences,
-        unreviewed,
         original_file_name: record.original_file_name.clone(),
     })
 }
@@ -2674,10 +2643,6 @@ fn evaluate_draft(
         })
         .transpose()?
         .unwrap_or_default();
-    let unreviewed = prescription
-        .as_ref()
-        .map(unreviewed_names)
-        .unwrap_or_default();
     let token = preview_token(record, draft, source.as_ref(), prescription.as_ref())?;
     if conn.query_row("SELECT EXISTS(SELECT 1 FROM training_plan_revision WHERE plan_id<>?1 AND status='active' AND trim(name)=trim(?2))",params![record.plan_id, draft.name], |row| row.get::<_,bool>(0))? {
         issues.push(PlanIssue::error("NAME_CONFLICT","name",None,Some("name"),"已有同名启用计划，请更换名称。"));
@@ -2697,7 +2662,6 @@ fn evaluate_draft(
         issues,
         diff,
         occurrences,
-        unreviewed,
     };
     Ok((preview, prescription, source))
 }
@@ -3327,7 +3291,6 @@ struct StandalonePlanBody {
 struct ParsedStandalone {
     diff: Vec<PlanDiffEntry>,
     occurrences: Vec<PlanOccurrence>,
-    unreviewed: Vec<String>,
     intent: DraftKind,
     target_base_number: Option<u32>,
     draft: RawPlanDraft,
@@ -3462,14 +3425,12 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
     let (prescription, issues) = compile_draft(conn, &draft, true)?;
     let mut diff = Vec::new();
     let mut occurrences = Vec::new();
-    let mut unreviewed = Vec::new();
     if let Some(plan) = prescription.as_ref() {
         diff = diff_prescriptions(baseline.as_ref(), plan);
         if baseline.is_some() && diff.is_empty() {
             return Err(StoreError::Domain("升级文件未改变处方。"));
         }
         occurrences = plan.expand()?.iter().map(PlanOccurrence::from).collect();
-        unreviewed = unreviewed_names(plan);
     }
     let mut warnings = Vec::new();
     if prescription.is_some() && issues.is_empty() {
@@ -3478,7 +3439,7 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
             "plan",
             None,
             None,
-            "处方结构完整，可导入为草稿；导入不会启用计划或启用动作。",
+            "处方结构完整，可导入为草稿；导入不会启用计划。",
         ));
     }
     let intent = match file.intent {
@@ -3488,7 +3449,6 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
     Ok(ParsedStandalone {
         diff,
         occurrences,
-        unreviewed,
         intent,
         target_base_number: file.target_base_number,
         draft,
@@ -3516,7 +3476,6 @@ impl Store {
                     warnings: parsed.warnings,
                     diff: parsed.diff,
                     occurrences: parsed.occurrences,
-                    unreviewed: parsed.unreviewed,
                 })
             }
             Err(error) => Ok(StandalonePlanPreview {
@@ -3534,7 +3493,6 @@ impl Store {
                 warnings: Vec::new(),
                 diff: Vec::new(),
                 occurrences: Vec::new(),
-                unreviewed: Vec::new(),
             }),
         }
     }

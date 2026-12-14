@@ -157,9 +157,12 @@ fn main() {
         });
         let pin: prescription::ExercisePin =
             serde::Deserialize::deserialize(&mapped["pin"]).expect(name);
+        let secondary: Vec<String> =
+            serde::Deserialize::deserialize(&mapped["secondaryAreas"]).expect(name);
+        pin.validate_guidance(&secondary).expect(name);
         assert!(
-            pin.text_complete() && pin.images_valid(),
-            "{name}：缺少完整指导或有效原图"
+            matches!(content["category"].as_str(), Some("main" | "supporting")),
+            "{name}：动作类别无效"
         );
         entries.push(mapped);
     }

@@ -169,7 +169,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
     <div className="row">
       <div className="grow">
         <h3>计划文件导入与导出</h3>
-        <p className="muted">支持 TrainingFeedback 计划 v1（UTF-8 JSON，最大 4 MiB）。导入只保存为新草稿，不会启用计划、审核动作或生成训练记录。</p>
+        <p className="muted">支持 TrainingFeedback 计划 v1（UTF-8 JSON，最大 4 MiB）。导入只保存为新草稿，不会启用计划或生成训练记录。</p>
       </div>
       <button disabled={busy} onClick={() => {
         if (open && (pendingImport || exportPreview) && !confirm('关闭面板将放弃当前预览，确定关闭？')) return;
@@ -184,7 +184,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
       <div className="split">
         <div className="panel stack">
           <h3>导入外部计划</h3>
-          <p className="muted">读取一次原件并校验格式、重复键、嵌套和取值上限；确认前会展示完整差异、执行展开和未审核动作。</p>
+          <p className="muted">读取一次原件并校验格式、重复键、嵌套和取值上限；确认前会展示完整差异和执行顺序。</p>
           <label className="field">
             <span>选择计划 JSON 文件</span>
             <input type="file" accept=".json,application/json" disabled={busy} onChange={event => {
@@ -233,9 +233,6 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
         {!pendingImport.preview.valid && <p className="danger">该文件存在阻断问题，修正后才能导入。</p>}
         <IssueList title="阻断问题" issues={pendingImport.preview.issues.filter(issue => issue.severity === 'error')} />
         <IssueList title="警告与提示" issues={[...pendingImport.preview.warnings, ...pendingImport.preview.issues.filter(issue => issue.severity === 'warning')]} />
-        {pendingImport.preview.unreviewed.length > 0 && <p className="danger">
-          以下动作尚未通过外部审核，导入不会代为审核：{pendingImport.preview.unreviewed.join('、')}
-        </p>}
         <strong>与当前启用版本差异（{pendingImport.preview.diff.length} 项）</strong>
         <DiffList diff={pendingImport.preview.diff} />
         <strong>展开后的训练位置（{pendingImport.preview.occurrences.length} 个）</strong>
