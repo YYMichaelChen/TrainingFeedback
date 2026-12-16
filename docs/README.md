@@ -14,4 +14,4 @@
 
 本机细分任务由 `.planning/INDEX.md` 指向的 `PLAN.md` 管理，不入库。新克隆先看版本映射和分支记录，不需要本机规划文件。
 
-已结束的设计和实际证据归 `history/` 对应版本；[旧版索引](history/legacy.md)和[历史合同样例](reference/contracts/README.md)只供追溯，不决定新客户端行为。
+已结束的设计和实际证据归 `history/` 对应版本；[旧版索引](history/legacy.md)和[历史合同样例](history/contracts/README.md)只供追溯，不决定新客户端行为。

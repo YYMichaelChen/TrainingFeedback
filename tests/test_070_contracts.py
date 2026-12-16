@@ -21,7 +21,7 @@ from training_feedback.domain.catalog import ExerciseReference, content_sha256
 from training_feedback.domain.plans import PlannedSet
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE_CONTRACTS = ROOT / "docs" / "reference" / "contracts"
+REFERENCE_CONTRACTS = ROOT / "docs" / "history" / "contracts"
 RUNTIME_CONTRACTS = ROOT / "src" / "training_feedback" / "contracts"
 
 

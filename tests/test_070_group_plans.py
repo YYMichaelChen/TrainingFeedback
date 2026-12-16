@@ -67,7 +67,7 @@ def context(tmp_path):
 @pytest.fixture
 def payload(context):
     value = json.loads(
-        (ROOT / "docs/reference/contracts/plan-v4.example.json").read_text(encoding="utf-8")
+        (ROOT / "docs/history/contracts/plan-v4.example.json").read_text(encoding="utf-8")
     )
     value["plan"].pop("target_plan_name", None)
     for _day, _item, action in plan_actions(value["plan"]):
@@ -113,7 +113,7 @@ def test_runtime_schema_matches_reviewed_contract_and_only_accepts_v4():
     with pytest.raises(ValueError, match="version 4"):
         validate_plan_payload({"schema_version": 2}, schema)
     obsolete = json.loads(
-        (ROOT / "docs/reference/contracts/plan-v4.example.json").read_text(encoding="utf-8")
+        (ROOT / "docs/history/contracts/plan-v4.example.json").read_text(encoding="utf-8")
     )
     obsolete["schema_version"] = 3
     with pytest.raises(ValueError, match="version 4"):
@@ -121,7 +121,7 @@ def test_runtime_schema_matches_reviewed_contract_and_only_accepts_v4():
     assert schema["$defs"]["day"]["required"] == ["order", "items"]
     assert "name" not in schema["$defs"]["day"]["properties"]
     example = json.loads(
-        (ROOT / "docs/reference/contracts/plan-v4.example.json").read_text(encoding="utf-8")
+        (ROOT / "docs/history/contracts/plan-v4.example.json").read_text(encoding="utf-8")
     )
     example["rationale"] = ""
     assert validate_plan_payload(example, schema)["rationale"] == ""

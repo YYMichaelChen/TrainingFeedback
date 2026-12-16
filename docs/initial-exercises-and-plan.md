@@ -111,4 +111,4 @@
 | 12 | cooldown | 扶墙小腿拉伸 | 2 sets x 20 seconds per side | 20 s |
 | 13 | cooldown | 仰卧单膝抱胸 | 2 sets x 20 seconds per side | 20 s |
 
-[历次指导修订、来源与图注更正](https://github.com/YYMichaelChen/TrainingFeedback/blob/3ba80388800b158e49aea72045293f58626b7421/docs/initial-exercises-and-plan.md) · [历史冻结清单](reference/contracts/baseline/catalog-070-baseline.json) · [图片制作提示](../content/image-prompts/README.md)
+[历次指导修订、来源与图注更正](https://github.com/YYMichaelChen/TrainingFeedback/blob/3ba80388800b158e49aea72045293f58626b7421/docs/initial-exercises-and-plan.md) · [历史冻结清单](history/contracts/baseline/catalog-070-baseline.json) · [图片制作提示](../content/image-prompts/README.md)
