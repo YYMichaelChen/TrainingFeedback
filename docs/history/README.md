@@ -2,7 +2,7 @@
 
 ## 0.9.0 重构分支（未分发）
 
-[桌面开发版](0.9.0/design.md#首批桌面接口约定) 以 [Cargo.toml](../../src-tauri/Cargo.toml) 为版本源。0.9.0 是重构计划名；数据库和文件合同按[升版规则](../development-plan.md#131-application-versions-and-schema-changes)独立定版。
+[Phase 1–12 重构接口记录](0.9.0/design.md#首批桌面接口约定)保留阶段设计；当前行为以[产品规范](../development-plan.md)为准，应用版本以 [Cargo.toml](../../src-tauri/Cargo.toml) 为版本源。0.9.0 是重构计划名；数据库和文件合同按[升版规则](../development-plan.md#131-application-versions-and-schema-changes)独立定版。
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
