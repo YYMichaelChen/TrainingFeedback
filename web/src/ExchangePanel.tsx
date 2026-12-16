@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Copy, Download, FolderOpen } from 'lucide-react';
+import { Button } from './Button';
 import { message } from './desktop';
 import { useDirty } from './dirty';
 import { fileBytes } from './library';
@@ -10,17 +12,19 @@ import {
   downloadBytes,
   downloadText,
   exportEvidenceBundle,
-  exportPlanBundle,
   formatBytes,
   getPlanTemplate,
+  openPlanFolder,
   previewEvidenceExport,
   previewPlanExport,
   previewPlanImport,
+  savePlanFile,
   sha256Hex,
   type EvidencePreview,
   type PlanExportIntent,
   type PlanExportPreview,
   type PlanImportPreview,
+  type PlanTemplate,
 } from './exchange';
 import './plans.css';
 
@@ -46,25 +50,102 @@ function IssueList({ title, issues }: { title: string; issues: PlanImportPreview
   </div>;
 }
 
-function PlanExportCard({
-  token,
-  preview,
-  busy,
-  run,
-  close,
-}: {
-  token: string;
-  preview: PlanExportPreview;
+type PlanSave = {
   busy: boolean;
-  run: (action: () => Promise<void>) => Promise<void>;
+  save: (format: 'json' | 'md' | 'zip', preview: PlanExportPreview | null) => Promise<void>;
+  result: { source: 'template' | 'plan'; path: string | null; error: string } | null;
+  openFolder: (path: string) => Promise<void>;
+};
+
+function SaveResult({ actions, source }: { actions: PlanSave; source: 'template' | 'plan' }) {
+  const { result, busy, openFolder } = actions;
+  if (result?.source !== source) return null;
+  const { path, error } = result;
+  return <div className="row">
+    {path ? <>
+      <p className="grow" role="status">已保存到：{path}</p>
+      <Button disabled={busy} onClick={() => openFolder(path)}><FolderOpen />打开所在文件夹</Button>
+    </> : !error && <p role="status">已取消保存，未写入文件。</p>}
+    {error && <p role="alert">{error}</p>}
+  </div>;
+}
+
+function TemplateTools({ token, actions }: { token: string; actions: PlanSave }) {
+  const [format, setFormat] = useState<'json' | 'md'>('json');
+  const [template, setTemplate] = useState<PlanTemplate | null>(null);
+  const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const label = format === 'json' ? 'JSON' : 'Markdown';
+  const field = format === 'json' ? 'jsonText' : 'markdownText';
+  const disabled = actions.busy || loading;
+
+  async function readTemplate(copy: boolean) {
+    setLoading(true);
+    setNotice('');
+    setError('');
+    try {
+      const content = template ?? await getPlanTemplate(token);
+      setTemplate(content);
+      if (!copy) {
+        setShow(true);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(content[field]);
+        setNotice(`已复制 ${label} 模板。`);
+      } catch {
+        setShow(true);
+        setError('无法自动复制，请选中下方模板内容手动复制。');
+      }
+    } catch (reason) {
+      setError(message(reason));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return <section className="stack" aria-label="空白计划模板">
+    <div className="row">
+      <select aria-label="计划模板格式" value={format} disabled={disabled} onChange={event => {
+        setFormat(event.target.value === 'md' ? 'md' : 'json');
+        setNotice('');
+        setError('');
+      }}>
+        <option value="json">JSON（填写后导入）</option>
+        <option value="md">Markdown（阅读用）</option>
+      </select>
+      <Button className="primary" disabled={disabled} onClick={() => {
+        setNotice('');
+        setError('');
+        void actions.save(format, null);
+      }}><Download />下载计划模板</Button>
+      <button disabled={disabled} aria-expanded={show} onClick={() => show ? setShow(false) : void readTemplate(false)}>
+        {show ? '收起预览' : `预览 ${label}`}
+      </button>
+      <Button disabled={disabled} onClick={() => readTemplate(true)}><Copy />复制 {label}</Button>
+    </div>
+    <p className="muted">空白模板只含一个示例动作。导入前请在 JSON 中填写动作引用和处方。Markdown 仅供阅读。</p>
+    <SaveResult actions={actions} source="template" />
+    {notice && <p role="status">{notice}</p>}
+    {error && <p role="alert">{error}</p>}
+    {show && template && <textarea aria-label={`${label} 模板预览`} readOnly rows={10}
+      value={template[field]} onFocus={event => event.target.select()} />}
+  </section>;
+}
+
+function PlanExportCard({ preview, actions, close }: {
+  preview: PlanExportPreview;
+  actions: PlanSave;
   close: () => void;
 }) {
-  const revisionId = preview.revisionId;
+  const { busy, save } = actions;
   return <section className="panel stack" aria-label="计划导出预览">
     <div className="row">
       <h3>{preview.name}</h3>
       <span className="badge">{preview.intent === 'upgrade' ? '升级草稿文件' : '新建计划文件'}</span>
-      {preview.status && <span className="muted">{STATUS_LABELS[preview.status]}</span>}
+      <span className="muted">{STATUS_LABELS[preview.status]}</span>
     </div>
     <p className="muted">
       来源版本：{preview.sourceVersion ?? '未记录'}
@@ -78,7 +159,7 @@ function PlanExportCard({
     </p>
     {preview.warnings.map((warning, index) => <p className="danger" key={index}>{warning}</p>)}
     <details>
-      <summary>查看文件清单（{preview.files.length} 项）</summary>
+      <summary>查看 ZIP 包内文件（{preview.files.length} 项）</summary>
       {preview.files.map(file => <p className="muted-small" key={file.path}>
         <code>{file.path}</code> · {formatBytes(file.bytes)} · SHA-256 <code>{file.sha256 || '见导出清单'}</code>
       </p>)}
@@ -88,21 +169,12 @@ function PlanExportCard({
       <pre style={{ whiteSpace: 'pre-wrap', maxHeight: '22rem', overflow: 'auto' }}>{preview.markdownText}</pre>
     </details>
     <div className="row">
-      <button disabled={busy} onClick={() => downloadText(`${preview.fileStem}.json`, preview.jsonText, 'application/json')}>另存 JSON</button>
-      <button disabled={busy} onClick={() => downloadText(`${preview.fileStem}.md`, preview.markdownText, 'text/markdown')}>另存 Markdown</button>
-      <button
-        className="primary"
-        disabled={busy || !revisionId}
-        onClick={() => {
-          if (!revisionId) return;
-          void run(async () => {
-            const bytes = await exportPlanBundle(token, revisionId, preview.intent, preview.previewToken);
-            downloadBytes(preview.bundleFileName, bytes, 'application/zip');
-          });
-        }}
-      >下载可移植 ZIP 包（含原件与图片）</button>
+      <button disabled={busy} onClick={() => save('json', preview)}>另存 JSON</button>
+      <button disabled={busy} onClick={() => save('md', preview)}>另存 Markdown</button>
+      <button className="primary" disabled={busy} onClick={() => save('zip', preview)}>另存可移植 ZIP 包（含原件与图片）</button>
       <button disabled={busy} onClick={close}>收起预览</button>
     </div>
+    <SaveResult actions={actions} source="plan" />
   </section>;
 }
 
@@ -116,6 +188,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [result, setResult] = useState<PlanSave['result']>(null);
   useDirty(busy || Boolean(pendingImport) || Boolean(exportPreview));
 
   const refreshPlans = useCallback(async () => {
@@ -137,6 +210,36 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
     setNotice('');
     try { await action(); } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
   }
+
+  const actions: PlanSave = {
+    busy,
+    result,
+    async save(format, preview) {
+      setBusy(true);
+      setResult(null);
+      const source = preview ? 'plan' : 'template';
+      try {
+        const path = await savePlanFile(token, format, preview);
+        setResult({ source, path, error: '' });
+      } catch (reason) {
+        setResult({ source, path: null, error: message(reason) });
+      } finally {
+        setBusy(false);
+      }
+    },
+    async openFolder(path) {
+      if (!result) return;
+      setBusy(true);
+      try {
+        await openPlanFolder(path);
+        setResult({ ...result, error: '' });
+      } catch (reason) {
+        setResult({ ...result, error: message(reason) });
+      } finally {
+        setBusy(false);
+      }
+    },
+  };
 
   function discardImport() {
     if (pendingImport && !confirm('确定放弃这份尚未确认导入的计划文件？不会保存任何内容。')) return;
@@ -166,6 +269,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
   }
 
   return <section className="panel stack" aria-label="计划文件交接">
+    <TemplateTools token={token} actions={actions} />
     <div className="row">
       <div className="grow">
         <h3>计划文件导入与导出</h3>
@@ -192,11 +296,6 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
               event.target.value = '';
             }} />
           </label>
-          <button disabled={busy} onClick={() => run(async () => {
-            const template = await getPlanTemplate(token);
-            setExportPreview(template);
-            setPendingImport(null);
-          })}>预览并另存空白计划模板</button>
         </div>
         <div className="panel stack">
           <h3>导出已有计划</h3>
@@ -218,6 +317,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
           </label>
           <button disabled={busy || !revisionId} onClick={() => run(async () => {
             const preview = await previewPlanExport(token, revisionId, intent);
+            if (result?.source === 'plan') setResult(null);
             setExportPreview(preview);
             setPendingImport(null);
           })}>预览导出范围</button>
@@ -253,13 +353,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
         </div>
       </section>}
 
-      {exportPreview && <PlanExportCard
-        token={token}
-        preview={exportPreview}
-        busy={busy}
-        run={run}
-        close={closeExport}
-      />}
+      {exportPreview && <PlanExportCard preview={exportPreview} actions={actions} close={closeExport} />}
     </>}
   </section>;
 }

@@ -113,12 +113,10 @@ pub struct ExportedFile {
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PlanExportPreview {
-    pub revision_id: Option<String>,
-    pub plan_id: Option<String>,
-    pub file_stem: String,
-    pub bundle_file_name: String,
+    pub revision_id: String,
+    pub plan_id: String,
     pub intent: PlanExportIntent,
-    pub status: Option<crate::storage::training::PlanRevisionStatus>,
+    pub status: crate::storage::training::PlanRevisionStatus,
     pub plan_code: Option<String>,
     pub source_version: Option<String>,
     pub target_base_number: Option<u32>,
@@ -136,6 +134,13 @@ pub struct PlanExportPreview {
     pub preview_token: String,
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlanTemplate {
+    pub json_text: String,
+    pub markdown_text: String,
+}
+
 /// Blank import template with one illustrative placeholder action so users see
 /// the exact `RawPlanItem` shape before choosing an exercise in the app.
 pub fn plan_template() -> StandalonePlanEnvelope {
@@ -148,7 +153,9 @@ pub fn plan_template() -> StandalonePlanEnvelope {
         source_version: None,
         target_base_number: None,
         plan_code: None,
-        change_description: Some("从模板新建计划；请在应用内替换动作并补全处方。".to_owned()),
+        change_description: Some(
+            "从模板新建计划；导入前请填写有效的动作引用并补全处方。".to_owned(),
+        ),
         plan: RawPlanDraft {
             format_version: 1,
             name: "新计划模板".to_owned(),

@@ -99,6 +99,14 @@ impl From<StoreError> for CommandError {
 }
 
 impl CommandError {
+    pub(crate) fn io(message: impl Into<String>) -> Self {
+        Self {
+            code: "IO_FAILED",
+            message: message.into(),
+            field: None,
+        }
+    }
+
     pub(crate) fn invalid(message: impl Into<String>) -> Self {
         Self {
             code: "INVALID_INPUT",

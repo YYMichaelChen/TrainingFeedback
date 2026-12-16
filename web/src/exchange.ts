@@ -21,19 +21,20 @@ export interface ExportedFile {
   bytes: number;
 }
 
-export interface PlanExportPreview {
-  revisionId: string | null;
-  planId: string | null;
-  fileStem: string;
-  bundleFileName: string;
+export interface PlanTemplate {
+  jsonText: string;
+  markdownText: string;
+}
+
+export interface PlanExportPreview extends PlanTemplate {
+  revisionId: string;
+  planId: string;
   intent: PlanExportIntent;
-  status: 'draft' | 'active' | 'superseded' | null;
+  status: 'draft' | 'active' | 'superseded';
   planCode: string | null;
   sourceVersion: string | null;
   targetBaseNumber: number | null;
   name: string;
-  jsonText: string;
-  markdownText: string;
   jsonSha256: string;
   markdownSha256: string;
   originalFileName: string | null;
@@ -94,13 +95,18 @@ declare module './desktop' {
       request: { rootToken: string; revisionId: string; intent: PlanExportIntent };
       response: PlanExportPreview;
     };
-    export_plan_bundle: {
-      request: { rootToken: string; revisionId: string; intent: PlanExportIntent; previewToken: string };
-      response: ArrayBuffer;
+    save_plan_file: {
+      request: {
+        rootToken: string;
+        format: 'json' | 'md' | 'zip';
+        plan: Pick<PlanExportPreview, 'name' | 'revisionId' | 'intent' | 'previewToken'> | null;
+      };
+      response: string | null;
     };
+    open_plan_folder: { request: { path: string }; response: null };
     get_plan_template: {
       request: { rootToken: string };
-      response: PlanExportPreview;
+      response: PlanTemplate;
     };
     preview_evidence_export: {
       request: { rootToken: string; sessionIds: string[] };
@@ -133,8 +139,15 @@ export function previewPlanExport(rootToken: string, revisionId: string, intent:
   return call('preview_plan_export', { rootToken, revisionId, intent });
 }
 
-export function exportPlanBundle(rootToken: string, revisionId: string, intent: PlanExportIntent, previewToken: string) {
-  return call('export_plan_bundle', { rootToken, revisionId, intent, previewToken });
+export function savePlanFile(rootToken: string, format: 'json' | 'md' | 'zip', preview: PlanExportPreview | null) {
+  const plan = preview && {
+    name: preview.name, revisionId: preview.revisionId, intent: preview.intent, previewToken: preview.previewToken,
+  };
+  return call('save_plan_file', { rootToken, format, plan });
+}
+
+export function openPlanFolder(path: string) {
+  return call('open_plan_folder', { path });
 }
 
 export function getPlanTemplate(rootToken: string) {

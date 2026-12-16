@@ -14,6 +14,7 @@ use training_feedback_desktop::application::Desktop;
 
 fn main() {
     tauri::Builder::default()
+        .manage(exchange_api::LastPlanFile::default())
         .setup(|app| {
             app.manage(Mutex::new(Desktop::new(app.path().app_config_dir()?)));
             Ok(())
@@ -45,7 +46,8 @@ fn main() {
             exchange_api::preview_plan_import,
             exchange_api::confirm_plan_import,
             exchange_api::preview_plan_export,
-            exchange_api::export_plan_bundle,
+            exchange_api::save_plan_file,
+            exchange_api::open_plan_folder,
             exchange_api::get_plan_template,
             exchange_api::preview_evidence_export,
             exchange_api::export_evidence_bundle,

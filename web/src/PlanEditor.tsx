@@ -911,8 +911,8 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
           <button type="button" className="primary" disabled={busy} onClick={() => guardDirty(() => openLocalDraft())}>
             <Plus />新建空白计划
           </button>
-          {exchange?.(() => { void refreshList(); })}
         </div>
+        {exchange?.(() => { void refreshList(); })}
         {busy && <p role="status">正在读取计划…</p>}
         <div className="plan-grid">
           {plans.map(plan => <article className="panel plan-card" key={plan.revisionId}>

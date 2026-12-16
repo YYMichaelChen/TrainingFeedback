@@ -16,7 +16,8 @@ use super::training::{StoreError, StoreResult};
 use crate::exchange::{
     self, EvidenceAsset, EvidenceAttachment, EvidenceDocument, EvidenceOccurrence, EvidencePreview,
     EvidenceReview, EvidenceReviewEvent, EvidenceScope, EvidenceSession, EvidenceSessionSummary,
-    ExportedFile, PlanExportIntent, PlanExportPreview, StandalonePlanEnvelope, ZipEntry,
+    ExportedFile, PlanExportIntent, PlanExportPreview, PlanTemplate, StandalonePlanEnvelope,
+    ZipEntry,
 };
 use crate::prescription::{ExercisePin, Mode, PlanItem, Prescription};
 use crate::session::SessionEventKind;
@@ -87,53 +88,19 @@ impl Store {
         exchange::build_zip(&entries, now).map_err(StoreError::Domain)
     }
 
-    /// Explicit template generation; nothing is written to disk until the user
-    /// chooses to download/save the returned JSON or Markdown.
-    pub fn plan_template(&self, _now: DateTime<Utc>) -> StoreResult<PlanExportPreview> {
+    pub fn plan_template(&self) -> StoreResult<PlanTemplate> {
         let envelope = exchange::plan_template();
-        let json_text = serde_json::to_string_pretty(&envelope)?;
-        let json_sha256 = exchange::sha256_hex(json_text.as_bytes());
-        let warnings =
-            vec!["模板中的示例动作尚未绑定动作库版本，导入前请在应用内替换并补全处方。".to_owned()];
-        let markdown_text =
-            exchange::render_plan_markdown(&envelope, None, None, None, &[], &warnings);
-        let markdown_sha256 = exchange::sha256_hex(markdown_text.as_bytes());
-        let mut files = vec![
-            ExportedFile {
-                path: "plan.json".to_owned(),
-                sha256: json_sha256.clone(),
-                bytes: json_text.len(),
-            },
-            ExportedFile {
-                path: "plan.md".to_owned(),
-                sha256: markdown_sha256.clone(),
-                bytes: markdown_text.len(),
-            },
-        ];
-        files.sort_by(|a, b| a.path.cmp(&b.path));
-        let preview_token = exchange::content_token("plan-template-v1", &[json_text.as_bytes()]);
-        Ok(PlanExportPreview {
-            revision_id: None,
-            plan_id: None,
-            file_stem: "training-feedback-plan-template".to_owned(),
-            bundle_file_name: "training-feedback-plan-template.zip".to_owned(),
-            intent: PlanExportIntent::New,
-            status: None,
-            plan_code: None,
-            source_version: None,
-            target_base_number: None,
-            name: envelope.plan.name.clone(),
-            json_text,
-            markdown_text,
-            json_sha256,
-            markdown_sha256,
-            original_file_name: None,
-            original_sha256: None,
-            image_count: 0,
-            missing_images: Vec::new(),
-            warnings,
-            files,
-            preview_token,
+        let warnings = ["示例动作未绑定动作库版本，请补全 JSON 后再导入。".to_owned()];
+        Ok(PlanTemplate {
+            json_text: serde_json::to_string_pretty(&envelope)?,
+            markdown_text: exchange::render_plan_markdown(
+                &envelope,
+                None,
+                None,
+                None,
+                &[],
+                &warnings,
+            ),
         })
     }
 
@@ -277,20 +244,12 @@ impl Store {
         files.sort_by(|a, b| a.path.cmp(&b.path));
         let canonical = serde_json::to_vec(&(json_sha256.as_str(), &files))?;
         let preview_token = exchange::content_token("plan-export-v1", &[&canonical]);
-        let file_stem = format!(
-            "training-feedback-plan-{}",
-            exchange::safe_stem(&data.name, "plan")
-        );
-        let bundle_file_name = format!("{file_stem}.zip");
-
         Ok((
             PlanExportPreview {
-                revision_id: Some(data.revision_id),
-                plan_id: Some(data.plan_id),
-                file_stem,
-                bundle_file_name,
+                revision_id: data.revision_id,
+                plan_id: data.plan_id,
                 intent,
-                status: Some(data.status),
+                status: data.status,
                 plan_code,
                 source_version,
                 target_base_number,
