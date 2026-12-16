@@ -2,8 +2,8 @@
 
 TrainingFeedback targets Tauri 2, React/TypeScript and Rust on this rebuild branch.
 Read `docs/development-plan.md` (0.9.0 rules), `docs/history/0.9.0/design.md`
-and `docs/development-workflow.md` before implementation. PySide6 paths below
-refer only to the retained 0.8.25 baseline. `Exercises@home` is reference only.
+and `docs/development-workflow.md` before implementation. The old Python client
+is retired and recoverable only from Git history. `Exercises@home` is reference only.
 
 ## Hard invariants
 
@@ -30,7 +30,6 @@ refer only to the retained 0.8.25 baseline. `Exercises@home` is reference only.
 | Proposed catalog content and initial plan | `docs/initial-exercises-and-plan.md` |
 | Current application/schema implementation map and release history | `docs/history/README.md` and `docs/history/<version>/` |
 | Development, local release, version rotation and release close procedure | `docs/development-workflow.md` |
-| Pytest commands, tiers, scope and budget accounting | `tests/README.md` |
 | Installed and public acceptance | `docs/packaged-acceptance-runbook.md` |
 | Content review, personal transition and W4 procedure | `docs/guidance-review-runbook.md` |
 | Active release execution state | `.planning/releases/<version>/PLAN.md`, projected into `.planning/INDEX.md` |
@@ -64,7 +63,7 @@ are historical context and never override tracked requirements.
 
 - `src-tauri/src/` owns the desktop entry, commands, application coordination,
   pure prescription/session rules and `storage/` SQL. `web/src/` owns React
-  presentation and typed IPC. The old Python sources are historical only.
+  presentation and typed IPC. No legacy Python runtime or test tree is retained.
 - Deliberate development exercises, guidance and illustrations belong in owned
   source and the built-in catalog before a development root is retired. Only
   the user can authorize the personal-data transition.
@@ -76,7 +75,7 @@ are historical context and never override tracked requirements.
 每次开发更新自动测试最多 3 项，通常 0～1 项；仅限本次改动有具体因果关系的
 “应用打不开”风险，无此风险及纯文档更新均为 0 项。参数化、独立场景和脚本
 功能验证均计数，不拆任务／scope 或合并场景绕限；通过即停止，修复后只重跑
-失败或直接受影响的原检查并记录次数。旧测试库和工具容量不构成运行许可。
+失败或直接受影响的原检查并记录次数。工具容量不构成运行许可。
 人工测试默认 0 项；仅在代码无法确认具体启动风险时，最多在下次正常使用观察
 一次能否打开。不得要求批量手测、录屏、计时、重复安装卸载或完整模拟流程。
 其它问题随使用反馈修复；打包、版本升级、个人使用和收尾均不扩大测试范围。
@@ -97,8 +96,8 @@ Do not use this client-operation boundary to require additional manual checks.
 
 Classify development, GitHub Release distribution, user-declared formal release,
 explicit public support commitments and application-version rotation by event. Follow
-`docs/development-workflow.md`, the release policy in `docs/development-plan.md`
-and `tests/README.md`; the current startup-only cap applies to every development
+`docs/development-workflow.md` and the release policy in `docs/development-plan.md`;
+the current startup-only cap applies to every development
 update regardless of event, and test-scope accounting must not evade it. Do not infer
 compatibility, formal-release, public-release or personal-data status from a
 version number or installer build. A normal code change does not require an

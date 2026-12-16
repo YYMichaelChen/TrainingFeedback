@@ -1,2 +1,0 @@
-# Retained 0.7.0 contract baselines stay byte-exact in clean checkouts/archives.
-docs/contracts/baseline/** -text

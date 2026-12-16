@@ -3,7 +3,7 @@
 用户授权“执行 v0.8.25 的开发，开发完成后，提交推送，release v0.8.25”。稳定
 [v0.8.25](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.8.25)
 已公开并设为 latest，包含历史摘要／详情读取、现有根单一打开协调、通用包图标资源、
-当前 pytest 硬限制及规范身份整理。实现与源码验证见[开发记录](development.md)，行为
+当前 pytest 硬限制及规范身份整理。实现与源码验证记录由 Git 历史保留，行为
 依据见[产品规范](../../development-plan.md)。
 
 ## 分发身份
@@ -24,9 +24,9 @@
 | GitHub release ID | `417505253` |
 | GitHub asset ID | `656795123` |
 
-[载荷清单](payload-build-manifest.json)与[安装包清单](installer-build-manifest.json)
-保留完整候选身份。构建前源码工作树干净且已推送；标签与远端 `main` 在发布时都解析到
-上述构建提交。后续证据提交不改变标签、程序载荷或附件。
+完整载荷与安装包清单由 Git 历史保留。本页仅保留分发身份。构建前源码工作树干净且
+已推送；标签与远端 `main` 在发布时都解析到上述构建提交。后续证据提交不改变标签、
+程序载荷或附件。
 
 Release 创建为非草稿、非预发布并设为 latest，只上传唯一 Setup。未携带 Authorization
 的公共 latest API 返回 `tag_name=v0.8.25`、`draft=false`、`prerelease=false`，唯一

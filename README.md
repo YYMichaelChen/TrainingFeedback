@@ -21,4 +21,4 @@ npm.cmd --prefix web run desktop
 
 在程序和工作树外选择空目录新建，或打开受支持的新版开发目录。不要选择个人数据或旧版目录。下次启动尝试重开上次成功选用的目录。
 
-[开发与静态检查命令](docs/development-workflow.md#桌面开发命令)不依赖旧 Python 客户端。旧版安装、运行与发布记录见[历史索引](docs/history/legacy.md)。
+[开发与静态检查命令](docs/development-workflow.md#桌面开发命令)只服务当前桌面版。旧 Python 客户端已退役，其源码由 Git 历史追溯；最近旧版分发见[发布记录](docs/history/legacy.md)。

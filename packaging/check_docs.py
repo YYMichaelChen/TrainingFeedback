@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-REPOSITORY_PATH = re.compile(r"`((?:src|tests|packaging|docs|content)/[^`\r\n]+)`")
+REPOSITORY_PATH = re.compile(r"`((?:src-tauri|web|packaging|docs|content)/[^`\r\n]+)`")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 EXPLICIT_ID = re.compile(r"<a\s+id=[\"']([^\"']+)[\"']\s*>", re.IGNORECASE)
 EXTERNAL_PREFIXES = ("http://", "https://", "mailto:", "data:", "codex:", "plugin:")
@@ -104,57 +104,8 @@ def check_repository_paths(files: list[Path]) -> list[str]:
     return errors
 
 
-def _constant(text: str, name: str) -> int:
-    match = re.search(rf"^{re.escape(name)}\s*=\s*(\d+)\s*$", text, re.MULTILINE)
-    if not match:
-        raise ValueError(f"missing integer constant {name}")
-    return int(match.group(1))
-
-
 def check_identities() -> list[str]:
     errors: list[str] = []
-    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    version = pyproject["tool"]["training_feedback"]["legacy"]["version"]
-
-    package_text = (ROOT / "src/training_feedback/__init__.py").read_text(encoding="utf-8")
-    package_match = re.search(r'^__version__\s*=\s*"([^"]+)"', package_text, re.MULTILINE)
-    package_version = package_match.group(1) if package_match else None
-    if package_version != version:
-        errors.append(
-            f"application version mismatch: pyproject={version}, package={package_version}"
-        )
-
-    migrations = (ROOT / "src/training_feedback/data/migrations.py").read_text(encoding="utf-8")
-    schema = _constant(migrations, "LATEST_SCHEMA_VERSION")
-    if not re.search(
-        rf"SUPPORTED_SCHEMA_APPLICATIONS\s*=\s*\{{[^}}]*\b{schema}\s*:\s*\"[^\"]*\b{re.escape(version)}\b",
-        migrations,
-        re.DOTALL,
-    ):
-        errors.append(f"schema/application map does not include {schema} -> {version}")
-
-    contract_text = (ROOT / "src/training_feedback/domain/group_plans.py").read_text(
-        encoding="utf-8"
-    )
-    plan_contract = _constant(contract_text, "PLAN_IMPORT_SCHEMA_VERSION")
-    evidence_contract = _constant(contract_text, "EVIDENCE_SCHEMA_VERSION")
-    if plan_contract != evidence_contract:
-        errors.append(
-            f"plan/evidence contract mismatch: {plan_contract} != {evidence_contract}"
-        )
-
-    schema_path = ROOT / f"src/training_feedback/contracts/plan-v{plan_contract}.schema.json"
-    if not schema_path.is_file():
-        errors.append(f"missing canonical current contract {schema_path.relative_to(ROOT)}")
-    else:
-        contract_schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        declared = contract_schema.get("properties", {}).get("schema_version", {}).get("const")
-        if declared != plan_contract:
-            errors.append(f"contract schema declares {declared}, expected {plan_contract}")
-
-    catalog = json.loads(
-        (ROOT / "src/training_feedback/catalog/catalog-manifest.json").read_text(encoding="utf-8")
-    )["catalog_version"]
     desktop = ROOT / "src-tauri"
     app = tomllib.loads((desktop / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
     packages = tomllib.loads((desktop / "Cargo.lock").read_text(encoding="utf-8"))["package"]
@@ -184,28 +135,6 @@ def check_identities() -> list[str]:
             if claim not in latest:
                 errors.append(f"desktop support row missing identity claim {claim}")
 
-    expected_lines = {
-        ROOT / "docs/history/legacy.md": (
-            f"- Application: **{version}**",
-            f"- Database schema: **{schema}**",
-            f"- Catalog: **{catalog}**",
-            f"- Current plan/evidence contract: **{plan_contract}**",
-        ),
-    }
-    for path, claims in expected_lines.items():
-        text = path.read_text(encoding="utf-8")
-        for claim in claims:
-            if claim not in text:
-                errors.append(f"{path.relative_to(ROOT)}: missing identity claim {claim}")
-
-    mirrors = [
-        path.relative_to(ROOT).as_posix()
-        for version_number in (2, 3)
-        for path in (ROOT / "docs").rglob(f"plan-v{version_number}.schema.json")
-        if "archive" not in path.relative_to(ROOT / "docs").parts
-    ]
-    if mirrors:
-        errors.append("current contract schema mirrors remain under docs/: " + ", ".join(mirrors))
     return errors
 
 

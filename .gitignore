@@ -1,32 +1,18 @@
-__pycache__/
-*.py[cod]
-.pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.venv/
 build/
 dist/
-*.egg-info/
 
 # Desktop worktree: keep lockfiles, not downloaded or generated files.
 /web/node_modules/
 /src-tauri/target/
 /src-tauri/gen/
 
-# Local Planscope execution context. Tracked product rules and formal retained
-# release evidence live under docs/. A fresh clone is valid without .planning/.
+# Local Planscope execution context. Tracked product rules and the minimal
+# distributed-release record live under docs/. A fresh clone needs no .planning/.
 .planning/
-# Local generated user data and historical holding material stay untracked.
+# Local toolchains and generated material stay untracked.
 .tmp/
-user_data/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
-
-# Read-only application catalog; user databases remain ignored.
-!src/training_feedback/catalog/catalog.sqlite3
 *.sqlite3-journal
-
-# Expired-version holding area: intentionally untracked local material only.
-# In-window retained version documents live in the tracked docs/history/<version>/.
-docs/archive/

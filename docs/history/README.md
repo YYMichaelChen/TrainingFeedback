@@ -21,8 +21,8 @@
 
 每一行仅说明对应阶段的支持组合。当前开发版只接管格式 1、schema 3 的新根，不迁移旧库或早期开发库。无安装候选或兼容性声明。更新入口只打开发布页，不执行自动安装。
 
-## 已分发版本与历史证据
+## 已分发旧版
 
-- 最近分发的是旧版 [v0.8.25](0.8.25/github-release-2026-10-20.md)，不是上面的桌面开发版。
-- [旧版身份、候选与发布记录](legacy.md) · [历史设计](designs/) · [旧合同参考](contracts/README.md)
-- 各版本目录只记录当时的设计和实际证据。新版本按[版本规则](../development-plan.md#13-version-retention-and-development-data-policy)维护，不把候选结果移作其他构建的证明。
+- 最近分发的是旧 Python 客户端 [v0.8.25](0.8.25/github-release-2026-10-20.md)，不是上面的桌面开发版。
+- [旧版发布入口](legacy.md)只保留最近分发身份；旧客户端、早期开发记录、历史设计、合同与测试样例均由 Git 历史追溯。
+- 当前产品的新版本按[版本规则](../development-plan.md#13-version-retention-and-development-data-policy)维护，不把候选结果移作其他构建的证明。
