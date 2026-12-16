@@ -10,9 +10,8 @@ use crate::prescription::{Occurrence, Prescription, Side, Unit};
 use crate::session::{
     AbortReason, ActualDoseInput, ActualSet, Clock, DoseProvenance, ExerciseResult, FeedbackArea,
     FeedbackAreaInput, FeedbackValue, NextDayFeedback, NoteTarget, OccurrenceResult,
-    RecordingScope, RetractionTarget, RoundPreview, Session, SessionBatch, SessionChange,
-    SessionController, SessionEvent, SessionEventKind, SessionOccurrence, SessionSnapshot,
-    SessionStatus,
+    RecordingScope, RetractionTarget, Session, SessionBatch, SessionChange, SessionController,
+    SessionEvent, SessionEventKind, SessionOccurrence, SessionSnapshot, SessionStatus,
 };
 
 #[derive(Debug)]
@@ -151,20 +150,6 @@ impl Store {
             .map_err(StoreError::from)
     }
 
-    pub fn list_session_summaries(
-        &self,
-        limit: u32,
-        offset: u32,
-    ) -> StoreResult<Vec<SessionSummary>> {
-        let limit = limit.clamp(1, 100);
-        let mut stmt = self.conn.prepare(&format!(
-            "{SESSION_SUMMARY_SELECT} ORDER BY training_date DESC, started_at DESC, id DESC LIMIT ?1 OFFSET ?2"
-        ))?;
-        let rows = stmt.query_map(params![limit, offset], map_session_summary_row)?;
-        rows.collect::<Result<Vec<_>, _>>()
-            .map_err(StoreError::from)
-    }
-
     pub fn get_session(&self, session_id: &str) -> StoreResult<Option<Session>> {
         load_session(&self.conn, session_id)
     }
@@ -272,14 +257,6 @@ impl Store {
         self.with_session_tx(session_id, expected_version, now, |controller, now| {
             controller.record(occurrence_id, outcome, actual, note, now)
         })
-    }
-
-    pub fn preview_round(&self, session_id: &str) -> StoreResult<RoundPreview> {
-        let controller =
-            SessionController::from_session(load_session(&self.conn, session_id)?.ok_or(
-                StoreError::NotFound("找不到指定的训练会话，请刷新历史列表。"),
-            )?);
-        Ok(controller.preview_round()?)
     }
 
     pub fn complete_round(

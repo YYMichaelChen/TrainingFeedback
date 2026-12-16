@@ -134,11 +134,6 @@ impl Desktop {
         Ok(())
     }
 
-    pub fn catalog(&self, token: &str) -> Result<&'static crate::catalog::Catalog, RootError> {
-        self.check_token(Some(token))?;
-        crate::catalog::bundled().ok_or(RootError::Io)
-    }
-
     pub fn store(&mut self, token: &str) -> Result<&mut Store, RootError> {
         self.check_token(Some(token))?;
         self.store.as_mut().ok_or(RootError::Stale)

@@ -561,19 +561,6 @@ impl SessionController {
         self.session.occurrences.get(self.session.position as usize)
     }
 
-    pub fn next_occurrence(&self) -> Option<&SessionOccurrence> {
-        self.session
-            .occurrences
-            .get(self.session.position as usize + 1)
-    }
-
-    pub fn unfinished(&self) -> impl Iterator<Item = &SessionOccurrence> {
-        self.session
-            .occurrences
-            .iter()
-            .filter(|row| row.result.is_none())
-    }
-
     pub fn navigate(&mut self, position: u32, now: DateTime<Utc>) -> Result<(), &'static str> {
         self.require_open()?;
         if position as usize >= self.session.occurrences.len() {

@@ -7,7 +7,7 @@ use training_feedback_desktop::{
     application::Desktop,
     storage::{
         RootError,
-        plans::{PlanDiffEntry, PlanEditorData, PlanListItem, PlanPreview, RawPlanDraft},
+        plans::{PlanEditorData, PlanListItem, PlanPreview, RawPlanDraft},
     },
 };
 
@@ -59,15 +59,6 @@ struct ActivatePlan {
     revision_id: String,
     edit_version: u64,
     preview_token: String,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct DiffPlans {
-    root_token: String,
-    revision_id: String,
-    #[serde(default)]
-    other_revision_id: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -181,17 +172,6 @@ pub fn upgrade_plan(
     let mut desktop = state.lock().map_err(|_| RootError::Io)?;
     let store = desktop.store(&target.root_token)?;
     Ok(store.upgrade_plan(&target.plan_id, Utc::now())?)
-}
-
-#[tauri::command]
-pub fn diff_plans(
-    state: State<'_, Mutex<Desktop>>,
-    request: Request<'_>,
-) -> Result<Vec<PlanDiffEntry>, CommandError> {
-    let input = decode::<DiffPlans>(&request)?;
-    let mut desktop = state.lock().map_err(|_| RootError::Io)?;
-    let store = desktop.store(&input.root_token)?;
-    Ok(store.diff_plans(&input.revision_id, input.other_revision_id.as_deref())?)
 }
 
 #[tauri::command]

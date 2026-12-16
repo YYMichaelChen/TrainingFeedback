@@ -41,9 +41,6 @@ export function rewritePrompt(format: GuideFormat) {
   return `请将我提供的单个动作指导整理成下面的模板。保留原意、步骤顺序、计数口径和安全限制，不要自行补充训练剂量或虚构缺失信息。若信息不足，先列出缺项向我提问，暂不输出文件。\n${guideRules}\n信息完整后，${syntax}保留格式标识，字段不得增加、删除、改名或重复。按实际条目数填写列表。不要输出代码围栏、解释、图片或路径。\n\n模板：\n${templates[format]}\n\n待整理的动作指导：\n`;
 }
 
-export async function fileBytes(file: File, maxBytes?: number): Promise<number[]> {
-  if (maxBytes !== undefined && file.size > maxBytes) {
-    throw new Error(`文件超过 ${Math.floor(maxBytes / (1024 * 1024))} MiB 上限。`);
-  }
+export async function fileBytes(file: File): Promise<number[]> {
   return Array.from(new Uint8Array(await file.arrayBuffer()));
 }

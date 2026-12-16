@@ -38,7 +38,6 @@ fn main() {
             plan_api::activate_plan,
             plan_api::copy_plan,
             plan_api::upgrade_plan,
-            plan_api::diff_plans,
             plan_api::discard_plan,
             plan_api::list_plan_revisions,
             training_api::training,

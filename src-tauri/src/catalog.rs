@@ -60,14 +60,6 @@ impl ExerciseOrigin {
             Self::Custom => "custom",
         }
     }
-
-    pub fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
-        match value {
-            "bundled" => Ok(Self::Bundled),
-            "custom" => Ok(Self::Custom),
-            _ => Err(rusqlite::Error::InvalidQuery),
-        }
-    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -82,14 +74,6 @@ impl ExerciseCategory {
         match self {
             Self::Main => "main",
             Self::Supporting => "supporting",
-        }
-    }
-
-    pub fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
-        match value {
-            "main" => Ok(Self::Main),
-            "supporting" => Ok(Self::Supporting),
-            _ => Err(rusqlite::Error::InvalidQuery),
         }
     }
 }
@@ -217,13 +201,6 @@ impl Catalog {
             .iter()
             .find(|entry| entry.pin.content.sha256 == reference)
             .ok_or(CatalogError::Stale)
-    }
-
-    pub fn family_name(&self, key: &str) -> Option<&str> {
-        self.families
-            .iter()
-            .find(|family| family.key == key)
-            .map(|family| family.name.as_str())
     }
 
     pub fn image(&self, key: &str, size: Size) -> Result<&'static [u8], CatalogError> {

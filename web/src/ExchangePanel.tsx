@@ -157,7 +157,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
         setError('文件过大，请选择不超过 4 MiB 的计划文件。');
         return;
       }
-      const bytes = await fileBytes(file, MAX_IMPORT_BYTES);
+      const bytes = await fileBytes(file);
       const sha256 = await sha256Hex(new Uint8Array(bytes));
       const preview = await previewPlanImport(token, file.name, bytes);
       setPendingImport({ fileName: file.name, bytes, sha256, preview });

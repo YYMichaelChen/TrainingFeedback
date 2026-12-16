@@ -2,9 +2,9 @@
   "productName": "TrainingFeedback Desktop",
   "identifier": "com.yymichaelchen.trainingfeedback.desktop",
   "build": {
-    "beforeDevCommand": "if exist web\\package.json (npm --prefix web run dev) else (npm run dev)",
+    "beforeDevCommand": "npm --prefix web run dev",
     "devUrl": "http://127.0.0.1:1420",
-    "beforeBuildCommand": "if exist web\\package.json (npm --prefix web run build) else (npm run build)",
+    "beforeBuildCommand": "npm --prefix web run build",
     "frontendDist": "../web/dist"
   },
   "app": {

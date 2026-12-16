@@ -3106,39 +3106,6 @@ impl Store {
         Ok(data)
     }
 
-    pub fn diff_plans(
-        &self,
-        revision_id: &str,
-        other_revision_id: Option<&str>,
-    ) -> StoreResult<Vec<PlanDiffEntry>> {
-        let record = load_revision(&self.conn, revision_id)?;
-        let after = match (&record.document_json, record.status) {
-            (Some(_), super::training::PlanRevisionStatus::Draft) => {
-                let draft: RawPlanDraft =
-                    serde_json::from_str(record.document_json.as_ref().unwrap())?;
-                compile_draft(&self.conn, &draft, false)?.0
-            }
-            _ => Some(parse_prescription(&record)?),
-        };
-        let Some(after) = after else {
-            return Err(StoreError::Domain(
-                "当前草稿尚未形成有效处方，无法计算差异。",
-            ));
-        };
-        let baseline = match other_revision_id {
-            Some(id) => Some(load_revision(&self.conn, id)?),
-            None => match &record.source_revision_id {
-                Some(id) => Some(load_revision(&self.conn, id)?),
-                None if record.status == super::training::PlanRevisionStatus::Draft => {
-                    load_active_revision(&self.conn, &record.plan_id)?
-                }
-                None => None,
-            },
-        };
-        let before = baseline.as_ref().map(parse_prescription).transpose()?;
-        Ok(diff_prescriptions(before.as_ref(), &after))
-    }
-
     pub fn discard_plan(&self, revision_id: &str, expected_edit_version: u64) -> StoreResult<()> {
         let tx = self.begin_immediate()?;
         let record = load_revision(&tx, revision_id)?;
@@ -3327,7 +3294,7 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
         }
     }
     match value.get("schema_version").and_then(Value::as_u64) {
-        Some(1) => {}
+        Some(version) if version == u64::from(PLAN_SCHEMA_VERSION) => {}
         Some(2..=5) => {
             return Err(StoreError::Domain(
                 "这是旧版应用的计划文件格式，当前版本不支持直接导入。",

@@ -69,14 +69,6 @@ pub enum Mode {
 }
 
 impl Mode {
-    pub fn per_side(self) -> bool {
-        match self {
-            Self::Whole => false,
-            Self::SeparateSides => true,
-            Self::Alternating { per_side, .. } => per_side,
-        }
-    }
-
     pub fn is_separate_sides(self) -> bool {
         matches!(self, Self::SeparateSides)
     }
@@ -1117,7 +1109,7 @@ fn is_stable_key(value: &str) -> bool {
             .all(|&byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b':' | b'-'))
 }
 
-fn is_sha256(value: &str) -> bool {
+pub(crate) fn is_sha256(value: &str) -> bool {
     value.len() == 64
         && value
             .bytes()

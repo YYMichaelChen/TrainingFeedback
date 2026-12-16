@@ -17,17 +17,10 @@ use crate::exchange::sha256_hex;
 use crate::exercise_file::{ExerciseFile, MAX_IMAGE_BYTES, PreparedImage, decode_image, png_bytes};
 use crate::prescription::{
     AssetAvailability, AssetPin, ClassificationPin, ContentPin, ExercisePin, ExerciseRef,
-    ExerciseSource, VariantRole,
+    ExerciseSource, VariantRole, is_sha256,
 };
 
 const MISSING_IMAGE_REASON: &str = "示意图不可用，仍可阅读文字指导。";
-
-fn is_sha256(value: &str) -> bool {
-    value.len() == 64
-        && value
-            .bytes()
-            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-}
 
 // Prior review records remain readable by historical evidence exports.
 
@@ -158,8 +151,16 @@ const VERSION_SELECT: &str = "\
     pin_json, reviewed, removed_at FROM library_version";
 
 fn read_version_row(row: &Row<'_>) -> rusqlite::Result<VersionRecord> {
-    let origin = ExerciseOrigin::from_db(&row.get::<_, String>(2)?)?;
-    let category = ExerciseCategory::from_db(&row.get::<_, String>(3)?)?;
+    let origin = match row.get::<_, String>(2)?.as_str() {
+        "bundled" => ExerciseOrigin::Bundled,
+        "custom" => ExerciseOrigin::Custom,
+        _ => return Err(rusqlite::Error::InvalidQuery),
+    };
+    let category = match row.get::<_, String>(3)?.as_str() {
+        "main" => ExerciseCategory::Main,
+        "supporting" => ExerciseCategory::Supporting,
+        _ => return Err(rusqlite::Error::InvalidQuery),
+    };
     let mut pin: ExercisePin = serde_json::from_str(&row.get::<_, String>(6)?)
         .map_err(|_| rusqlite::Error::InvalidQuery)?;
     let removed_at = row.get::<_, Option<String>>(8)?;

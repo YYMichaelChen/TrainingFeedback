@@ -166,10 +166,6 @@ declare module './desktop' {
       request: { rootToken: string; revisionId: string; editVersion: number; previewToken: string };
       response: PlanListItem;
     };
-    diff_plans: {
-      request: { rootToken: string; revisionId: string; otherRevisionId?: string | null };
-      response: PlanDiffEntry[];
-    };
     discard_plan: {
       request: { rootToken: string; revisionId: string; editVersion: number };
       response: null;
@@ -343,13 +339,6 @@ export function asGroup(item: RawPlanItem): Required<Pick<RawPlanItem, 'name' | 
     note: item.note ?? '',
     members: item.members ?? [],
   };
-}
-
-export function memberMode(mode: ExecutionMode | null | undefined, perSide: boolean): string {
-  if (!mode) return '尚未选择执行方式';
-  if (mode === 'whole') return '整体完成 · 按总量';
-  if (mode === 'separate_sides') return '分侧完成 · 每侧剂量';
-  return `左右交替 · ${perSide ? '每侧次数' : '总次数'}`;
 }
 
 export function alternatingExplanation(value: string, perSide: boolean, start: StartSide | '' | null | undefined): string {
