@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Check, Pause, Play } from 'lucide-react';
 import { call, message } from './desktop';
 import { useDirty } from './dirty';
 import { Prescription, Recorded } from './Execution';
@@ -9,6 +10,7 @@ import {
   type PreviewView, type Reason, type RecordingScope, type Round, type SessionView,
   type Step, type View,
 } from './training';
+import './training.css';
 
 type Row = { amount: string; side: '' | 'left' | 'right'; order: number; note: string };
 
@@ -56,18 +58,18 @@ function Home({ plans, openPlans, preview }: {
   openPlans: () => void;
   preview: (revision: string) => void;
 }) {
-  return <section className="stack">
-    <h2>今天练什么？</h2>
+  return <section className="training-home stack">
+    <div className="section-heading"><h2>今天练什么？</h2><p>先核对完整处方，再开始训练。</p></div>
     {plans.length > 0 ? <>
-      <p className="muted">选择一个已启用的计划，先核对展开后的动作、轮次、侧别和休息，再确认开始。</p>
-      {plans.map(plan => <div className="panel row" key={plan.revision}>
-        <strong>{plan.name}</strong>
-        <span className="muted">版本 {plan.version}</span>
-        <button className="primary" onClick={() => preview(plan.revision)}>预览并开始</button>
-      </div>)}
+      <div className="plan-launch-list">{plans.map(plan => <article className="panel plan-launch" key={plan.revision}>
+        <span className="launch-icon"><Play /></span>
+        <div className="launch-meta"><strong>{plan.name}</strong><span className="muted">已启用 · 版本 {plan.version}</span></div>
+        <button className="primary" onClick={() => preview(plan.revision)}><Play />预览并开始</button>
+      </article>)}</div>
       <div><button onClick={openPlans}>管理或启用其他计划</button></div>
-    </> : <div className="panel stack">
-      <p>还没有已启用的计划。</p>
+    </> : <div className="panel stack empty-plan">
+      <span className="launch-icon"><Play /></span>
+      <h3>还没有已启用的计划</h3>
       <p className="muted">在计划页新建并启用计划，或导入外部计划文件保存为草稿后再启用。</p>
       <div><button className="primary" onClick={openPlans}>前往计划页创建或导入</button></div>
     </div>}
@@ -80,13 +82,14 @@ function Preview({ view, back, start, retry }: {
   start: () => void;
   retry: () => void;
 }) {
-  return <section className="stack">
-    <div className="row"><h2>{view.name}</h2><span className="muted">训练日期 {view.date} · 共 {view.steps.length} 个位置</span></div>
-    <div className="stack">{view.steps.map(step => <section className="panel" key={step.position}><Prescription step={step} /></section>)}</div>
-    <div className="row">
+  return <section className="training-preview stack">
+    <div className="panel row preview-summary"><div className="section-heading"><h2>{view.name}</h2><p>训练日期 {view.date} · 共 {view.steps.length} 个位置</p></div><span className="spacer" /><span className="preview-badge">开练前核对</span></div>
+    <div className="preview-list">{view.steps.map(step => <section className="panel preview-step" key={step.position}><Prescription step={step} /></section>)}</div>
+    <div className="row training-actions">
       <button onClick={back}>返回</button>
       <button onClick={retry}>重新核对</button>
-      <button className="primary" onClick={start}>确认开始训练</button>
+      <span className="spacer" />
+      <button className="primary" onClick={start}><Play />确认开始训练</button>
     </div>
   </section>;
 }
@@ -143,22 +146,23 @@ function Runner({ session: s, round, cancelRound, send }: {
     send({ kind: 'record', occurrence: s.occurrence, outcome, actual, note });
   }
 
-  return <div className="stack">
-    <div className="row">
-      <strong>{s.name} · {s.date} · {label(statuses, s.status)}</strong>
-      <span className="muted">已记录 {recordedCount} / {s.progress.length}</span>
-      {s.previous && <strong className="danger">前一天训练未完成</strong>}
-      {paused
-        ? <button className="primary" onClick={() => change({ kind: 'resume' })}>继续训练</button>
-        : <button onClick={() => change({ kind: 'pause' })}>暂停训练</button>}
-      <button className="danger" onClick={() => setAbort(!abort)}>中止训练</button>
-    </div>
+  return <div className="runner stack">
+    <header className="panel session-bar">
+      <div className="session-title"><strong>{s.name}</strong><span className="muted">{s.date} · {label(statuses, s.status)}</span>{s.previous && <strong className="danger">前一天训练未完成</strong>}</div>
+      <div className="session-progress"><span>已记录 {recordedCount} / {s.progress.length}</span><progress value={recordedCount} max={s.progress.length} aria-label="训练记录进度" /></div>
+      <div className="row session-controls">
+        {paused
+          ? <button className="primary" onClick={() => change({ kind: 'resume' })}><Play />继续训练</button>
+          : <button onClick={() => change({ kind: 'pause' })}><Pause />暂停训练</button>}
+        <button className="danger" onClick={() => setAbort(!abort)}>中止训练</button>
+      </div>
+    </header>
     {s.previous && <p className="muted">凌晨 02:00 后，早于当天的未结束训练会标记为前一天训练；继续执行仍按 {s.date} 记录。</p>}
-    {paused && <section className="panel stack">
+    {paused && <section className="panel stack state-panel">
       <h3>训练已暂停</h3>
       <p className="muted">暂停于 {s.pausedAt ? new Date(s.pausedAt).toLocaleString() : '未记录'}。暂停不会保存未提交的输入，恢复后可继续当前位置。</p>
     </section>}
-    {abort && <section className="panel stack">
+    {abort && <section className="panel stack abort-panel">
       <h3>中止后不能恢复</h3>
       <label>中止原因 <select aria-label="中止原因" value={reason} onChange={e => setReason(e.target.value as Reason)}>
         <option value="">请选择中止原因</option>
@@ -174,14 +178,14 @@ function Runner({ session: s, round, cancelRound, send }: {
         }}>确认中止</button>
       </div>
     </section>}
-    <div className="split">
-      <section className="panel stack">
+    <div className="runner-grid">
+      <section className="panel stack current-step">
         <Prescription step={step} />
-        <p className="muted">{next
+        <p className="next-step">{next
           ? `下一位置：${next.position + 1}. ${next.name}${next.round ? ` · 第 ${next.round} 轮` : ''}${next.side ? ` · ${label(sides, next.side)}` : ''}`
           : '已到最后一个位置'}</p>
         {s.result ? <>
-          <Recorded result={s.result} />
+          <div className="recorded-result"><Recorded result={s.result} /></div>
           {!paused && !abort && <div className="row">
             <button onClick={() => {
               const batch = s.result?.batchId;
@@ -191,7 +195,7 @@ function Runner({ session: s, round, cancelRound, send }: {
             }}>{s.result.batchId ? '整批撤回' : '撤回结果'}</button>
           </div>}
         </> : !paused && !abort && <>
-          <label>执行结果 <select value={outcome} onChange={e => {
+          <label className="outcome-field">执行结果 <select value={outcome} onChange={e => {
             const value = e.target.value as Outcome;
             if ((value === 'completed' || value === 'not_completed') && rows.length) {
               if (!confirm('切换将清空已填的实做剂量。确定继续？')) return;
@@ -205,7 +209,7 @@ function Runner({ session: s, round, cancelRound, send }: {
           {manual && <>
             <h3>实做记录（每行一组或一侧）</h3>
             {alternate && <p className="muted">同一计划组只能选择总次数或分别记录左右，不会自动补齐另一侧；未记录的起始侧保持未知。</p>}
-            {rows.map((row, index) => <div key={index} className="row">
+            {rows.map((row, index) => <div key={index} className="row actual-row">
               {alternate && <>
                 <select aria-label="计划剂量组" value={row.order} onChange={e => update(index, { order: Number(e.target.value) })}>
                   {step.sets.map(dose => <option key={dose.order} value={dose.order}>计划第 {dose.order} 组</option>)}
@@ -229,13 +233,13 @@ function Runner({ session: s, round, cancelRound, send }: {
           </>}
           <textarea aria-label="本次动作备注" value={note} onChange={e => setNote(e.target.value)} placeholder="本次动作备注（可选，保留原文）" />
           {error && <p role="alert">{error}</p>}
-          <div><button className="primary" disabled={manual && rows.length === 0} onClick={record}>
-            {outcome === 'completed' ? '按计划完成' : '保存结果（停在当前位置）'}
+          <div className="record-actions"><button className="primary" disabled={manual && rows.length === 0} onClick={record}>
+            <Check />{outcome === 'completed' ? '按计划完成' : '保存结果（停在当前位置）'}
           </button></div>
         </>}
         {step.group && !paused && !abort && !s.proposed && <div>
           {!round && <button disabled={dirty} onClick={() => send({ kind: 'previewRound' })}>预览整轮确认</button>}
-          {round && <section className="panel stack">
+          {round && <section className="panel stack round-preview">
             <h3>整轮确认预览</h3>
             <p className="muted">只确认以下尚未记录的位置；确认后如需修改须整批撤回。</p>
             {round.steps.map(item => <Prescription key={item.position} step={item} />)}
@@ -245,7 +249,7 @@ function Runner({ session: s, round, cancelRound, send }: {
             </div>
           </section>}
         </div>}
-        {!paused && !abort && <div className="row">
+        {!paused && !abort && <div className="row position-nav">
           <select aria-label="选择训练位置" value={step.position} onChange={e => change({ kind: 'navigate', position: Number(e.target.value) })}>
             {s.progress.map(item => <option key={item.position} value={item.position}>
               {item.position + 1}. {item.name} {item.round && `第${item.round}轮`} {item.side && label(sides, item.side)} · {item.outcome ? label(outcomes, item.outcome) : '未记录'}
@@ -258,7 +262,7 @@ function Runner({ session: s, round, cancelRound, send }: {
             : <button onClick={() => change({ kind: 'next' })}>下一未记录位置</button>}
         </div>}
       </section>
-      <Guidance detail={s.guidance} />
+      <aside className="panel runner-guidance"><Guidance detail={s.guidance} /></aside>
     </div>
   </div>;
 }
@@ -313,7 +317,7 @@ export function Training({ token, plans, history, focus }: {
 
   return <div className="stack">
     {error && <p role="alert">{error}</p>}
-    {active && <div className="row">
+    {active && <div className="row focus-toolbar">
       <button onClick={() => setFocused(value => !value)}>{focused ? '退出专注布局' : '进入专注布局'}</button>
       <span className="muted">专注布局可收起侧栏，在原页面继续当前训练。</span>
     </div>}

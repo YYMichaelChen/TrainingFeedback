@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { call, getExercise, listExercises, message, resolveImage, type Commands, type ExerciseCard, type ExerciseDetail, type ExerciseSearch, type ImageRef, type PositionKey } from './desktop';
+import { AlertTriangle, ArrowLeft, Search, SlidersHorizontal } from 'lucide-react';
 import { CustomActions, ImportExercise } from './Manage';
 import { Zoom } from './Zoom';
+import './reader.css';
 
 export const RootToken = createContext('');
 
@@ -29,25 +31,39 @@ export function Picture({ image, alt, thumbnail = false }: { image: ImageRef; al
 
 export function Guidance({ detail: d, showName = true }: { detail: ExerciseDetail; showName?: boolean }) {
   const [text, showText] = useState(true);
-  return <div className="stack">
-    <div className="readTabs row">
-      <button aria-pressed={text} onClick={() => showText(true)}>动作指导</button>
-      <button aria-pressed={!text} onClick={() => showText(false)}>查看原图</button>
+  return <div className="guidance stack">
+    <div className="readTabs" role="group" aria-label="指导视图切换">
+      <button type="button" aria-pressed={text} onClick={() => showText(true)}>动作指导</button>
+      <button type="button" aria-pressed={!text} onClick={() => showText(false)}>查看原图</button>
     </div>
-    <article className={`reader split ${text ? 'showText' : 'showImage'}`}>
-      <Zoom caption={d.caption} key={d.exerciseRef}><Picture image={d.original} alt={d.caption} /></Zoom>
-      <section className="stack">
+    <article className={`reader ${text ? 'showText' : 'showImage'}`}>
+      <div className="guidance-media">
+        <Zoom caption={d.caption} key={d.exerciseRef}><Picture image={d.original} alt={d.caption} /></Zoom>
+      </div>
+      <section className="guidance-body stack">
         {showName && <h2>{d.name}</h2>}
-        <p>{d.purpose}</p>
-        <h3>起始姿势</h3><p>{d.startingPosition}</p>
+        <p className="guidance-purpose">{d.purpose}</p>
+        <h3>起始姿势</h3>
+        <p>{d.startingPosition}</p>
+        <div className="guidance-stop">
+          <h3><AlertTriangle />停止条件</h3>
+          <p>{d.stopCriteria.join('；')}</p>
+        </div>
+        <h3>动作步骤</h3>
         <ol>{d.steps.map(s => <li key={s.order}>{s.text}</li>)}</ol>
-        <p>呼吸：{d.breathing}</p><p>计数：{d.counting}</p>
-        <p>节奏：{d.tempoOrPacing}</p><p>预期感受：{d.intendedSensations.join('；')}</p>
-        <p>常见错误：{d.commonCompensations.join('；')}</p>
-        <p className="danger">停止条件：{d.stopCriteria.join('；')}</p>
-        <details><summary>进退阶与注意事项</summary>
-          <p>降低难度：{d.regressions.join('；')}</p><p>增加难度：{d.progressions.join('；')}</p>
-          <p>器械：{d.equipment.join('、') || '未注明'}</p><p>{d.applicability}</p><p>{d.cautions}</p>
+        <dl className="guidance-facts">
+          <div><dt>呼吸</dt><dd>{d.breathing}</dd></div>
+          <div><dt>计数</dt><dd>{d.counting}</dd></div>
+          <div><dt>节奏</dt><dd>{d.tempoOrPacing}</dd></div>
+          <div><dt>预期感受</dt><dd>{d.intendedSensations.join('；')}</dd></div>
+          <div><dt>常见错误</dt><dd>{d.commonCompensations.join('；')}</dd></div>
+        </dl>
+        <details className="guidance-extra">
+          <summary>进退阶与注意事项</summary>
+          <div className="stack">
+            <p>降低难度：{d.regressions.join('；')}</p><p>增加难度：{d.progressions.join('；')}</p>
+            <p>器械：{d.equipment.join('、') || '未注明'}</p><p>{d.applicability}</p><p>{d.cautions}</p>
+          </div>
         </details>
       </section>
     </article>
@@ -89,31 +105,43 @@ function Browse({ token, select, filters, update }: {
     setCards([]);
     update({ ...filters, ...patch });
   }
-  return <>
-    <div className="row">
-      <input type="search" aria-label="搜索动作" placeholder="名称或别名" value={filters.query} onChange={e => filter({ query: e.target.value })} />
-      <select aria-label="主要部位" value={filters.area ?? ''} onChange={e => filter({ area: e.target.value || null })}>
-        <option value="">全部部位</option>{facets?.areas.map(a => <option key={a.name}>{a.name}</option>)}
-      </select>
-      <select aria-label="体位" value={filters.position ?? ''} onChange={e => filter({ position: e.target.value as PositionKey || null })}>
-        <option value="">全部体位</option>{facets?.positions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
-      </select>
-      <select aria-label="动作族" value={filters.familyKey ?? ''} onChange={e => filter({ familyKey: e.target.value || null })}>
-        <option value="">全部动作族</option>{facets?.families.map(f => <option key={f.key} value={f.key}>{f.name}</option>)}
-      </select>
-      <select aria-label="动作来源" value={filters.origin ?? ''} onChange={e => filter({ origin: e.target.value as 'bundled'|'custom' || null })}>
-        <option value="">全部来源</option><option value="bundled">内置</option><option value="custom">自定义</option>
-      </select>
+  return <section className="library-browse stack" aria-label="浏览动作库">
+    <div className="library-search">
+      <Search aria-hidden="true" />
+      <input type="search" aria-label="搜索动作" placeholder="搜索动作名称或别名…" value={filters.query} onChange={e => filter({ query: e.target.value })} />
+    </div>
+    <div className="library-toolbar">
+      <span className="library-toolbar-title"><SlidersHorizontal />筛选</span>
+      <label className="library-filter"><span>主要部位</span>
+        <select aria-label="主要部位" value={filters.area ?? ''} onChange={e => filter({ area: e.target.value || null })}>
+          <option value="">全部部位</option>{facets?.areas.map(a => <option key={a.name}>{a.name}</option>)}
+        </select>
+      </label>
+      <label className="library-filter"><span>体位</span>
+        <select aria-label="体位" value={filters.position ?? ''} onChange={e => filter({ position: e.target.value as PositionKey || null })}>
+          <option value="">全部体位</option>{facets?.positions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
+        </select>
+      </label>
+      <label className="library-filter"><span>动作族</span>
+        <select aria-label="动作族" value={filters.familyKey ?? ''} onChange={e => filter({ familyKey: e.target.value || null })}>
+          <option value="">全部动作族</option>{facets?.families.map(f => <option key={f.key} value={f.key}>{f.name}</option>)}
+        </select>
+      </label>
+      <label className="library-filter"><span>动作来源</span>
+        <select aria-label="动作来源" value={filters.origin ?? ''} onChange={e => filter({ origin: e.target.value as 'bundled'|'custom' || null })}>
+          <option value="">全部来源</option><option value="bundled">内置</option><option value="custom">自定义</option>
+        </select>
+      </label>
     </div>
     {error && <p role="alert">{error}</p>}
-    {!cards.length && !busy && !error && <p>未找到匹配动作，请调整搜索条件。</p>}
-    <div className="cards">{cards.map(card => <button className="card" key={card.exerciseRef} onClick={() => select(card.exerciseRef)}>
-      <Picture image={card.thumbnail} alt={card.name} thumbnail />
+    {!cards.length && !busy && !error && <p className="library-empty">未找到匹配动作，请调整搜索条件。</p>}
+    <div className="cards library-grid">{cards.map(card => <button className="card library-card" key={card.exerciseRef} onClick={() => select(card.exerciseRef)}>
+      <span className="library-thumb"><Picture image={card.thumbnail} alt={card.name} thumbnail /></span>
       <strong>{card.name}</strong><span className="muted">{card.primaryAreas.join('、')} · {card.position}</span>
     </button>)}</div>
-    {busy && <p role="status">正在加载动作…</p>}
-    {next && <button onClick={() => setCursor(next)}>加载更多动作</button>}
-  </>;
+    {busy && <p className="library-status" role="status">正在加载动作…</p>}
+    {next && <div className="library-more"><button onClick={() => setCursor(next)}>加载更多动作</button></div>}
+  </section>;
 }
 
 export function Library({ token, choose }: { token: string; choose: (card: ExerciseCard) => void }) {
@@ -148,18 +176,18 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
     window.scrollTo(0, 0);
   }
 
-  if (!selected) return <div className="stack">
+  if (!selected) return <div className="library stack">
     <ImportExercise token={token} imported={open} />
     <Browse token={token} filters={filters} update={update} select={open} />
   </div>;
   return <div className="stack libraryDetail">
-    <div><button onClick={() => open('')}>返回动作库</button></div>
+    <div><button className="library-back" onClick={() => open('')}><ArrowLeft />返回动作库</button></div>
     {error && <p role="alert">{error}</p>}
     {!detail && !error && <p role="status">正在读取动作指导…</p>}
     {detail && <>
-      <header ref={summary} className="panel row exerciseSummary">
-        <div>
-          <div className="row">
+      <header ref={summary} className="panel exerciseSummary">
+        <div className="exerciseSummary-info">
+          <div className="row exerciseSummary-title">
             <h2>{detail.name}</h2>
             <span className="muted">{detail.origin === 'bundled' ? '内置' : '自定义'} · {detail.category === 'main' ? '主动作' : '辅助动作'}</span>
           </div>
@@ -167,7 +195,7 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
             {detail.secondaryAreas.length > 0 && ` · 次要部位：${detail.secondaryAreas.join('、')}`}</p>
           {detail.unavailableReason && <p role="alert">{detail.unavailableReason}</p>}
         </div>
-        <button className="primary" disabled={!detail.eligible} onClick={() => choose(detail)}>用于计划</button>
+        <button className="primary exerciseSummary-action" disabled={!detail.eligible} onClick={() => choose(detail)}>用于计划</button>
       </header>
       {detail.origin === 'custom' && <CustomActions token={token} detail={detail} done={open} />}
       <Guidance detail={detail} showName={false} />

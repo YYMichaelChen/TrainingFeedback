@@ -1,0 +1,143 @@
+.training-home { gap: 1.25rem; }
+.plan-launch-list { display: grid; gap: .8rem; }
+.plan-launch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 7%, var(--paper)), color-mix(in srgb, var(--pink) 4%, var(--paper)));
+}
+.launch-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: .85rem;
+  color: var(--accent);
+  background: var(--tint);
+}
+.launch-icon svg { width: 1.25rem; }
+.launch-meta { display: grid; gap: .15rem; }
+.launch-meta strong { font-size: 1.08rem; }
+.empty-plan { justify-items: start; padding-block: 1.5rem; }
+
+.preview-summary { justify-content: space-between; }
+.preview-badge, .phase-label, .side-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.preview-badge { padding: .25rem .7rem; white-space: nowrap; }
+.preview-list { display: grid; gap: .75rem; }
+.preview-step { padding-block: 1rem; }
+.training-actions, .record-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  padding: .75rem;
+  border: 1px solid var(--edge);
+  border-radius: .85rem;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  box-shadow: 0 -.5rem 1.5rem #24143f0a;
+}
+
+.session-bar {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(10rem, 13rem) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem 1rem;
+}
+.session-title { display: grid; gap: .1rem; }
+.session-title > strong:first-child { font-size: 1.02rem; }
+.session-progress { display: grid; gap: .3rem; color: var(--muted); font-size: .85rem; }
+.session-progress progress { width: 100%; height: .4rem; border: 0; border-radius: 999px; overflow: hidden; background: var(--edge); accent-color: var(--accent); }
+.session-progress progress::-webkit-progress-bar { background: var(--edge); }
+.session-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+.session-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+.session-controls { justify-content: flex-end; }
+.focus-toolbar { justify-content: flex-end; }
+.focus-toolbar .muted { margin-right: auto; }
+.state-panel { border-color: color-mix(in srgb, var(--accent) 35%, var(--edge)); background: var(--tint); }
+.abort-panel { border-color: color-mix(in srgb, var(--danger-color) 38%, var(--edge)); }
+
+.runner-grid { display: grid; gap: 1rem; align-items: start; }
+.current-step { gap: 1rem; }
+.prescription-heading { display: grid; gap: .45rem; }
+.phase-label { padding: .2rem .6rem; }
+.prescription-heading h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: 1.35rem; }
+.position-number { color: var(--muted); font-size: .85em; font-weight: 500; }
+.side-badge { padding: .15rem .6rem; color: var(--pink); background: color-mix(in srgb, var(--pink) 10%, var(--paper)); font-size: .78rem; }
+.mode-hint, .next-step { color: var(--muted); font-size: .9rem; }
+.dose-list { display: grid; gap: .5rem; }
+.dose-row {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) minmax(7rem, 1fr);
+  align-items: baseline;
+  gap: .2rem .8rem;
+  padding: .7rem .85rem;
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+}
+.dose-order { color: var(--muted); font-size: .88rem; }
+.dose-value { color: var(--accent); font-size: 1.25rem; line-height: 1.3; }
+.dose-value small { font-size: .85rem; font-weight: 550; }
+.dose-note, .dose-rest { grid-column: 1 / -1; font-size: .86rem; }
+.dose-note { white-space: pre-wrap; }
+.dose-rest { color: var(--muted); }
+.prescription-note { padding-left: .75rem; border-left: 2px solid var(--edge-strong); }
+.rest-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .65rem; border-top: 1px solid var(--edge); color: var(--muted); }
+.rest-summary strong { color: var(--text); font-size: 1.05rem; }
+.next-step { padding: .65rem .75rem; border-radius: .65rem; background: var(--subtle); }
+.recorded-result { padding: .8rem; border-radius: .75rem; background: color-mix(in srgb, var(--success-color) 8%, var(--paper)); }
+.recorded { display: grid; gap: .4rem; }
+.recorded p { color: var(--muted); font-size: .9rem; }
+.outcome-field { display: grid; gap: .35rem; font-weight: 600; }
+.outcome-field select { width: 100%; }
+.actual-row { padding: .65rem; border: 1px solid var(--edge); border-radius: .75rem; }
+.actual-row > input[aria-label] { flex: 1 1 12rem; }
+.record-actions { display: flex; justify-content: flex-end; margin-top: .25rem; }
+.record-actions .primary { min-width: 10rem; }
+.round-preview { background: var(--subtle); }
+.position-nav { padding-top: .75rem; border-top: 1px solid var(--edge); }
+.position-nav select { flex: 1 1 15rem; }
+.runner-guidance { overflow: visible; }
+.runner-guidance .reader { grid-template-columns: minmax(0, 1fr); }
+.runner-guidance .imageButton img { max-height: min(34dvh, 22rem); }
+.runner-guidance .reader > section { max-width: 72ch; }
+
+@container viewport (min-width: 80rem) {
+  .runner-grid { grid-template-columns: minmax(22rem, .9fr) minmax(27rem, 1.1fr); }
+  .current-step .prescription-heading h2 { font-size: 1.55rem; }
+  .current-step .dose-value { font-size: 1.5rem; }
+  .runner-guidance { position: sticky; top: 0; max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+@container viewport (max-width: 79.99rem) {
+  .session-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .session-progress { grid-column: 1 / -1; grid-row: 2; }
+  .session-controls { grid-column: 2; grid-row: 1; }
+}
+
+@container viewport (max-width: 48rem) {
+  .plan-launch { grid-template-columns: auto minmax(0, 1fr); }
+  .plan-launch > button { grid-column: 1 / -1; width: 100%; }
+  .session-bar { grid-template-columns: 1fr; }
+  .session-title, .session-controls, .session-progress { grid-column: 1; grid-row: auto; }
+  .session-controls { justify-content: flex-start; }
+  .focus-toolbar .muted { display: none; }
+  .training-actions .spacer { display: none; }
+  .training-actions .primary { flex: 1 1 100%; }
+}
+
+@media (max-height: 47rem) and (min-width: 80rem) {
+  .runner-guidance .imageButton img { max-height: 28dvh; }
+  .runner-guidance { max-height: calc(100dvh - 2rem); }
+}

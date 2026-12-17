@@ -18,6 +18,13 @@ import './style.css';
 const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
 type Page = keyof typeof pages;
 
+const pageDescriptions: Record<Page, string> = {
+  训练: '专注当前动作，按实际完成情况记录。',
+  计划: '编排动作与剂量，核对后再启用。',
+  动作库: '查找动作，查看完整图文指导。',
+  设置: '管理外观、数据目录与备份。',
+};
+
 function App() {
   const [page, setPage] = useState<Page>('训练');
   const main = useRef<HTMLElement>(null);
@@ -89,24 +96,25 @@ function App() {
   function save(next: Preferences) {
     void update(async () => { await call('save_preferences', next); setPrefs(next); });
   }
-  const directory = <section className="panel stack">
-    <h2>训练数据目录</h2>
+  const directory = <section className="panel stack directory-panel">
+    <h2><FolderOpen />训练数据目录</h2>
     <p>{root.state === 'ready' ? root.displayName : busy ? '正在读取数据目录…' : '先选择独立的数据目录。新建时请使用程序目录外的空文件夹。'}</p>
     <div className="row">
       <Button className="primary" disabled={busy} onClick={() => choose('open')}><FolderOpen />打开数据目录</Button>
       <button disabled={busy} onClick={() => choose('create')}>在空目录新建</button>
     </div>
   </section>;
-  return <div className="shell">
-    <aside hidden={focused}><div className="brand"><Activity />训练反馈</div>
+  return <div className={`shell ${focused ? 'is-focused' : ''}`}>
+    <aside className="app-sidebar" hidden={focused}>
+      <div className="brand"><span className="brand-mark"><Activity /></span>训练反馈</div>
       <nav aria-label="主导航">{(Object.keys(pages) as Page[]).map(name => {
         const Icon = pages[name];
         return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => navigate(name)}><Icon />{name}</Button>;
       })}</nav>
     </aside>
     <RootToken.Provider value={token ?? ''}>
-    <main key={token} ref={main} className="stack">
-      {!focused && <h1>{page}</h1>}
+    <main key={token} ref={main} className="app-main stack">
+      {!focused && <header className="page-header"><h1>{page}</h1><p className="page-description">{pageDescriptions[page]}</p></header>}
       {notice && <p role="alert">{notice}</p>}
       {(!token || page === '设置') && directory}
       {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus}
@@ -120,13 +128,16 @@ function App() {
       {token && page === '动作库' && <Library token={token} choose={card => {
         select(card); setPage('计划');
       }} />}
-      {page === '设置' && <section className="panel stack"><h2>外观</h2>
-        <label>主题 <select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
-          <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
-        </select></label>
-        <label>界面缩放 <select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
-          <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}
-        </select></label>
+      {page === '设置' && <section className="panel stack settings-section">
+        <div className="section-heading"><h2>外观</h2><p>主题和缩放只影响界面显示，不改变训练数据。</p></div>
+        <div className="settings-rows">
+          <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 的浅色或深色外观</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
+            <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+          </select></label>
+          <label className="setting-row"><span><strong>界面缩放</strong><small>根据阅读距离调整，不重复叠加系统 DPI</small></span><select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
+            <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}
+          </select></label>
+        </div>
         <p className="muted">桌面开发版 · {version || '版本未读取'}</p>
       </section>}
       {page === '设置' && <Maintenance token={token} />}

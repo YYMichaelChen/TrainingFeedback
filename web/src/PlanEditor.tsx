@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import {
-  ArrowDown, ArrowUp, BookOpen, Check, Copy, Eye, Info, Layers, Plus,
+  ArrowDown, ArrowLeft, ArrowUp, BookOpen, Check, Copy, Eye, History, Info, Layers, Plus,
   Redo2, Save, Search, Trash, Undo2, X,
 } from 'lucide-react';
 import { getExercise, listExercises, message, type ExerciseCard, type ExerciseDetail } from './desktop';
@@ -21,6 +21,13 @@ import {
 import './plans.css';
 
 type PickerTarget = { kind: 'action'; id: string } | { kind: 'member'; groupId: string; memberId: string };
+type InspectorTab = 'check' | 'diff' | 'preview';
+
+const INSPECTOR_TABS: Array<{ id: InspectorTab; label: string }> = [
+  { id: 'check', label: '草稿检查' },
+  { id: 'diff', label: '当前变更差异' },
+  { id: 'preview', label: '执行预览' },
+];
 
 interface PlansProps {
   token: string;
@@ -391,6 +398,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
           <option value="">未选阶段</option>
           {(Object.keys(PHASE_LABELS) as PlanPhase[]).map(key => <option key={key} value={key}>{PHASE_LABELS[key]}</option>)}
         </select>
+        <span className="phase-tag" data-phase={action.phase ?? ''}>{action.phase ? PHASE_LABELS[action.phase] : '未选阶段'}</span>
         <span className="spacer" />
         <OrderButtons index={index} count={count} onMove={onMove} label="动作" />
         <button type="button" onClick={onRemove}><Trash />移除</button>
@@ -453,6 +461,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
         <option value="">未选阶段</option>
         {(Object.keys(PHASE_LABELS) as PlanPhase[]).map(key => <option key={key} value={key}>{PHASE_LABELS[key]}</option>)}
       </select>
+      <span className="phase-tag" data-phase={group.phase ?? ''}>{group.phase ? PHASE_LABELS[group.phase] : '未选阶段'}</span>
       <span className="spacer" />
       <OrderButtons index={index} count={count} onMove={onMove} label="动作组" />
       <button type="button" onClick={onRemove}><Trash />解散组</button>
@@ -578,15 +587,15 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
 
 export function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
   if (!diff.length) return <p className="muted">与启用版本相比没有差异；仅修改理由不会形成新版本。</p>;
-  return <div className="stack">
-    {diff.map((entry, index) => <div className="diff-row" key={`${entry.path}-${index}`}>
-      <div>
-        <span className="badge">{DIFF_KIND_LABELS[entry.kind]} · {DIFF_CATEGORY_LABELS[entry.category]}</span>
-        <p>{entry.label}</p>
+  return <div className="diff-list">
+    {diff.map((entry, index) => <article className="diff-row" key={`${entry.path}-${index}`}>
+      <div className="diff-head">
+        <span className="badge" data-kind={entry.kind}>{DIFF_KIND_LABELS[entry.kind]} · {DIFF_CATEGORY_LABELS[entry.category]}</span>
+        <strong>{entry.label}</strong>
       </div>
-      <div><span className="muted-small">变更前</span><p>{entry.beforeText || '（无）'}</p></div>
-      <div><span className="muted-small">变更后</span><p>{entry.afterText || '（无）'}</p></div>
-    </div>)}
+      <div className="diff-before"><span className="muted-small">变更前</span><p>{entry.beforeText || '（无）'}</p></div>
+      <div className="diff-after"><span className="muted-small">变更后</span><p>{entry.afterText || '（无）'}</p></div>
+    </article>)}
   </div>;
 }
 
@@ -628,6 +637,8 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   const [preview, setPreview] = useState<PlanPreview | null>(null);
   const [detail, setDetail] = useState<ExerciseDetail | null>(null);
   const [revisions, setRevisions] = useState<PlanListItem[] | null>(null);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>('check');
+  const inspectorTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [, bumpHistory] = useState(0);
   const historyRef = useRef(new PlanHistory());
   const handledSelection = useRef<ExerciseCard | null>(null);
@@ -641,6 +652,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
 
   const applyEditor = useCallback((data: PlanEditorData) => {
     setActive(data);
+    setInspectorTab(data.issues.some(issue => issue.severity === 'error') ? 'check' : 'preview');
     const restored = structuredClone(data.draft);
     for (const item of restored.items) {
       for (const owner of item.kind === 'group' ? item.members ?? [] : [item]) {
@@ -850,6 +862,19 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
     }
   }
 
+  function onInspectorTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = INSPECTOR_TABS.length - 1;
+    const next = event.key === 'ArrowRight' ? (index + 1) % INSPECTOR_TABS.length
+      : event.key === 'ArrowLeft' ? (index - 1 + INSPECTOR_TABS.length) % INSPECTOR_TABS.length
+      : event.key === 'Home' ? 0
+      : event.key === 'End' ? last
+      : null;
+    if (next === null) return;
+    event.preventDefault();
+    setInspectorTab(INSPECTOR_TABS[next]!.id);
+    inspectorTabRefs.current[next]?.focus();
+  }
+
   function focusIssue(issue: PlanIssue) {
     setPreview(null);
     window.requestAnimationFrame(() => {
@@ -896,6 +921,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   }
 
   const isDraft = active?.summary.status === 'draft';
+  const blockingCount = active?.issues.filter(issue => issue.severity === 'error').length ?? 0;
   const planIssues = draft.name.trim() ? [] : [{ field: 'name', message: '计划名称尚未填写（可保存草稿，启用前必填）。' }];
 
   if (!active) {
@@ -916,15 +942,20 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         {busy && <p role="status">正在读取计划…</p>}
         <div className="plan-grid">
           {plans.map(plan => <article className="panel plan-card" key={plan.revisionId}>
-            <div className="row">
-              <span className="badge" data-status={plan.status}>{STATUS_LABELS[plan.status]}</span>
-              {plan.draftKind === 'upgrade' && <span className="badge" data-status="draft">升级草稿</span>}
-              {plan.issueCount > 0 && <span className="badge" data-issue>{plan.issueCount} 处待完善</span>}
+            <div className="plan-card-head">
+              <div className="row">
+                <span className="badge" data-status={plan.status}>{STATUS_LABELS[plan.status]}</span>
+                {plan.draftKind === 'upgrade' && <span className="badge" data-status="draft">升级草稿</span>}
+                {plan.issueCount > 0 && <span className="badge" data-issue>{plan.issueCount} 处待完善</span>}
+              </div>
+              <span className="plan-card-version">{plan.versionLabel || '未编号'}</span>
             </div>
             <h3>{plan.displayName || '未命名草稿'}</h3>
-            <p className="muted">{plan.versionLabel || '正式计划编号待确定'}{plan.activePlanCode ? ` · 当前启用 ${plan.activePlanCode}` : ''}</p>
-            <p className="muted-small">{plan.occurrenceCount} 个训练位置 · 更新于 {formatTimestamp(plan.updatedAt)}</p>
-            <div className="row">
+            <div className="plan-card-meta">
+              <p className="muted">{plan.versionLabel || '正式计划编号待确定'}{plan.activePlanCode ? ` · 当前启用 ${plan.activePlanCode}` : ''}</p>
+              <p className="muted-small">{plan.occurrenceCount} 个训练位置 · 更新于 {formatTimestamp(plan.updatedAt)}</p>
+            </div>
+            <div className="row plan-card-actions">
               <button type="button" className="primary" disabled={busy} onClick={() => void loadPlan(plan.revisionId).catch(reason => setError(message(reason)))}>
                 {plan.status === 'draft' ? '继续编辑' : '查看启用版'}
               </button>
@@ -950,18 +981,30 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   return <div className="plans">
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
-    <div className="toolbar">
-      <button type="button" disabled={busy} onClick={() => guardDirty(() => { setActive(null); setDirty(false); setDetail(null); void refreshList().catch(reason => setError(message(reason))); })}>← 返回计划列表</button>
-      <span className="badge" data-status={active.summary.status}>{STATUS_LABELS[active.summary.status]}</span>
-      <strong>{active.versionLabel || '正式计划编号待确定'}</strong>
-      {active.originalFileName && <span className="muted">来自导入：{active.originalFileName}</span>}
-      <span className="spacer" />
-      {active.summary.status === 'active' && <>
-        <button type="button" disabled={busy} onClick={() => void upgradePlan(token, active.summary.planId).then(data => { applyEditor(data); setNotice('已进入升级草稿，原启用版不受影响。'); }).catch(reason => setError(message(reason)))}>创建升级草稿</button>
-        <button type="button" disabled={busy} onClick={() => void copyPlan(token, active.summary.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿。'); }).catch(reason => setError(message(reason)))}><Copy />复制计划</button>
-        <button type="button" disabled={busy} onClick={() => void listPlanRevisions(token, active.summary.planId).then(setRevisions).catch(reason => setError(message(reason)))}>版本记录</button>
-      </>}
-    </div>
+    <section className="panel editor-summary" aria-label="当前计划摘要">
+      <div className="editor-summary-bar">
+        <button type="button" disabled={busy} onClick={() => guardDirty(() => { setActive(null); setDirty(false); setDetail(null); void refreshList().catch(reason => setError(message(reason))); })}><ArrowLeft />返回计划列表</button>
+        <div className="row editor-summary-badges">
+          <span className="badge" data-status={active.summary.status}>{STATUS_LABELS[active.summary.status]}</span>
+          {active.summary.draftKind === 'upgrade' && <span className="badge" data-status="draft">升级草稿</span>}
+          {dirty && <span className="badge" data-issue>有未保存修改</span>}
+        </div>
+        <span className="spacer" />
+        {active.summary.status === 'active' && <div className="row editor-summary-actions">
+          <button type="button" disabled={busy} onClick={() => void upgradePlan(token, active.summary.planId).then(data => { applyEditor(data); setNotice('已进入升级草稿，原启用版不受影响。'); }).catch(reason => setError(message(reason)))}>创建升级草稿</button>
+          <button type="button" disabled={busy} onClick={() => void copyPlan(token, active.summary.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿。'); }).catch(reason => setError(message(reason)))}><Copy />复制计划</button>
+          <button type="button" disabled={busy} onClick={() => void listPlanRevisions(token, active.summary.planId).then(setRevisions).catch(reason => setError(message(reason)))}><History />版本记录</button>
+        </div>}
+      </div>
+      <div className="editor-summary-info">
+        <h2>{draft.name.trim() || active.summary.displayName || '未命名草稿'}</h2>
+        <p className="muted">
+          {active.versionLabel || '正式计划编号待确定'}
+          {active.summary.activePlanCode ? ` · 当前启用 ${active.summary.activePlanCode}` : ''}
+          {active.originalFileName ? ` · 来自导入：${active.originalFileName}` : ''}
+        </p>
+      </div>
+    </section>
 
     <div className="editor-layout">
       <div className="editor-main" inert={busy}>
@@ -1017,40 +1060,53 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
           <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newGroup()] }), true)}><Layers />添加动作组</button>
           <button type="button" onClick={library}><BookOpen />从动作库选择</button>
         </section>}
-
-        <div className="action-bar">
-          {isDraft ? <>
-            <button type="button" className="primary" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
-            <button type="button" disabled={busy || !historyRef.current.canUndo} onClick={undo}><Undo2 />撤销</button>
-            <button type="button" disabled={busy || !historyRef.current.canRedo} onClick={redo}><Redo2 />重做</button>
-            <button type="button" disabled={busy} onClick={discardEdits}>{active.summary.revisionId ? '放弃修改' : '放弃草稿'}</button>
-            <span className="spacer" />
-            {dirty && <span className="muted-small">有未保存修改，预览前需先保存</span>}
-            <button type="button" disabled={busy} onClick={() => void openPreview()}><Check />预览并启用</button>
-          </> : <p className="muted">已启用版本不可直接改写；请创建升级草稿或复制为新计划。</p>}
-        </div>
       </div>
 
       <aside className="editor-aside">
-        <section className="panel stack">
-          <h3>草稿检查</h3>
-          {active.summary.isComplete && <p className="muted"><Info /> 当前草稿结构完整。</p>}
-          {active.issues.length ? <div className="issue-list">
-            {active.issues.map((issue, index) => <button type="button" className="issue-button" data-severity={issue.severity} key={`${issue.code}-${index}`} onClick={() => focusIssue(issue)}>
-              <strong>{issue.severity === 'error' ? '待完善' : '提示'}</strong>
-              <span>{issue.message}</span>
-            </button>)}
-          </div> : <p className="muted">暂无待完善项。保存后可预览并启用。</p>}
-        </section>
-        <section className="panel stack">
-          <h3>当前变更差异</h3>
-          <DiffList diff={active.diff} />
-        </section>
-        <section className="panel stack">
-          <h3>执行预览</h3>
-          <details><summary>查看已保存的 {active.occurrences.length} 个训练位置</summary>
+        <section className="panel inspector-panel">
+          <div className="inspector-tabs" role="tablist" aria-label="草稿检查、当前变更差异与执行预览">
+            {INSPECTOR_TABS.map((tab, index) => {
+              const count = tab.id === 'check' ? blockingCount : tab.id === 'diff' ? active.diff.length : active.occurrences.length;
+              const selected = inspectorTab === tab.id;
+              return <button
+                key={tab.id}
+                ref={node => { inspectorTabRefs.current[index] = node; }}
+                type="button"
+                role="tab"
+                id={`inspector-tab-${tab.id}`}
+                aria-controls={`inspector-panel-${tab.id}`}
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setInspectorTab(tab.id)}
+                onKeyDown={event => onInspectorTabKeyDown(event, index)}
+              >
+                {tab.label}
+                {tab.id === 'check' && blockingCount > 0
+                  ? <span className="tab-count" data-severity="error">{blockingCount}</span>
+                  : count > 0 && <span className="tab-count">{count}</span>}
+              </button>;
+            })}
+          </div>
+
+          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-check" aria-labelledby="inspector-tab-check" tabIndex={0} hidden={inspectorTab !== 'check'}>
+            {blockingCount > 0
+              ? <p className="inspector-status" data-severity="error">{blockingCount} 处阻断项，点击问题可定位到对应字段。</p>
+              : active.summary.isComplete && <p className="inspector-status"><Info />当前草稿结构完整。</p>}
+            {active.issues.length ? <div className="issue-list">
+              {active.issues.map((issue, index) => <button type="button" className="issue-button" data-severity={issue.severity} key={`${issue.code}-${index}`} onClick={() => focusIssue(issue)}>
+                <strong>{issue.severity === 'error' ? '待完善' : '提示'}</strong>
+                <span>{issue.message}</span>
+              </button>)}
+            </div> : <p className="muted">暂无待完善项。保存后可预览并启用。</p>}
+          </div>
+
+          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-diff" aria-labelledby="inspector-tab-diff" tabIndex={0} hidden={inspectorTab !== 'diff'}>
+            <DiffList diff={active.diff} />
+          </div>
+
+          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-preview" aria-labelledby="inspector-tab-preview" tabIndex={0} hidden={inspectorTab !== 'preview'}>
             <OccurrenceList occurrences={active.occurrences} />
-          </details>
+          </div>
         </section>
         {revisions && <section className="panel stack">
           <h3>版本记录</h3>
@@ -1061,6 +1117,18 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
           <Guidance detail={detail} />
         </section>}
       </aside>
+    </div>
+
+    <div className="action-bar">
+      {isDraft ? <>
+        <button type="button" className="primary" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
+        <button type="button" disabled={busy || !historyRef.current.canUndo} onClick={undo}><Undo2 />撤销</button>
+        <button type="button" disabled={busy || !historyRef.current.canRedo} onClick={redo}><Redo2 />重做</button>
+        <button type="button" disabled={busy} onClick={discardEdits}>{active.summary.revisionId ? '放弃修改' : '放弃草稿'}</button>
+        <span className="spacer" />
+        {dirty && <span className="muted-small">有未保存修改，预览前需先保存</span>}
+        <button type="button" disabled={busy} onClick={() => void openPreview()}><Check />预览并启用</button>
+      </> : <p className="muted">已启用版本不可直接改写；请创建升级草稿或复制为新计划。</p>}
     </div>
 
     {picker && <ExercisePicker
