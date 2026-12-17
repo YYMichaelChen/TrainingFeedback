@@ -141,7 +141,7 @@
 }
 
 .history-detail-head {
-  border-top: 3px solid color-mix(in srgb, var(--accent) 72%, var(--pink));
+  border-top: 3px solid var(--accent);
 }
 
 .history-detail-heading {

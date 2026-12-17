@@ -132,7 +132,7 @@ function App() {
         <div className="section-heading"><h2>外观</h2><p>主题和缩放只影响界面显示，不改变训练数据。</p></div>
         <div className="settings-rows">
           <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 的浅色或深色外观</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
-            <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+            <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option>
           </select></label>
           <label className="setting-row"><span><strong>界面缩放</strong><small>根据阅读距离调整，不重复叠加系统 DPI</small></span><select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
             <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}

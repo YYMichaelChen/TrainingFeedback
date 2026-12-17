@@ -5,9 +5,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 15%, var(--paper)), color-mix(in srgb, var(--pink) 10%, var(--paper)));
+  background: linear-gradient(110deg, var(--tint), var(--paper) 65%);
 }
 .launch-icon {
   display: grid;
@@ -16,7 +14,7 @@
   height: 2.8rem;
   border-radius: .85rem;
   color: var(--accent);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 20%, var(--paper)), color-mix(in srgb, var(--pink) 14%, var(--paper)));
+  background: var(--paper);
 }
 .launch-icon svg { width: 1.25rem; }
 .launch-meta { display: grid; gap: .15rem; }
@@ -74,7 +72,7 @@
 .phase-label { padding: .2rem .6rem; }
 .prescription-heading h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: 1.35rem; }
 .position-number { color: var(--muted); font-size: .85em; font-weight: 500; }
-.side-badge { padding: .15rem .6rem; color: var(--pink); background: color-mix(in srgb, var(--pink) 10%, var(--paper)); font-size: .78rem; }
+.side-badge { padding: .15rem .6rem; color: var(--secondary); background: color-mix(in srgb, var(--secondary) 10%, var(--paper)); font-size: .78rem; }
 .mode-hint, .next-step { color: var(--muted); font-size: .9rem; }
 .dose-list { display: grid; gap: .5rem; }
 .dose-row {

@@ -106,11 +106,14 @@ function Browse({ token, select, filters, update }: {
     update({ ...filters, ...patch });
   }
   return <section className="library-browse stack" aria-label="浏览动作库">
-    <div className="library-search">
-      <Search aria-hidden="true" />
-      <input type="search" aria-label="搜索动作" placeholder="搜索动作名称或别名…" value={filters.query} onChange={e => filter({ query: e.target.value })} />
+    <div className="library-tools">
+      <div className="library-search">
+        <Search aria-hidden="true" />
+        <input type="search" aria-label="搜索动作" placeholder="搜索动作名称或别名…" value={filters.query} onChange={e => filter({ query: e.target.value })} />
+      </div>
+      <ImportExercise token={token} imported={select} />
     </div>
-    <div className="library-toolbar">
+    <div className="library-toolbar" role="group" aria-label="筛选动作">
       <span className="library-toolbar-title"><SlidersHorizontal />筛选</span>
       <label className="library-filter"><span>主要部位</span>
         <select aria-label="主要部位" value={filters.area ?? ''} onChange={e => filter({ area: e.target.value || null })}>
@@ -135,7 +138,7 @@ function Browse({ token, select, filters, update }: {
     </div>
     {error && <p role="alert">{error}</p>}
     {!cards.length && !busy && !error && <p className="library-empty">未找到匹配动作，请调整搜索条件。</p>}
-    <div className="cards library-grid">{cards.map(card => <button className="card library-card" key={card.exerciseRef} onClick={() => select(card.exerciseRef)}>
+    <div className="library-grid">{cards.map(card => <button className="library-card" key={card.exerciseRef} onClick={() => select(card.exerciseRef)}>
       <span className="library-thumb"><Picture image={card.thumbnail} alt={card.name} thumbnail /></span>
       <strong>{card.name}</strong><span className="muted">{card.primaryAreas.join('、')} · {card.position}</span>
     </button>)}</div>
@@ -176,10 +179,7 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
     window.scrollTo(0, 0);
   }
 
-  if (!selected) return <div className="library stack">
-    <ImportExercise token={token} imported={open} />
-    <Browse token={token} filters={filters} update={update} select={open} />
-  </div>;
+  if (!selected) return <Browse token={token} filters={filters} update={update} select={open} />;
   return <div className="stack libraryDetail">
     <div><button className="library-back" onClick={() => open('')}><ArrowLeft />返回动作库</button></div>
     {error && <p role="alert">{error}</p>}

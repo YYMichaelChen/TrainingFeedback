@@ -293,7 +293,7 @@
   border-left: .28rem solid var(--edge);
 }
 
-.plans .item-card[data-phase='preparation'] { border-left-color: var(--pink); }
+.plans .item-card[data-phase='preparation'] { border-left-color: var(--secondary); }
 .plans .item-card[data-phase='main'] { border-left-color: var(--accent); }
 .plans .item-card[data-phase='cooldown'] { border-left-color: var(--success-color); }
 
@@ -320,11 +320,11 @@
 }
 
 .plans .phase-tag[data-phase='preparation'] {
-  border-color: color-mix(in srgb, var(--pink) 38%, var(--edge));
-  background: color-mix(in srgb, var(--pink) 8%, var(--paper));
-  color: var(--pink);
+  border-color: color-mix(in srgb, var(--secondary) 38%, var(--edge));
+  background: color-mix(in srgb, var(--secondary) 8%, var(--paper));
+  color: var(--secondary);
 }
-.plans .phase-tag[data-phase='preparation']::before { background: var(--pink); }
+.plans .phase-tag[data-phase='preparation']::before { background: var(--secondary); }
 
 .plans .phase-tag[data-phase='main'] {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--edge));
