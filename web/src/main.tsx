@@ -6,6 +6,7 @@ import { Button } from './Button';
 import { Maintenance } from './Maintenance';
 import { isTauri } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
+import { LogicalSize } from '@tauri-apps/api/dpi';
 import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
@@ -17,6 +18,21 @@ import './style.css';
 
 const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
 type Page = keyof typeof pages;
+type WindowSize = Preferences['windowSize'];
+type WindowSizeOption = { label: string; width: number; height: number };
+
+const windowSizes: Record<WindowSize, WindowSizeOption> = {
+  '4k': { label: '4K', width: 3840, height: 2880 },
+  '2k': { label: '2K', width: 2560, height: 1920 },
+  '1080p': { label: '1080P', width: 1440, height: 1080 },
+  '720p': { label: '720P', width: 960, height: 720 },
+};
+
+async function resizeWindow(size: WindowSize) {
+  if (!isTauri()) return;
+  const { width, height } = windowSizes[size];
+  await getCurrentWindow().setSize(new LogicalSize(width, height));
+}
 
 const pageDescriptions: Record<Page, string> = {
   训练: '专注当前动作，按实际完成情况记录。',
@@ -43,12 +59,15 @@ function App() {
   const [version, setVersion] = useState('');
   const [busy, setBusy] = useState(true);
   const [notice, setNotice] = useState('');
-  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null });
+  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null, windowSize: '1080p' });
   const token = root.state === 'ready' ? root.rootToken : null;
   useEffect(() => {
     Promise.allSettled([
       getAppInfo().then(info => setVersion(info.appVersion)),
-      getRootState().then(setRoot), call('get_preferences', {}).then(setPrefs),
+      getRootState().then(setRoot), call('get_preferences', {}).then(async saved => {
+        setPrefs(saved);
+        await resizeWindow(saved.windowSize);
+      }),
     ]).then(results => {
       setNotice(results.flatMap(r => r.status === 'rejected' ? [message(r.reason)] : []).filter((v,i,a) => a.indexOf(v) === i).join(' '));
       setBusy(false);
@@ -94,7 +113,12 @@ function App() {
     });
   }
   function save(next: Preferences) {
-    void update(async () => { await call('save_preferences', next); setPrefs(next); });
+    const sizeChanged = next.windowSize !== prefs.windowSize;
+    void update(async () => {
+      await call('save_preferences', next);
+      setPrefs(next);
+      if (sizeChanged) await resizeWindow(next.windowSize);
+    });
   }
   const directory = <section className="panel stack directory-panel">
     <h2><FolderOpen />训练数据目录</h2>
@@ -129,10 +153,14 @@ function App() {
         select(card); setPage('计划');
       }} />}
       {page === '设置' && <section className="panel stack settings-section">
-        <div className="section-heading"><h2>外观</h2><p>主题和缩放只影响界面显示，不改变训练数据。</p></div>
+        <div className="section-heading"><h2>外观</h2><p>主题、窗口大小和缩放只影响界面显示，不改变训练数据。</p></div>
         <div className="settings-rows">
-          <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 的浅色或深色外观</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
-            <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option>
+          <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 外观，或选择固定配色</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
+            <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option><option value="keqing">深色 · 刻晴</option>
+          </select></label>
+          <label className="setting-row"><span><strong>窗口大小</strong><small>固定 4:3，选择后立即应用；禁用边框缩放和最大化</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
+            {(Object.entries(windowSizes) as [WindowSize, WindowSizeOption][]).map(([value, size]) =>
+              <option key={value} value={value}>{size.label} · {size.width} × {size.height}</option>)}
           </select></label>
           <label className="setting-row"><span><strong>界面缩放</strong><small>根据阅读距离调整，不重复叠加系统 DPI</small></span><select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
             <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}

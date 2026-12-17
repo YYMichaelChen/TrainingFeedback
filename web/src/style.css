@@ -32,6 +32,28 @@
 
 :root[data-theme='dark'] { color-scheme: dark; }
 :root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='keqing'] {
+  color-scheme: dark;
+  --paper: #241c38;
+  --background: #110d20;
+  --subtle: #302647;
+  --edge: #4d4068;
+  --edge-strong: #8b78a8;
+  --tint: #3b2c59;
+  --accent: #c5abff;
+  --accent-strong: #e0d2ff;
+  --on-accent: #241638;
+  --secondary: #ebcc7e;
+  --text: #f5efff;
+  --muted: #c4b7d6;
+  background-image:
+    radial-gradient(ellipse at 95% 0%, #633b70, transparent 48%),
+    radial-gradient(ellipse at 12% 95%, #25264f, transparent 56%),
+    radial-gradient(ellipse at 55% 15%, #493263, transparent 65%);
+}
+:root[data-theme='keqing'] .app-sidebar {
+  background: linear-gradient(165deg, #31234d, #1c1834);
+}
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 20rem; min-height: 100vh; }

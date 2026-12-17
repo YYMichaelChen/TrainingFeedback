@@ -6,7 +6,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
-| Phase 12 后 · 莫奈与 Nebula 主题、动作库布局与缩略图 | `0.9.5-dev.3` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](../development-plan.md#内容审核与启用) |
+| Phase 12 后 · 莫奈、Nebula 与刻晴主题、固定 4:3 窗口、动作库布局与缩略图 | `0.9.5-dev.3` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](../development-plan.md#内容审核与启用) |
 | Phase 12 后 · 计划模板与另存为 | `0.9.5-dev.2` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](../development-plan.md#内容审核与启用) |
 | Phase 12 后 · 动作库简化 | `0.9.5-dev.1` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](../development-plan.md#内容审核与启用) |
 | Phase 12 | `0.9.4-dev.12` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../../src-tauri/src/storage/mod.rs) | [动作内容 `070-illustrated-3`](../../content/catalog.json)；计划与证据合同均为 `1` |

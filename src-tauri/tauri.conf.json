@@ -9,7 +9,14 @@
   },
   "app": {
     "windows": [
-      { "label": "main", "title": "训练反馈", "width": 1080, "height": 720, "resizable": true }
+      {
+        "label": "main",
+        "title": "训练反馈",
+        "width": 1440,
+        "height": 1080,
+        "resizable": false,
+        "maximizable": false
+      }
     ],
     "security": {
       "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'",

@@ -67,8 +67,9 @@ export interface ExerciseSearch {
 }
 
 export interface Preferences {
-  theme: 'system' | 'light' | 'dark';
+  theme: 'system' | 'light' | 'dark' | 'keqing';
   scalePercent: number | null;
+  windowSize: '4k' | '2k' | '1080p' | '720p';
 }
 
 export function message(error: unknown): string {

@@ -40,6 +40,21 @@ pub enum Theme {
     System,
     Light,
     Dark,
+    Keqing,
+}
+
+#[derive(Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum WindowSize {
+    #[serde(rename = "4k")]
+    P4k,
+    #[serde(rename = "2k")]
+    P2k,
+    #[default]
+    #[serde(rename = "1080p")]
+    P1080,
+    #[serde(rename = "720p")]
+    P720,
 }
 
 #[derive(Serialize, Deserialize, Default)]
@@ -47,6 +62,8 @@ pub enum Theme {
 pub struct Preferences {
     pub theme: Theme,
     pub scale_percent: Option<u16>,
+    #[serde(default)]
+    pub window_size: WindowSize,
 }
 
 fn load<T: serde::de::DeserializeOwned>(path: PathBuf) -> Result<Option<T>, RootError> {

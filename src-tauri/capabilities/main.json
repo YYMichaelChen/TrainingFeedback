@@ -1,6 +1,11 @@
 {
   "identifier": "main-lifecycle",
-  "description": "Allow the main window to resolve pending edits before closing.",
+  "description": "Allow main-window lifecycle handling and fixed-size preferences.",
   "windows": ["main"],
-  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-destroy"]
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-destroy",
+    "core:window:allow-set-size"
+  ]
 }
