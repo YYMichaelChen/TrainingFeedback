@@ -26,8 +26,9 @@ import {
   type PlanImportPreview,
   type PlanTemplate,
 } from './exchange';
-import corePlan from '../../deliverables/training-feedback-first-plan.json';
-import legPlan from '../../deliverables/training-feedback-second-plan.json';
+import corePlan from '../../content/plans/glute-core.json';
+import legPlan from '../../content/plans/glute-legs.json';
+
 import './plans.css';
 
 const MAX_IMPORT_BYTES = 4 * 1024 * 1024;

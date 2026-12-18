@@ -1,8 +1,8 @@
 # Project Agent Rules
 
-TrainingFeedback targets Tauri 2, React/TypeScript and Rust on this rebuild branch.
-Read `docs/development-plan.md` (0.9.0 rules), `docs/history/0.9.0/design.md`
-and `docs/development-workflow.md` before implementation. The old Python client
+TrainingFeedback targets Tauri 2, React/TypeScript and Rust.
+Read `docs/product.md` (0.9.0 rules), `docs/history/0.9.0.md`
+and `docs/development.md` before implementation. The old Python client
 is retired and recoverable only from Git history. `Exercises@home` is reference only.
 
 ## Hard invariants
@@ -26,12 +26,12 @@ is retired and recoverable only from Git history. `Exercises@home` is reference 
 | Question | Authoritative source |
 | --- | --- |
 | Documentation routing and authority ownership | `docs/README.md` |
-| Product behavior, release gates, retention and personal transition | `docs/development-plan.md` |
-| Proposed catalog content and initial plan | `docs/initial-exercises-and-plan.md` |
-| Current application/schema implementation map and release history | `docs/history/README.md` and `docs/history/<version>/` |
-| Development, local release, version rotation and release close procedure | `docs/development-workflow.md` |
-| Installed and public acceptance | `docs/packaged-acceptance-runbook.md` |
-| Content review, personal transition and W4 procedure | `docs/guidance-review-runbook.md` |
+| Product behavior, release gates, retention and personal transition | `docs/product.md` |
+| Proposed catalog content and initial plan | `docs/exercises.md` |
+| Current application/schema implementation map and release history | `docs/versions.md` and `docs/history/<version>.md` |
+| Development, local release, version rotation and release close procedure | `docs/development.md` |
+| Installed and public acceptance | `docs/acceptance.md` |
+| Content review, personal transition and W4 procedure | `docs/review.md` |
 | Active release execution state | `.planning/releases/<version>/PLAN.md`, projected into `.planning/INDEX.md` |
 
 Tracked `docs/` owns requirements and formal evidence. Local Planscope owns
@@ -71,7 +71,7 @@ are historical context and never override tracked requirements.
 
 ## Verification entry points
 
-当前长期个人使用阶段，严格遵循 `docs/development-plan.md` 第 9.1 节：
+当前长期个人使用阶段，严格遵循 `docs/product.md` 第 9.1 节：
 每次开发更新自动测试最多 3 项，通常 0～1 项；仅限本次改动有具体因果关系的
 “应用打不开”风险，无此风险及纯文档更新均为 0 项。参数化、独立场景和脚本
 功能验证均计数，不拆任务／scope 或合并场景绕限；通过即停止，修复后只重跑
@@ -91,13 +91,15 @@ Unobserved behavior is not a pass; cancelled checks are not outstanding work.
 Do not use this client-operation boundary to require additional manual checks.
 
 手动验收清单必须用简单易懂的中文，按实际操作顺序分步写清楚要求。
-遵循 `docs/packaged-acceptance-runbook.md` 的“手动验收清单写法”：交代准备、
+遵循 `docs/acceptance.md` 的“手动验收清单写法”：交代准备、
+
 具体操作、预期结果、失败判断和反馈内容；不能只给编号、术语或概括表格。
 
 Classify development, GitHub Release distribution, user-declared formal release,
 explicit public support commitments and application-version rotation by event. Follow
-`docs/development-workflow.md` and the release policy in `docs/development-plan.md`;
+`docs/development.md` and the release policy in `docs/product.md`;
 the current startup-only cap applies to every development
+
 update regardless of event, and test-scope accounting must not evade it. Do not infer
 compatibility, formal-release, public-release or personal-data status from a
 version number or installer build. A normal code change does not require an

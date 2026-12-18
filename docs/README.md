@@ -1,17 +1,16 @@
 # TrainingFeedback 文档
 
-**[桌面重构交付记录](history/0.9.0/design.md)** — 四个页面、文件交接和阶段边界。正式版见[版本映射](history/README.md)。
-
-| 想知道什么 | 看哪里 |
+| 文档 | 用途 |
 | --- | --- |
-| 产品应该怎么工作 | [产品规范](development-plan.md)：数据目录、动作、处方、训练、交接和发布边界 |
-| 如何开发、验证和交付 | [开发流程](development-workflow.md)：工作树、命令、验证额度与版本收尾 |
-| 已实现什么、能打开哪些数据 | [版本映射](history/README.md)：桌面开发版与已分发版本分列 |
-| 动作如何定义、图片如何计数 | [内置动作规范](initial-exercises-and-plan.md) · [图文清单](../content/catalog.json) |
-| 何时做专项工作 | [安装与公开验收](packaged-acceptance-runbook.md) · [内容审核和真实观察](guidance-review-runbook.md) |
+| [产品规范](product.md) | 产品行为、数据目录、训练规则、交付与保留边界 |
+| [开发流程](development.md) | 环境准备、构建命令、静态检查、验证额度与版本收尾 |
+| [动作与内置计划](exercises.md) | 动作定义、图文计数和两套内置计划 |
+| [版本与支持范围](versions.md) | 当前版本、数据库与合同身份、安装包构建记录 |
+| [安装与验收](acceptance.md) | 安装包分发、安装边界和验收规则 |
+| [内容审核](review.md) | 指导核对、外部计划建议与真实观察 |
 
-## 本机进度与历史资料
+构建安装包前直接阅读[开发流程](development.md#桌面开发命令)；实际安装包输入为 `src-tauri/`、`web/`、`content/` 和 `icon/`。
 
-本机细分任务由 `.planning/INDEX.md` 指向的 `PLAN.md` 管理，不入库。新克隆先看版本映射和分支记录，不需要本机规划文件。
+## 历史资料
 
-已结束的当前产品设计和必要发布身份归 `history/`；[旧版发布入口](history/legacy.md)只供追溯，不决定新客户端行为。更早的开发记录、合同样例和设计资料由 Git 历史保留。
+[0.9.0 重构记录](history/0.9.0.md)和 [0.8.25 旧版发布记录](history/0.8.25.md)只供追溯，不决定当前行为。本机细分任务可由不入库的 `.planning/` 管理；新克隆只需跟踪文档和 Git 记录。已淘汰且无依赖的材料由 Git 历史保留，不在工作区另建归档。

@@ -8,7 +8,7 @@ Windows 离线训练记录应用。桌面版使用 Tauri 2、Rust 和 React。[�
 
 详情顶部的「用于计划」把动作加入草稿；计划仍需保存、预览并确认启用。训练页可开始、恢复训练，查看历史、填写次日反馈和导出证据。设置页可更换数据目录、备份和打开发布页。
 
-**[桌面重构交付记录](docs/history/0.9.0/design.md)** · [文档首页](docs/README.md) · [版本与支持范围](docs/history/README.md)
+**[文档首页](docs/README.md)** · [产品规范](docs/product.md) · [版本与支持范围](docs/versions.md)
 
 ## 启动桌面开发版
 
@@ -23,4 +23,4 @@ npm.cmd --prefix web run desktop
 
 在程序和工作树外选择空目录新建，或打开受支持的新版开发目录。不要选择个人数据或旧版目录。下次启动尝试重开上次成功选用的目录。
 
-[开发与静态检查命令](docs/development-workflow.md#桌面开发命令)只服务当前桌面版。旧 Python 客户端已退役，其源码由 Git 历史追溯；最近旧版分发见[发布记录](docs/history/legacy.md)。
+[开发与静态检查命令](docs/development.md#桌面开发命令)只服务当前桌面版。旧 Python 客户端已退役，其源码由 Git 历史追溯；最近旧版分发见[发布记录](docs/history/0.8.25.md)。

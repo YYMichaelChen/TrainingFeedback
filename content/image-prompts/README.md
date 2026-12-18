@@ -3,18 +3,20 @@
 本目录按批次保存动作示意图提示词。每个批次文件都必须能够独立使用：完整写出标题、使用约定、本批说明、本批动作索引，以及每个动作可单独复制的完整提示词。
 
 这些文件是内容生产资产，不是产品规范或审核证据。动作与计划规则由
-[`docs/initial-exercises-and-plan.md`](../../docs/initial-exercises-and-plan.md)
-和 [`docs/development-plan.md`](../../docs/development-plan.md) 定义；提示词本身不表示图片已生成、审核或批准。
+[`docs/exercises.md`](../../docs/exercises.md)
+和 [`docs/product.md`](../../docs/product.md) 定义；提示词本身不表示图片已生成、审核或批准。
 
 ## 文件索引
 
-- [第 01–20 项](exercise-image2.5-prompts-01-20.md)
-- [第 21–36 项](exercise-image2.5-prompts-21-36.md)
+- [第 01–20 项](01-20.md)
+- [第 21–36 项](21-36.md)
+- [臀腹、臀腿普拉提](pilates.md)
 
 ## 新增批次规则
 
 1. 新增动作提示词时，在本目录新建 Markdown 文件，不向既有批次文件继续追加。
-2. 文件名使用 `exercise-image2.5-prompts-起始编号-结束编号.md`。
+2. 连续批次使用 `起始编号-结束编号.md`，专题批次使用简短主题名。
+
 3. 从上一批文件完整复制“使用约定”抬头，只调整批次标题、简介、本批说明和本批动作索引。
 4. 每条提示词保留完整视觉与动作要求，确保代码块可脱离其他文件单独复制。
 5. 新文件完成后，将链接补充到本页“文件索引”。

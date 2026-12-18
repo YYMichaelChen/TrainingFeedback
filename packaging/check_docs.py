@@ -116,7 +116,8 @@ def check_identities() -> list[str]:
     layout = re.search(r"const FORMAT_VERSION: u32 = (\d+);", storage)
     db = re.search(r"const SCHEMA: u32 = (\d+);", storage)
     content = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf-8"))["version"]
-    index = (ROOT / "docs/history/README.md").read_text(encoding="utf-8")
+    index = (ROOT / "docs/versions.md").read_text(encoding="utf-8")
+
     latest = next((line for line in index.splitlines() if line.startswith("| Phase ")), "")
     exchange = (desktop / "src/exchange.rs").read_text(encoding="utf-8")
     contracts = re.search(r"const EXCHANGE_SCHEMA_VERSION: u32 = (\d+);", exchange)
