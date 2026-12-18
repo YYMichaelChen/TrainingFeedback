@@ -11,6 +11,12 @@
 
 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 为桌面正式版基线，仅接管格式 1、schema 3 的桌面根，不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
+### 0.9.6-dev.1 Windows x64 构建记录
+
+- 源码 `87ab12561e2ebd15d83b1cd8b3b0c01ae2f3969e`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
+- 本地文件 `TrainingFeedback Desktop_0.9.6-dev.1_x64-setup.exe`，373683604 字节，未签名。SHA-256：`aa269b8a04fc325e74442392e4d7fd6cd07a324b1a79eeb9377e115c3c867b85`。
+- 文档、TypeScript、Vite、Rust release 编译与内置图文构建检查通过。应用自动测试、人工测试均为 0 项；未安装或启动候选，不认证客户端行为、安装验收或公开兼容。未上传 GitHub Release。
+
 ### 0.9.5 Windows x64 构建记录
 
 - 源码 `5ced740181ba7d899bb2a4eddd6cc9a5c7c73a24`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
