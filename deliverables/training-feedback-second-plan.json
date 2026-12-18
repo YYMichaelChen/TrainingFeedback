@@ -1,0 +1,594 @@
+{
+  "schema": "training_feedback.plan",
+  "schema_version": 1,
+  "intent": "new",
+  "change_description": "参考 Getfitbyivana 臀腿训练视频重新编排。下版候选模板，未启用；exerciseRef 为 null 的动作须在图文入库后补齐准确版本引用，当前不可直接导入。",
+  "plan": {
+    "formatVersion": 1,
+    "name": "臀腿普拉提｜大腿内侧与下肢控制",
+    "purpose": "通过侧卧内收、臀桥、深蹲和弓步训练大腿内侧、臀部及单侧平衡，适合已有下肢训练基础的人。",
+    "rationale": "准备防滑垫和固定墙面。侧卧三连先完成右腿再换左腿；由仰卧起身后连续完成站姿训练。最后五段区分完整深蹲、静态保持、小幅脉冲与膝外展。分侧和交替均从右侧开始；静态保持到位后计时。先站稳再动作，出现疼痛、眩晕或失去平衡时停止。",
+    "items": [
+      {
+        "kind": "action",
+        "id": "action-prep-cat",
+        "exerciseRef": "a9f1a32d5dd98c6f41706004013f66f8133f9d5fcebf744d65e7e5575f08ffef",
+        "exerciseName": "小幅猫牛式",
+        "phase": "preparation",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "5",
+        "note": "呼气轻轻拱背，吸气舒展，两个方向合起来算 1 次。",
+        "sets": [
+          {
+            "id": "set-prep-cat-1",
+            "order": 1,
+            "value": "6",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-1",
+        "exerciseRef": "daeca71750650f41d4dc3e8278d171b29d7ecd872641072ad7b75d35aef2cdc0",
+        "exerciseName": "坐姿90/90髋转换",
+        "phase": "preparation",
+        "mode": "alternating",
+        "perSide": true,
+        "start": "right",
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "从中间位开始，左右连续交替。右腿在前到位计右侧 1 次，左腿在前计左侧 1 次，回中不计。",
+        "sets": [
+          {
+            "id": "set-1-1",
+            "order": 1,
+            "value": "5",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-prep-butterfly",
+        "exerciseRef": "a899415518426a6869fa5162f26009f337f4e5dd64da88c099e37474a2e8722c",
+        "exerciseName": "蝴蝶式",
+        "phase": "preparation",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "脚掌相对，轻扶脚踝或小腿，背部自然伸展，不弹压膝盖。",
+        "sets": [
+          {
+            "id": "set-prep-butterfly-1",
+            "order": 1,
+            "value": "20",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-2",
+        "exerciseRef": "670008a55794b9a6c6324623994da845f06c3edc9eab3713c1af81d4b39ed640",
+        "exerciseName": "俯卧屈腿抬腿",
+        "phase": "main",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "按活动腿计。头胸有支撑、骨盆贴垫，屈膝小幅抬起大腿并回落算 1 次，不靠腰后仰。",
+        "sets": [
+          {
+            "id": "set-2-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-3",
+        "exerciseRef": "e845397de8e577a5f693c6977487a8ea83a25bcf3de753e2a845f9bb3bc7b5e3",
+        "exerciseName": "俯卧直腿抬腿",
+        "phase": "main",
+        "mode": "alternating",
+        "perSide": true,
+        "start": "right",
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "15",
+        "note": "右腿先抬，左右交替。每条腿近直抬起并受控放回算该侧 1 次，共 16 次。",
+        "sets": [
+          {
+            "id": "set-3-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "group",
+        "id": "group-4",
+        "name": "侧卧内收三连（先右后左）",
+        "phase": "main",
+        "roundCount": "1",
+        "sideSequence": "same_side_then_switch",
+        "firstSide": "right",
+        "transition": "先右侧卧，右前臂支撑，左脚在右腿前踩稳。三项做完再放腿、翻身，换左侧卧并重新摆稳。",
+        "restBetweenSidesSeconds": "15",
+        "restBetweenRoundsSeconds": "0",
+        "restAfterSeconds": "20",
+        "note": "下侧腿为活动腿，每侧共 26 次。上侧脚固定，骨盆不后滚。组内不另加休息，双侧完成后转为仰卧。",
+        "members": [
+          {
+            "id": "member-4-1",
+            "exerciseRef": null,
+            "exerciseName": "侧卧内侧抬腿",
+            "mode": "separate_sides",
+            "perSide": false,
+            "start": null,
+            "unit": "reps",
+            "restAfterSeconds": "0",
+            "note": "基础：下侧腿沿身体延长线伸直，向上抬起再受控回落算 1 次。",
+            "sets": [
+              {
+                "id": "set-4-1-1",
+                "order": 1,
+                "value": "10",
+                "note": "",
+                "restAfterSeconds": "0"
+              }
+            ]
+          },
+          {
+            "id": "member-4-2",
+            "exerciseRef": null,
+            "exerciseName": "侧卧内侧抬腿",
+            "mode": "separate_sides",
+            "perSide": false,
+            "start": null,
+            "unit": "reps",
+            "restAfterSeconds": "0",
+            "note": "顶部短停：下侧直腿抬起后停 1 秒，缓慢放回算 1 次；保持伸膝，不做屈膝组合。",
+            "sets": [
+              {
+                "id": "set-4-2-1",
+                "order": 1,
+                "value": "8",
+                "note": "",
+                "restAfterSeconds": "0"
+              }
+            ]
+          },
+          {
+            "id": "member-4-3",
+            "exerciseRef": null,
+            "exerciseName": "侧卧内侧抬腿",
+            "mode": "separate_sides",
+            "perSide": false,
+            "start": null,
+            "unit": "reps",
+            "restAfterSeconds": "0",
+            "note": "前移变式：先沿垫面将下侧直腿向身体前方移约 45°，再向上抬起并原路回落算 1 次。角度指垫面方向，不是抬腿高度。",
+            "sets": [
+              {
+                "id": "set-4-3-1",
+                "order": 1,
+                "value": "8",
+                "note": "",
+                "restAfterSeconds": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-5",
+        "exerciseRef": "93e75191886da45e85b945047faf73c24ee4fbbacea8ed1ce46805a2d5cdb3e7",
+        "exerciseName": "臀桥",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "双脚平放，抬臀、顶部保持 3 秒再缓慢回落算 1 次，不踮脚。",
+        "sets": [
+          {
+            "id": "set-5-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-6",
+        "exerciseRef": "0a2b09a5ecf0a928b4cb5c550dbb5ff0a4c80adb727cbc02a0e54d5563dfdd40",
+        "exerciseName": "臀桥腿开合",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "25",
+        "note": "保持髋高，脚跟原位着地，双膝小幅打开再合回算 1 次。结束后落髋、侧身起坐，再站稳。",
+        "sets": [
+          {
+            "id": "set-6-1",
+            "order": 1,
+            "value": "10",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-7",
+        "exerciseRef": null,
+        "exerciseName": "相扑深蹲提踵",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "15",
+        "note": "宽站距，脚掌踩稳下蹲，膝盖跟随脚尖。接近站直时双脚跟同时抬起，再缓慢落地算 1 次。",
+        "sets": [
+          {
+            "id": "set-7-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-8",
+        "exerciseRef": null,
+        "exerciseName": "宽距深蹲扭转",
+        "phase": "main",
+        "mode": "alternating",
+        "perSide": true,
+        "start": "right",
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "15",
+        "note": "脚跟着地保持浅蹲，脚步与骨盆稳定。胸廓先向右小幅转动再回中计右侧 1 次，左右交替，共 10 次。",
+        "sets": [
+          {
+            "id": "set-8-1",
+            "order": 1,
+            "value": "5",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-9",
+        "exerciseRef": null,
+        "exerciseName": "后撤弓步＋交叉弓步",
+        "phase": "main",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "10",
+        "restAfterSeconds": "20",
+        "note": "按后撤腿计。左脚固定，右脚正后撤做弓步，起身收回，再向身体左后方小步交叉下蹲，回站算 1 个组合。前膝对准脚尖，换侧镜像。",
+        "sets": [
+          {
+            "id": "set-9-1",
+            "order": 1,
+            "value": "5",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-10",
+        "exerciseRef": null,
+        "exerciseName": "固定弓步前脚提踵",
+        "phase": "main",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "10",
+        "restAfterSeconds": "30",
+        "note": "按前脚计，先右脚在前。固定弓步深度，后脚前掌着地；前脚跟抬起再落回算 1 次，不站起提膝。需要时扶墙。",
+        "sets": [
+          {
+            "id": "set-10-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-11",
+        "exerciseRef": null,
+        "exerciseName": "徒手深蹲",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "冲刺 1｜宽距。双脚略宽于肩，脚尖自然外开，全脚掌踩稳。屈髋屈膝下蹲再站起算 1 次。",
+        "sets": [
+          {
+            "id": "set-11-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-12",
+        "exerciseRef": null,
+        "exerciseName": "深蹲保持",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "冲刺 2｜双脚回到舒适站距，浅蹲到稳定位置再计时。脚跟着地、髋高不变，自然呼吸。",
+        "sets": [
+          {
+            "id": "set-12-1",
+            "order": 1,
+            "value": "15",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-13",
+        "exerciseRef": null,
+        "exerciseName": "深蹲小幅脉冲",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "15",
+        "note": "冲刺 3｜在可控蹲位小幅下沉再回到原蹲位算 1 次，不站直、不弹震。",
+        "sets": [
+          {
+            "id": "set-13-1",
+            "order": 1,
+            "value": "10",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-14",
+        "exerciseRef": null,
+        "exerciseName": "徒手深蹲",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "10",
+        "note": "冲刺 4｜窄距。站稳后将脚距略收窄，不强求并脚。脚跟着地，下蹲再站起算 1 次。",
+        "sets": [
+          {
+            "id": "set-14-1",
+            "order": 1,
+            "value": "6",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-15",
+        "exerciseRef": null,
+        "exerciseName": "深蹲保持＋外展",
+        "phase": "main",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "reps",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "20",
+        "note": "冲刺 5｜恢复约髋宽站距，脚跟着地保持浅蹲。髋高不变，双膝小幅向外打开再回到脚尖方向算 1 次，不内扣。",
+        "sets": [
+          {
+            "id": "set-15-1",
+            "order": 1,
+            "value": "8",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-cool-calf",
+        "exerciseRef": "7a4b5a1a6ab73e673708c9d74537e7528f9ee19e65a51b490614ad595169554b",
+        "exerciseName": "扶墙小腿拉伸",
+        "phase": "cooldown",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "0",
+        "note": "双手扶稳固定墙面，按后腿计时，先右腿在后，脚跟贴地。",
+        "sets": [
+          {
+            "id": "set-cool-calf-1",
+            "order": 1,
+            "value": "20",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-cool-hip",
+        "exerciseRef": "31a133089fddd32da8fa7160e2791c7c80ba530c523015e64bc5cfbb596dc65e",
+        "exerciseName": "半跪髋屈肌拉伸",
+        "phase": "cooldown",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "0",
+        "note": "按跪地腿计时，先右膝跪垫，骨盆轻收，小幅前移，不塌腰。",
+        "sets": [
+          {
+            "id": "set-cool-hip-1",
+            "order": 1,
+            "value": "25",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-cool-butterfly",
+        "exerciseRef": "a899415518426a6869fa5162f26009f337f4e5dd64da88c099e37474a2e8722c",
+        "exerciseName": "蝴蝶式",
+        "phase": "cooldown",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "0",
+        "note": "转为坐姿，双脚掌相对，在舒适范围静态保持，不向下压膝。",
+        "sets": [
+          {
+            "id": "set-cool-butterfly-1",
+            "order": 1,
+            "value": "30",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-cool-four",
+        "exerciseRef": "048e2af2178a160155be7dab35c3d1118ef60c7a7558ae38865b63ef4f85f18a",
+        "exerciseName": "仰卧4字臀部拉伸",
+        "phase": "cooldown",
+        "mode": "separate_sides",
+        "perSide": false,
+        "start": null,
+        "unit": "seconds",
+        "firstSide": "right",
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "0",
+        "note": "按交叉腿计时。右踝搭在左大腿上为右侧，保持自然呼吸，不压膝。",
+        "sets": [
+          {
+            "id": "set-cool-four-1",
+            "order": 1,
+            "value": "25",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      },
+      {
+        "kind": "action",
+        "id": "action-cool-breathe",
+        "exerciseRef": "00acf462cacf7a2fe541c9a6080291dff92749ea0792ca7d55b1da14359f1caf",
+        "exerciseName": "仰卧360°膈肌呼吸",
+        "phase": "cooldown",
+        "mode": "whole",
+        "perSide": false,
+        "start": null,
+        "unit": "breaths",
+        "firstSide": null,
+        "restBetweenSidesSeconds": "0",
+        "restAfterSeconds": "0",
+        "note": "仰卧放松肩颈，每次完整吸气和呼气计 1 次，不屏气。",
+        "sets": [
+          {
+            "id": "set-cool-breathe-1",
+            "order": 1,
+            "value": "4",
+            "note": "",
+            "restAfterSeconds": "0"
+          }
+        ]
+      }
+    ]
+  }
+}
