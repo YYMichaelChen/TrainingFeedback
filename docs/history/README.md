@@ -24,6 +24,12 @@
 
 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 为桌面正式版基线，仅接管格式 1、schema 3 的桌面根，不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
+### 0.9.5 Windows x64 构建记录
+
+- 源码 `5ced740181ba7d899bb2a4eddd6cc9a5c7c73a24`，使用[打包脚本](../../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
+- 本地文件 `TrainingFeedback Desktop_0.9.5_x64-setup.exe`，373681681 字节，未签名。SHA-256：`6a9b4bc478166726bab442322ce8e316569741d6be8ca18129f8e1aa0b45732d`。
+- 文档、TypeScript、Rust 编译与内置图文构建检查通过。应用自动测试、人工测试均为 0 项；未进行安装验收或专业内容审核。
+
 ## 已分发旧版
 
 - 旧 Python 客户端最后分发版为 [v0.8.25](0.8.25/github-release-2026-10-20.md)。
