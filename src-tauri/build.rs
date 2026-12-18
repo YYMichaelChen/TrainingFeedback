@@ -167,7 +167,7 @@ fn main() {
         entries.push(mapped);
     }
     assert!(inventory.is_empty(), "未关联原图：{inventory:?}");
-    assert_eq!(entries.len(), 36, "内置图文清单不完整");
+    assert_eq!(entries.len(), 50, "内置图文清单不完整");
     images.push(']');
     fs::write(out.join("images.rs"), images).unwrap();
     let catalog =

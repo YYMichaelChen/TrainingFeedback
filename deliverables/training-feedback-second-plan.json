@@ -2,7 +2,7 @@
   "schema": "training_feedback.plan",
   "schema_version": 1,
   "intent": "new",
-  "change_description": "参考 Getfitbyivana 臀腿训练视频重新编排。下版候选模板，未启用；exerciseRef 为 null 的动作须在图文入库后补齐准确版本引用，当前不可直接导入。",
+  "change_description": "参考 Getfitbyivana 臀腿训练视频重新编排。内置计划，确认后保存为草稿。",
   "plan": {
     "formatVersion": 1,
     "name": "臀腿普拉提｜大腿内侧与下肢控制",
@@ -145,7 +145,7 @@
         "members": [
           {
             "id": "member-4-1",
-            "exerciseRef": null,
+            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -165,7 +165,7 @@
           },
           {
             "id": "member-4-2",
-            "exerciseRef": null,
+            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -185,7 +185,7 @@
           },
           {
             "id": "member-4-3",
-            "exerciseRef": null,
+            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -256,7 +256,7 @@
       {
         "kind": "action",
         "id": "action-7",
-        "exerciseRef": null,
+        "exerciseRef": "f084433686aeae4d51455e729c8b06967563518e709e1dbe5b2c2fd290184c4f",
         "exerciseName": "相扑深蹲提踵",
         "phase": "main",
         "mode": "whole",
@@ -280,7 +280,7 @@
       {
         "kind": "action",
         "id": "action-8",
-        "exerciseRef": null,
+        "exerciseRef": "0466da14393fa30a7605089551e9e037bbaa73d35123a0b27e51b17b3ab0605f",
         "exerciseName": "宽距深蹲扭转",
         "phase": "main",
         "mode": "alternating",
@@ -304,7 +304,7 @@
       {
         "kind": "action",
         "id": "action-9",
-        "exerciseRef": null,
+        "exerciseRef": "c722464b3e79d2d75d5460c6e9574219978a7a36da2698e3dda01297695610b3",
         "exerciseName": "后撤弓步＋交叉弓步",
         "phase": "main",
         "mode": "separate_sides",
@@ -328,7 +328,7 @@
       {
         "kind": "action",
         "id": "action-10",
-        "exerciseRef": null,
+        "exerciseRef": "c3eba94a4bffb015e348838c4434eb016ac9d40e3694b57ec06f54e74d93b25d",
         "exerciseName": "固定弓步前脚提踵",
         "phase": "main",
         "mode": "separate_sides",
@@ -352,7 +352,7 @@
       {
         "kind": "action",
         "id": "action-11",
-        "exerciseRef": null,
+        "exerciseRef": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
         "exerciseName": "徒手深蹲",
         "phase": "main",
         "mode": "whole",
@@ -376,7 +376,7 @@
       {
         "kind": "action",
         "id": "action-12",
-        "exerciseRef": null,
+        "exerciseRef": "4af352def8e2e600ec22f5aa2e7fc4217d28c617f2e09b37cda46b1e5a033075",
         "exerciseName": "深蹲保持",
         "phase": "main",
         "mode": "whole",
@@ -400,7 +400,7 @@
       {
         "kind": "action",
         "id": "action-13",
-        "exerciseRef": null,
+        "exerciseRef": "ea9f08748734cb1139d955c4c77b2e5891e5edd668199cdb4a4b79fbdb41bd31",
         "exerciseName": "深蹲小幅脉冲",
         "phase": "main",
         "mode": "whole",
@@ -424,7 +424,7 @@
       {
         "kind": "action",
         "id": "action-14",
-        "exerciseRef": null,
+        "exerciseRef": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
         "exerciseName": "徒手深蹲",
         "phase": "main",
         "mode": "whole",
@@ -448,7 +448,7 @@
       {
         "kind": "action",
         "id": "action-15",
-        "exerciseRef": null,
+        "exerciseRef": "ffb7f244270bcbc2b38175edb1e6db1a89a8197c70fe6c9e888814c0f8988d62",
         "exerciseName": "深蹲保持＋外展",
         "phase": "main",
         "mode": "whole",

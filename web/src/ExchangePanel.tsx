@@ -26,6 +26,8 @@ import {
   type PlanImportPreview,
   type PlanTemplate,
 } from './exchange';
+import corePlan from '../../deliverables/training-feedback-first-plan.json';
+import legPlan from '../../deliverables/training-feedback-second-plan.json';
 import './plans.css';
 
 const MAX_IMPORT_BYTES = 4 * 1024 * 1024;
@@ -280,13 +282,19 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
         setOpen(!open);
         setPendingImport(null);
         setExportPreview(null);
-      }}>{open ? '收起交接面板' : '导入 / 导出计划文件'}</button>
+      }}>{open ? '收起交接面板' : '内置计划 / 导入 / 导出计划文件'}</button>
     </div>
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
     {open && <>
       <div className="split">
         <div className="panel stack">
+          <h3>内置计划</h3>
+          <p className="muted">选择计划预览，确认后保存为草稿，不会自动启用。</p>
+          {[corePlan, legPlan].map(template => <Button key={template.plan.name} disabled={busy}
+            onClick={() => chooseFile(new File([JSON.stringify(template)], `${template.plan.name}.json`, { type: 'application/json' }))}>
+            {template.plan.name}
+          </Button>)}
           <h3>导入外部计划</h3>
           <p className="muted">读取一次原件并校验格式、重复键、嵌套和取值上限；确认前会展示完整差异和执行顺序。</p>
           <label className="field">

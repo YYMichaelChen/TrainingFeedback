@@ -1,5 +1,5 @@
 {
-  "version": "070-illustrated-3",
+  "version": "pilates-1",
   "families": [
     {
       "key": "family.glute-bridge",
@@ -3949,6 +3949,1137 @@
         }
       },
       "counting": "step:5"
+    },
+    {
+      "id": "training-feedback.pilates.glute-bridge-crunch.zh-CN",
+      "version": 1,
+      "sha256": "efff568a1a6a457b4c45ae300e99f42dc3b81a74f1dfc9e8e646c4d3c70fd192",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.glute-bridge-crunch"
+        },
+        "canonical_name": "臀桥卷腹",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "腹部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "supine"
+        },
+        "guidance": {
+          "purpose": "练习臀部、腹部的发力与控制。",
+          "starting_position": "仰卧屈膝，脚掌踩稳，指尖轻触头后。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "抬臀时头肩贴垫，落髋接近垫面再卷起肩胛。"
+            },
+            {
+              "order": 2,
+              "text": "肩背放回后算一次。"
+            }
+          ],
+          "breathing": "抬髋与卷腹时分别呼气，回落吸气。",
+          "tempo_or_pacing": "肩背放回后算一次。",
+          "intended_sensations": [
+            "臀部、腹部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "拉颈或同时抬髋卷腹"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "分开练臀桥和小幅卷腹"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成仰卧屈膝，脚掌踩稳，指尖轻触头后的人。",
+          "cautions": "避免拉颈或同时抬髋卷腹，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "腹部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-glute-bridge-crunch.png",
+              "caption": "臀桥卷腹动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "a8a19f67bc871d85378c2c5766181941ef03f94986b2ae1f5b6367e69db6eb17"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.bear-crunch-kickback.zh-CN",
+      "version": 1,
+      "sha256": "1f7e54bdc99efe7dc06d3f6d3e7c14df06a9d337a8b98ada2ff36344c5b86232",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.bear-crunch-kickback"
+        },
+        "canonical_name": "熊式收膝卷腹＋后踢",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "腹部",
+            true
+          ],
+          [
+            "臀部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "quadruped"
+        },
+        "guidance": {
+          "purpose": "练习腹部、臀部的发力与控制。",
+          "starting_position": "四点跪撑，手腕在肩下，脚趾蹬垫，双膝微离垫。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "支撑膝低悬，活动腿向胸收膝拱背，再向后伸展。"
+            },
+            {
+              "order": 2,
+              "text": "收回熊式计活动侧一次，换侧先落膝。"
+            }
+          ],
+          "breathing": "收膝呼气，伸腿吸气。",
+          "tempo_or_pacing": "收回熊式计活动侧一次，换侧先落膝。",
+          "intended_sensations": [
+            "腹部、臀部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "塌腰或支撑肩下沉"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "支撑膝着垫练习"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成四点跪撑，手腕在肩下，脚趾蹬垫，双膝微离垫的人。",
+          "cautions": "避免塌腰或支撑肩下沉，不强求幅度。",
+          "primary_body_areas": [
+            "腹部",
+            "臀部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-bear-crunch-kickback.png",
+              "caption": "熊式收膝卷腹＋后踢动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "4cb855755f6d5d4c5d3abf48381ff1ca6ddbe0613fb2450f6fce0870a6d579e2"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.low-boat-arm-pulses.zh-CN",
+      "version": 1,
+      "sha256": "cd07579a3127072ebabb8d1cbb895f31260b282728ecb482d92a98ba5784e36b",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.low-boat-arm-pulses"
+        },
+        "canonical_name": "低船式拍臂",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "腹部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "seated"
+        },
+        "guidance": {
+          "purpose": "练习腹部的发力与控制。",
+          "starting_position": "坐稳后躯干略后倾，双腿离地，双臂前伸。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "稳定躯干和腿，双手同时向下轻拍。"
+            },
+            {
+              "order": 2,
+              "text": "双臂回弹算一次，结束先落脚。"
+            }
+          ],
+          "breathing": "持续均匀呼吸，不随拍动憋气。",
+          "tempo_or_pacing": "双臂回弹算一次，结束先落脚。",
+          "intended_sensations": [
+            "腹部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "腰背塌陷或甩动双腿"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "屈膝或脚跟点地"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成坐稳后躯干略后倾，双腿离地，双臂前伸的人。",
+          "cautions": "避免腰背塌陷或甩动双腿，不强求幅度。",
+          "primary_body_areas": [
+            "腹部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-low-boat-arm-pulses.png",
+              "caption": "低船式拍臂动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "48a3003adff754736a810682ddfd596b46d35449f68f80d40a07b6e7ddd6ee79"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.prayer-crunch.zh-CN",
+      "version": 1,
+      "sha256": "ead6f3fe5492ae39e82b9843a6d27883dd9bf49d1b28c2ad3224f387511a8d4d",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.prayer-crunch"
+        },
+        "canonical_name": "祈祷式卷腹",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "腹部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "supine"
+        },
+        "guidance": {
+          "purpose": "练习腹部的发力与控制。",
+          "starting_position": "仰卧屈膝双脚平放，合掌向上。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "卷起肩胛，合掌伸向双膝之间。"
+            },
+            {
+              "order": 2,
+              "text": "缓慢放回肩背算一次。"
+            }
+          ],
+          "breathing": "卷起呼气，放回吸气。",
+          "tempo_or_pacing": "缓慢放回肩背算一次。",
+          "intended_sensations": [
+            "腹部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "伸颈或借手臂惯性"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "缩小肩胛离地幅度"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成仰卧屈膝双脚平放，合掌向上的人。",
+          "cautions": "避免伸颈或借手臂惯性，不强求幅度。",
+          "primary_body_areas": [
+            "腹部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-prayer-crunch.png",
+              "caption": "祈祷式卷腹动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "7105cd16847feab21a543db2eab119900db6769c632b936b802d834fdcecc53c"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.kneeling-side-plank-abduction.zh-CN",
+      "version": 1,
+      "sha256": "e232ae8e5a17acc249443e8a439ddf92b09c02c31c3c52bf10c17fb48553fe74",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.kneeling-side-plank-abduction"
+        },
+        "canonical_name": "跪撑侧平板腿外展",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "核心",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "side_lying"
+        },
+        "guidance": {
+          "purpose": "练习臀部、核心的发力与控制。",
+          "starting_position": "侧卧，下侧肘在肩下，前臂与屈曲的下侧膝承重。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "抬髋保持躯干稳定，上侧直腿向上外展。"
+            },
+            {
+              "order": 2,
+              "text": "回到身体延长线计上侧一次，放髋后换侧。"
+            }
+          ],
+          "breathing": "抬腿呼气，回落吸气。",
+          "tempo_or_pacing": "回到身体延长线计上侧一次，放髋后换侧。",
+          "intended_sensations": [
+            "臀部、核心受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "骨盆后翻或塌肩"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "髋部着垫练习侧抬腿"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成侧卧，下侧肘在肩下，前臂与屈曲的下侧膝承重的人。",
+          "cautions": "避免骨盆后翻或塌肩，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "核心"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-kneeling-side-plank-abduction.png",
+              "caption": "跪撑侧平板腿外展动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "4d1467d11924e984e54fbec6a3de097067c1002ff48d8f7a32d5ff70ff6b46cd"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.inner-thigh.zh-CN",
+      "version": 1,
+      "sha256": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.inner-thigh"
+        },
+        "canonical_name": "侧卧内侧抬腿",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "大腿内侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "side_lying"
+        },
+        "guidance": {
+          "purpose": "练习大腿内侧的发力与控制。",
+          "starting_position": "侧卧前臂支撑，上侧脚在身前踩稳，下侧腿伸直。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "下侧腿沿身体延长线向上抬，短停按计划执行；前移变式先沿垫面前移约45°再上抬。"
+            },
+            {
+              "order": 2,
+              "text": "沿原路放下计下侧一次，前移角度不是抬腿高度。"
+            }
+          ],
+          "breathing": "上抬呼气，下落吸气。",
+          "tempo_or_pacing": "沿原路放下计下侧一次，前移角度不是抬腿高度。",
+          "intended_sensations": [
+            "大腿内侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "骨盆后滚或屈膝借力"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "保持基础方向并减小幅度"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [
+            "防滑垫"
+          ],
+          "applicability": "适合能稳定完成侧卧前臂支撑，上侧脚在身前踩稳，下侧腿伸直的人。",
+          "cautions": "避免骨盆后滚或屈膝借力，不强求幅度。",
+          "primary_body_areas": [
+            "大腿内侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-inner-thigh.png",
+              "caption": "侧卧内侧抬腿动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "1fdb1077bb1593f56e8d34f955073658a1137f54c7691b8743be13f4faab5070"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.sumo-squat-calf-raise.zh-CN",
+      "version": 1,
+      "sha256": "f084433686aeae4d51455e729c8b06967563518e709e1dbe5b2c2fd290184c4f",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.sumo-squat-calf-raise"
+        },
+        "canonical_name": "相扑深蹲提踵",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "小腿",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习臀部、小腿的发力与控制。",
+          "starting_position": "宽距站立，脚尖自然外开。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "全脚掌着地屈髋下蹲，接近站直再双脚提踵。"
+            },
+            {
+              "order": 2,
+              "text": "脚跟受控落地算一次。"
+            }
+          ],
+          "breathing": "下蹲吸气，起身呼气。",
+          "tempo_or_pacing": "脚跟受控落地算一次。",
+          "intended_sensations": [
+            "臀部、小腿受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "蹲位提前提踵或膝内扣"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "扶墙浅蹲后再提踵"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成宽距站立，脚尖自然外开的人。",
+          "cautions": "避免蹲位提前提踵或膝内扣，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "小腿"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-sumo-squat-calf-raise.png",
+              "caption": "相扑深蹲提踵动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "991f86c7898414520be55bdd20686e896338822958273b8fd698d22b09f060de"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.wide-squat-twist.zh-CN",
+      "version": 1,
+      "sha256": "0466da14393fa30a7605089551e9e037bbaa73d35123a0b27e51b17b3ab0605f",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.wide-squat-twist"
+        },
+        "canonical_name": "宽距深蹲扭转",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "核心",
+            true
+          ],
+          [
+            "大腿前侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习核心、大腿前侧的发力与控制。",
+          "starting_position": "宽距浅蹲，脚跟着地，骨盆朝前。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "胸廓向一侧小幅转动，双膝始终对准脚尖。"
+            },
+            {
+              "order": 2,
+              "text": "回中计转出侧一次，再换方向。"
+            }
+          ],
+          "breathing": "转出呼气，回中吸气。",
+          "tempo_or_pacing": "回中计转出侧一次，再换方向。",
+          "intended_sensations": [
+            "核心、大腿前侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "脚跟离地或骨盆跟转"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "提高蹲位并减小转幅"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成宽距浅蹲，脚跟着地，骨盆朝前的人。",
+          "cautions": "避免脚跟离地或骨盆跟转，不强求幅度。",
+          "primary_body_areas": [
+            "核心",
+            "大腿前侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-wide-squat-twist.png",
+              "caption": "宽距深蹲扭转动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "ff5b0d442d56eca6b34c67a5172978ea377a548d7e80597df470d9c7d5e1f9ad"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.reverse-lunge-curtsy-lunge.zh-CN",
+      "version": 1,
+      "sha256": "c722464b3e79d2d75d5460c6e9574219978a7a36da2698e3dda01297695610b3",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.reverse-lunge-curtsy-lunge"
+        },
+        "canonical_name": "后撤弓步＋交叉弓步",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "大腿前侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习臀部、大腿前侧的发力与控制。",
+          "starting_position": "双脚髋宽站稳，左脚固定，右脚活动，换侧镜像。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "右脚正后撤屈膝，起身收回站稳，再向左后小步越过中线屈膝。"
+            },
+            {
+              "order": 2,
+              "text": "再次回站计右侧一个组合，按后撤腿换侧。"
+            }
+          ],
+          "breathing": "屈膝吸气，起身呼气。",
+          "tempo_or_pacing": "再次回站计右侧一个组合，按后撤腿换侧。",
+          "intended_sensations": [
+            "臀部、大腿前侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "前膝内扣或在低位横拖后脚"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "扶稳固定支撑，只练正后撤"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成双脚髋宽站稳，左脚固定，右脚活动，换侧镜像的人。",
+          "cautions": "避免前膝内扣或在低位横拖后脚，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "大腿前侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-reverse-lunge-curtsy-lunge.png",
+              "caption": "后撤弓步＋交叉弓步动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "6558f09863128018f282726928a033bc32213653c98f6d9f69afff6671688a4c"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.lunge-calf-raise.zh-CN",
+      "version": 1,
+      "sha256": "c3eba94a4bffb015e348838c4434eb016ac9d40e3694b57ec06f54e74d93b25d",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.lunge-calf-raise"
+        },
+        "canonical_name": "固定弓步前脚提踵",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "小腿",
+            true
+          ],
+          [
+            "大腿前侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习小腿、大腿前侧的发力与控制。",
+          "starting_position": "前后分腿屈膝，后膝悬空，后脚前掌着地。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "保持弓步高度，前脚跟缓慢抬起。"
+            },
+            {
+              "order": 2,
+              "text": "前脚跟落地计前侧一次。"
+            }
+          ],
+          "breathing": "提踵呼气，落下吸气。",
+          "tempo_or_pacing": "前脚跟落地计前侧一次。",
+          "intended_sensations": [
+            "小腿、大腿前侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "起身提膝或踝向外翻"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "扶墙并减小提踵幅度"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成前后分腿屈膝，后膝悬空，后脚前掌着地的人。",
+          "cautions": "避免起身提膝或踝向外翻，不强求幅度。",
+          "primary_body_areas": [
+            "小腿",
+            "大腿前侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-lunge-calf-raise.png",
+              "caption": "固定弓步前脚提踵动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "90168347509ecefafbf191cf10f73cf0ae5976fd01165a9ac88374b9aeca1d01"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.bodyweight-squat.zh-CN",
+      "version": 1,
+      "sha256": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.bodyweight-squat"
+        },
+        "canonical_name": "徒手深蹲",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "大腿前侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习臀部、大腿前侧的发力与控制。",
+          "starting_position": "按计划选宽距或窄距，不强行并脚。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "全脚掌踩稳，屈髋屈膝，膝盖沿脚尖方向。"
+            },
+            {
+              "order": 2,
+              "text": "伸髋站稳算一次，蹲起期间不换站距。"
+            }
+          ],
+          "breathing": "下蹲吸气，站起呼气。",
+          "tempo_or_pacing": "伸髋站稳算一次，蹲起期间不换站距。",
+          "intended_sensations": [
+            "臀部、大腿前侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "脚跟抬起或弓背"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "缩小深度或扶椅背"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成按计划选宽距或窄距，不强行并脚的人。",
+          "cautions": "避免脚跟抬起或弓背，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "大腿前侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-bodyweight-squat.png",
+              "caption": "徒手深蹲动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "56b0d3c5ae457b34ec5a440c186e3e3c86b79aa7fb69689e35e7056c2e1c0086"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.squat-hold.zh-CN",
+      "version": 1,
+      "sha256": "4af352def8e2e600ec22f5aa2e7fc4217d28c617f2e09b37cda46b1e5a033075",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.squat-hold"
+        },
+        "canonical_name": "深蹲保持",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "大腿前侧",
+            true
+          ],
+          [
+            "臀部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习大腿前侧、臀部的发力与控制。",
+          "starting_position": "舒适站距，脚掌压稳地面。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "屈髋屈膝进入可控浅蹲，保持髋高。"
+            },
+            {
+              "order": 2,
+              "text": "稳定后按秒计时，结束后平稳起身。"
+            }
+          ],
+          "breathing": "保持自然呼吸。",
+          "tempo_or_pacing": "稳定后按秒计时，结束后平稳起身。",
+          "intended_sensations": [
+            "大腿前侧、臀部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "反复蹲起或屏息"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "提高保持位置"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成舒适站距，脚掌压稳地面的人。",
+          "cautions": "避免反复蹲起或屏息，不强求幅度。",
+          "primary_body_areas": [
+            "大腿前侧",
+            "臀部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-squat-hold.png",
+              "caption": "深蹲保持动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "664425b939e26130b400e81726f18f8d3fcc3d7291449387755a0204e27da4b9"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.squat-pulse.zh-CN",
+      "version": 1,
+      "sha256": "ea9f08748734cb1139d955c4c77b2e5891e5edd668199cdb4a4b79fbdb41bd31",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.squat-pulse"
+        },
+        "canonical_name": "深蹲小幅脉冲",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "大腿前侧",
+            true
+          ],
+          [
+            "臀部",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习大腿前侧、臀部的发力与控制。",
+          "starting_position": "双脚踩稳，进入可控浅蹲。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "在蹲位内缓慢下沉少许。"
+            },
+            {
+              "order": 2,
+              "text": "回到原蹲位算一次，不站直。"
+            }
+          ],
+          "breathing": "下沉吸气，返回呼气。",
+          "tempo_or_pacing": "回到原蹲位算一次，不站直。",
+          "intended_sensations": [
+            "大腿前侧、臀部受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "弹震或站直再蹲"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "减小下沉幅度"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成双脚踩稳，进入可控浅蹲的人。",
+          "cautions": "避免弹震或站直再蹲，不强求幅度。",
+          "primary_body_areas": [
+            "大腿前侧",
+            "臀部"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-squat-pulse.png",
+              "caption": "深蹲小幅脉冲动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "644a0290b36291d1ad3cb54da7303c70ecb87fa7c4989a6aa67e6e53a8758f00"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
+    },
+    {
+      "id": "training-feedback.pilates.squat-hold-abduction.zh-CN",
+      "version": 1,
+      "sha256": "ffb7f244270bcbc2b38175edb1e6db1a89a8197c70fe6c9e888814c0f8988d62",
+      "content": {
+        "exercise": {
+          "source": "bundled",
+          "key": "pilates.squat-hold-abduction"
+        },
+        "canonical_name": "深蹲保持＋外展",
+        "aliases": [],
+        "category": "main",
+        "equipment_summary": "",
+        "body_areas": [
+          [
+            "臀部",
+            true
+          ],
+          [
+            "大腿外侧",
+            true
+          ]
+        ],
+        "classification": {
+          "family_key": null,
+          "variant_role": "standalone",
+          "variant_order": 1,
+          "parent_exercise_key": null,
+          "starting_position_class": "standing"
+        },
+        "guidance": {
+          "purpose": "练习臀部、大腿外侧的发力与控制。",
+          "starting_position": "约髋宽站距，脚跟着地，保持浅蹲。",
+          "steps": [
+            {
+              "order": 1,
+              "text": "髋高与脚位不动，双膝小幅向外打开。"
+            },
+            {
+              "order": 2,
+              "text": "回到脚尖方向算一次，不内扣。"
+            }
+          ],
+          "breathing": "外开呼气，回收吸气。",
+          "tempo_or_pacing": "回到脚尖方向算一次，不内扣。",
+          "intended_sensations": [
+            "臀部、大腿外侧受控用力，关节无痛"
+          ],
+          "common_compensations": [
+            "脚底翻起或髋高变化"
+          ],
+          "stop_criteria": [
+            "出现疼痛、眩晕、支撑不稳或无法控制动作时停止"
+          ],
+          "regressions": [
+            "减小外开幅度"
+          ],
+          "progressions": [
+            "保持动作稳定，逐步减少辅助或延长受控时间"
+          ],
+          "equipment": [],
+          "applicability": "适合能稳定完成约髋宽站距，脚跟着地，保持浅蹲的人。",
+          "cautions": "避免脚底翻起或髋高变化，不强求幅度。",
+          "primary_body_areas": [
+            "臀部",
+            "大腿外侧"
+          ],
+          "secondary_body_areas": [],
+          "images": [
+            {
+              "path": "images/pilates-squat-hold-abduction.png",
+              "caption": "深蹲保持＋外展动作示意图",
+              "status": "available",
+              "required": true,
+              "sha256": "bcde79df03c05b909e483eecbd318f1d464ea4c9ebfe9ee3e49f8a575bbb8720"
+            }
+          ]
+        }
+      },
+      "counting": "step:2"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # 安装包与独立验收
 
-桌面重构尚无安装候选。以下是交付边界，不是构建授权；不执行旧客户端的打包脚本。软件验证一律遵守[产品规范 §9.1](development-plan.md#91-release-and-follow-up-boundaries)。
+以下是交付边界，不是构建授权；不执行旧客户端的打包脚本。软件验证一律遵守[产品规范 §9.1](development-plan.md#91-release-and-follow-up-boundaries)。
 
 ## 候选与分发
 

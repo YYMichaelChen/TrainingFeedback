@@ -2,7 +2,7 @@
   "schema": "training_feedback.plan",
   "schema_version": 1,
   "intent": "new",
-  "change_description": "参考 Getfitbyivana 臀腹训练视频重新编排。下版候选模板，未启用；exerciseRef 为 null 的动作须在图文入库后补齐准确版本引用，当前不可直接导入。",
+  "change_description": "参考 Getfitbyivana 臀腹训练视频重新编排。内置计划，确认后保存为草稿。",
   "plan": {
     "formatVersion": 1,
     "name": "臀腹普拉提｜臀部塑形与核心稳定",
@@ -84,7 +84,7 @@
       {
         "kind": "action",
         "id": "action-1",
-        "exerciseRef": null,
+        "exerciseRef": "efff568a1a6a457b4c45ae300e99f42dc3b81a74f1dfc9e8e646c4d3c70fd192",
         "exerciseName": "臀桥卷腹",
         "phase": "main",
         "mode": "whole",
@@ -228,7 +228,7 @@
       {
         "kind": "action",
         "id": "action-7",
-        "exerciseRef": null,
+        "exerciseRef": "1f7e54bdc99efe7dc06d3f6d3e7c14df06a9d337a8b98ada2ff36344c5b86232",
         "exerciseName": "熊式收膝卷腹＋后踢",
         "phase": "main",
         "mode": "separate_sides",
@@ -252,7 +252,7 @@
       {
         "kind": "action",
         "id": "action-8",
-        "exerciseRef": null,
+        "exerciseRef": "cd07579a3127072ebabb8d1cbb895f31260b282728ecb482d92a98ba5784e36b",
         "exerciseName": "低船式拍臂",
         "phase": "main",
         "mode": "whole",
@@ -276,7 +276,7 @@
       {
         "kind": "action",
         "id": "action-9",
-        "exerciseRef": null,
+        "exerciseRef": "ead6f3fe5492ae39e82b9843a6d27883dd9bf49d1b28c2ad3224f387511a8d4d",
         "exerciseName": "祈祷式卷腹",
         "phase": "main",
         "mode": "whole",
@@ -300,7 +300,7 @@
       {
         "kind": "action",
         "id": "action-10",
-        "exerciseRef": null,
+        "exerciseRef": "e232ae8e5a17acc249443e8a439ddf92b09c02c31c3c52bf10c17fb48553fe74",
         "exerciseName": "跪撑侧平板腿外展",
         "phase": "main",
         "mode": "separate_sides",
