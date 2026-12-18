@@ -48,11 +48,21 @@ pub enum Theme {
 pub enum WindowSize {
     #[serde(rename = "4k")]
     P4k,
+    #[serde(rename = "1800p")]
+    P1800,
+    #[serde(rename = "1620p")]
+    P1620,
+    #[default]
     #[serde(rename = "2k")]
     P2k,
-    #[default]
+    #[serde(rename = "1296p")]
+    P1296,
+    #[serde(rename = "1152p")]
+    P1152,
     #[serde(rename = "1080p")]
     P1080,
+    #[serde(rename = "900p")]
+    P900,
     #[serde(rename = "720p")]
     P720,
 }

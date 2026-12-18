@@ -466,7 +466,27 @@
   }
 }
 
+@container viewport (min-width: 120rem) {
+  .library-grid { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .libraryDetail .reader { grid-template-columns: minmax(24rem, 32rem) minmax(0, 1fr); gap: 1.5rem; }
+  .libraryDetail .guidance-media .imageButton img { max-height: min(30rem, 60vh); }
+}
+
+@container viewport (min-width: 160rem) {
+  .library-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .libraryDetail .reader { grid-template-columns: minmax(30rem, 38rem) minmax(0, 1fr); gap: 1.75rem; }
+  .libraryDetail .guidance-media .imageButton img { max-height: min(34rem, 62vh); }
+  .libraryDetail .guidance-body { max-width: 90ch; }
+}
+
+@container viewport (min-width: 200rem) {
+  .library-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .libraryDetail .reader { grid-template-columns: minmax(34rem, 44rem) minmax(0, 1fr); }
+  .libraryDetail .guidance-media .imageButton img { max-height: min(40rem, 64vh); }
+}
+
 @media (min-height: 47rem) {
+
   @container viewport (min-width: 64rem) {
     .libraryDetail .exerciseSummary {
       position: sticky;

@@ -118,6 +118,21 @@
   .runner-guidance { position: sticky; top: 0; max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; }
 }
 
+@container viewport (min-width: 120rem) {
+  .runner-grid { grid-template-columns: minmax(26rem, .85fr) minmax(34rem, 1.15fr); gap: 1.5rem; }
+  .runner-guidance .imageButton img { max-height: min(40dvh, 28rem); }
+}
+
+@container viewport (min-width: 160rem) {
+  .runner-grid { grid-template-columns: minmax(34rem, .8fr) minmax(44rem, 1.2fr); }
+  .runner-guidance .imageButton img { max-height: min(44dvh, 34rem); }
+}
+
+@container viewport (min-width: 200rem) {
+  .runner-grid { grid-template-columns: minmax(40rem, .8fr) minmax(52rem, 1.2fr); }
+  .runner-guidance .imageButton img { max-height: min(42dvh, 38rem); }
+}
+
 @container viewport (max-width: 79.99rem) {
   .session-bar { grid-template-columns: minmax(0, 1fr) auto; }
   .session-progress { grid-column: 1 / -1; grid-row: 2; }
@@ -136,6 +151,9 @@
 }
 
 @media (max-height: 47rem) and (min-width: 80rem) {
+  .session-bar { padding: .6rem .8rem; }
+  .current-step { gap: .75rem; }
+  .training-actions, .record-actions { padding: .55rem; }
   .runner-guidance .imageButton img { max-height: 28dvh; }
   .runner-guidance { max-height: calc(100dvh - 2rem); }
 }

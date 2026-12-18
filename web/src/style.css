@@ -197,7 +197,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 }
 .setting-row > span { display: grid; gap: .15rem; }
 .setting-row small { color: var(--muted); font-size: .85rem; }
-.setting-row select { width: min(12rem, 45%); }
+.setting-row select { width: min(20rem, 55%); }
 
 dialog[open] {
   width: 95vw;
@@ -243,9 +243,28 @@ dialog::backdrop { background: #100a1c99; backdrop-filter: blur(3px); }
   .brand { font-size: 1.15rem; }
 }
 
+@container viewport (min-width: 120rem) {
+  .app-main { max-width: 140rem; }
+  .shell.is-focused .app-main { max-width: 160rem; }
+}
+
+@container viewport (min-width: 160rem) {
+  .app-sidebar { width: 16rem; }
+  .app-main { max-width: 176rem; padding-inline: clamp(2rem, 2vw, 3.5rem); }
+  .shell.is-focused .app-main { max-width: 192rem; }
+}
+
+@container viewport (min-width: 200rem) {
+  .app-sidebar { width: 17rem; padding-inline: 1.5rem; }
+  .app-main { max-width: 200rem; }
+  .shell.is-focused .app-main { max-width: 208rem; }
+}
+
 @media (max-height: 47rem) and (min-width: 64rem) {
-  .app-main { padding-block: 1rem; }
+  .app-main { padding-block: .85rem; }
+  .app-main.stack { gap: .75rem; }
   .page-header { padding-bottom: 0; }
+
   .page-description { display: none; }
   .brand { margin-bottom: 1rem; }
 }

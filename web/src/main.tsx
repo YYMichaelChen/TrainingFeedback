@@ -22,10 +22,15 @@ type WindowSize = Preferences['windowSize'];
 type WindowSizeOption = { label: string; width: number; height: number };
 
 const windowSizes: Record<WindowSize, WindowSizeOption> = {
-  '4k': { label: '4K', width: 3840, height: 2880 },
-  '2k': { label: '2K', width: 2560, height: 1920 },
-  '1080p': { label: '1080P', width: 1440, height: 1080 },
-  '720p': { label: '720P', width: 960, height: 720 },
+  '4k': { label: '4K', width: 3840, height: 2160 },
+  '1800p': { label: '1800P', width: 3200, height: 1800 },
+  '1620p': { label: '1620P', width: 2880, height: 1620 },
+  '2k': { label: '2K', width: 2560, height: 1440 },
+  '1296p': { label: '1296P', width: 2304, height: 1296 },
+  '1152p': { label: '1152P', width: 2048, height: 1152 },
+  '1080p': { label: '1080P', width: 1920, height: 1080 },
+  '900p': { label: '900P', width: 1600, height: 900 },
+  '720p': { label: '720P', width: 1280, height: 720 },
 };
 
 async function resizeWindow(size: WindowSize) {
@@ -59,7 +64,7 @@ function App() {
   const [version, setVersion] = useState('');
   const [busy, setBusy] = useState(true);
   const [notice, setNotice] = useState('');
-  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null, windowSize: '1080p' });
+  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null, windowSize: '2k' });
   const token = root.state === 'ready' ? root.rootToken : null;
   useEffect(() => {
     Promise.allSettled([
@@ -158,7 +163,8 @@ function App() {
           <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 外观，或选择固定配色</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
             <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option><option value="keqing">深色 · 刻晴</option>
           </select></label>
-          <label className="setting-row"><span><strong>窗口大小</strong><small>固定 4:3，选择后立即应用；禁用边框缩放和最大化</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
+          <label className="setting-row"><span><strong>窗口大小</strong><small>固定 16:9，默认 2560 × 1440；选择后立即应用，禁用边框缩放和最大化</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
+
             {(Object.entries(windowSizes) as [WindowSize, WindowSizeOption][]).map(([value, size]) =>
               <option key={value} value={value}>{size.label} · {size.width} × {size.height}</option>)}
           </select></label>

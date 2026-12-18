@@ -1,4 +1,5 @@
 .plans {
+  container: plans / inline-size;
   display: grid;
   gap: 1.1rem;
   align-content: start;
@@ -683,7 +684,19 @@
   margin-block: .9rem;
 }
 
-@media (max-width: 72rem) {
+@container viewport (min-width: 120rem) {
+  .plans .editor-layout { grid-template-columns: minmax(0, 1fr) minmax(24rem, 28rem); gap: 1.5rem; }
+}
+
+@container viewport (min-width: 160rem) {
+  .plans .editor-layout { grid-template-columns: minmax(0, 1fr) minmax(28rem, 32rem); }
+}
+
+@container viewport (min-width: 200rem) {
+  .plans .editor-layout { grid-template-columns: minmax(0, 1fr) minmax(32rem, 36rem); }
+}
+
+@container plans (max-width: 72rem) {
   .plans .editor-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -697,6 +710,7 @@
 }
 
 @media (max-width: 40rem) {
+
   .plans .plan-grid {
     grid-template-columns: minmax(0, 1fr);
   }

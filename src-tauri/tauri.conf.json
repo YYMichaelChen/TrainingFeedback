@@ -12,8 +12,9 @@
       {
         "label": "main",
         "title": "训练反馈",
-        "width": 1440,
-        "height": 1080,
+        "width": 2560,
+        "height": 1440,
+
         "resizable": false,
         "maximizable": false
       }
