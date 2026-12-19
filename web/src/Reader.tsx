@@ -71,9 +71,21 @@ export function Guidance({ detail: d, showName = true }: { detail: ExerciseDetai
 }
 
 type Facets = Commands['list_exercise_facets']['response'];
-function Browse({ token, select, filters, update }: {
-  token: string; select: (ref: string) => void; filters: ExerciseSearch; update: (value: ExerciseSearch) => void;
+function Browse({ token, hidden, select, imported, filters, update }: {
+  token: string; hidden: boolean; select: (ref: string) => void; imported: (ref: string) => void;
+  filters: ExerciseSearch; update: (value: ExerciseSearch) => void;
 }) {
+  const origin = useRef<{ card: HTMLButtonElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    if (hidden || !origin.current) return;
+    const { card, top } = origin.current;
+    origin.current = null;
+    // Anchor to the card even if a window resize changed the grid's column count.
+    const main = card.closest('main');
+    const scroller = main && main.scrollHeight > main.clientHeight ? main : window;
+    card.focus({ preventScroll: true });
+    scroller.scrollBy(0, card.getBoundingClientRect().top - top);
+  }, [hidden]);
   const [facets, setFacets] = useState<Facets>();
   const [cards, setCards] = useState<ExerciseCard[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -105,13 +117,13 @@ function Browse({ token, select, filters, update }: {
     setCards([]);
     update({ ...filters, ...patch });
   }
-  return <section className="library-browse stack" aria-label="浏览动作库">
+  return <section className="library-browse stack" aria-label="浏览动作库" hidden={hidden}>
     <div className="library-tools">
       <div className="library-search">
         <Search aria-hidden="true" />
         <input type="search" aria-label="搜索动作" placeholder="搜索动作名称或别名…" value={filters.query} onChange={e => filter({ query: e.target.value })} />
       </div>
-      <ImportExercise token={token} imported={select} />
+      <ImportExercise token={token} imported={imported} />
     </div>
     <div className="library-toolbar" role="group" aria-label="筛选动作">
       <span className="library-toolbar-title"><SlidersHorizontal />筛选</span>
@@ -138,7 +150,11 @@ function Browse({ token, select, filters, update }: {
     </div>
     {error && <p role="alert">{error}</p>}
     {!cards.length && !busy && !error && <p className="library-empty">未找到匹配动作，请调整搜索条件。</p>}
-    <div className="library-grid">{cards.map(card => <button className="library-card" key={card.exerciseRef} onClick={() => select(card.exerciseRef)}>
+    <div className="library-grid">{cards.map(card => <button className="library-card" key={card.exerciseRef} onClick={event => {
+      const button = event.currentTarget;
+      origin.current = { card: button, top: button.getBoundingClientRect().top };
+      select(card.exerciseRef);
+    }}>
       <span className="library-thumb"><Picture image={card.thumbnail} alt={card.name} thumbnail /></span>
       <strong>{card.name}</strong><span className="muted">{card.primaryAreas.join('、')} · {card.position}</span>
     </button>)}</div>
@@ -149,6 +165,7 @@ function Browse({ token, select, filters, update }: {
 
 export function Library({ token, choose }: { token: string; choose: (card: ExerciseCard) => void }) {
   const [filters, update] = useState<ExerciseSearch>({ rootToken: token, query: '', area: null, cursor: null, limit: 16 });
+  const [revision, setRevision] = useState(0);
   const [selected, select] = useState('');
   const [detail, setDetail] = useState<ExerciseDetail>();
   const summary = useRef<HTMLElement>(null);
@@ -175,13 +192,20 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
     setError('');
     setDetail(undefined);
     select(ref);
-    document.querySelector('main')?.scrollTo(0, 0);
-    window.scrollTo(0, 0);
+    if (ref) {
+      document.querySelector('main')?.scrollTo(0, 0);
+      window.scrollTo(0, 0);
+    }
   }
 
-  if (!selected) return <Browse token={token} filters={filters} update={update} select={open} />;
-  return <div className="stack libraryDetail">
-    <div><button className="library-back" onClick={() => open('')}><ArrowLeft />返回动作库</button></div>
+  function libraryChanged(ref: string) {
+    // A mutation invalidates both the loaded cards and their pagination cursor.
+    setRevision(value => value + 1);
+    open(ref);
+  }
+
+  const detailView = selected && <div className="stack libraryDetail">
+    <div><button className="library-back" autoFocus onClick={() => open('')}><ArrowLeft />返回动作库</button></div>
     {error && <p role="alert">{error}</p>}
     {!detail && !error && <p role="status">正在读取动作指导…</p>}
     {detail && <>
@@ -197,8 +221,13 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
         </div>
         <button className="primary exerciseSummary-action" disabled={!detail.eligible} onClick={() => choose(detail)}>用于计划</button>
       </header>
-      {detail.origin === 'custom' && <CustomActions token={token} detail={detail} done={open} />}
+      {detail.origin === 'custom' && <CustomActions token={token} detail={detail} done={libraryChanged} />}
       <Guidance detail={detail} showName={false} />
     </>}
   </div>;
+  return <>
+    <Browse key={revision} token={token} hidden={!!selected} filters={filters} update={update}
+      select={open} imported={libraryChanged} />
+    {detailView}
+  </>;
 }
