@@ -17,6 +17,13 @@
 
 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 为当前桌面正式版，沿用前序正式版 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 建立的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
+### 0.9.6 Windows x64 构建记录
+
+- 源码 `07049c19d432378901dd218c952ea70e29d74342`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
+- 本地文件 `TrainingFeedback Desktop_0.9.6_x64-setup.exe`，378734550 字节，未签名。SHA-256：`8f8416f81bd943b3818a5e6d3c244788dbea6b4315c85bc805087cba9d087169`。
+- TypeScript、Vite、Rust check/release 编译、文档链接与身份核对和 NSIS 打包通过。应用自动测试、人工测试均为 0 项；未安装或启动此构建，未进行 GUI 视觉验收、独立安装验收或外部专业内容审核。
+- [GitHub Release v0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 于 2026-12-19 发布为正式版并设为 latest，标签目标为上述构建源码。Release ID `488779877`，唯一公开附件 `TrainingFeedback.Desktop_0.9.6_x64-setup.exe`，附件 ID `904422769`；公开大小与 SHA-256 和本地一致。
+
 ### 0.9.6-dev.6 Windows x64 构建记录
 
 - 源码 `4fe8ff713a34d0eacc27979fdef97e2d9819345d`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
