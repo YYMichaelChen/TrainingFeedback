@@ -4,7 +4,8 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
-| Phase 12 后 · 当前开发版 · 更新侧卧内侧抬腿对照图与宽距深蹲扭转示意图（含返修替换） | `0.9.6-dev.6` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
+| Phase 12 后 · 桌面正式版 · 16:9 物理像素窗口适配、动作库返回定位、NSIS 取消整包压缩及两张动作指导图更新 | `0.9.6` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
+| Phase 12 后 · 开发候选 · 更新侧卧内侧抬腿对照图与宽距深蹲扭转示意图（含返修替换） | `0.9.6-dev.6` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 补记 · 从动作详情返回时保留列表分页并恢复原卡片位置与焦点 | `0.9.6-dev.5` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 补记 · 按物理像素设置桌面窗口并限制在当前显示器工作区内 | `0.9.6-dev.4` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 离线安装包取消整包压缩 | `0.9.6-dev.3` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
@@ -14,7 +15,7 @@
 
 `0.9.0-dev.2` 至 `0.9.5-dev.3` 均为重构开发候选，不是兼容基线；逐阶段身份由 Git 历史追溯。
 
-[0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 为桌面正式版基线，仅接管格式 1、schema 3 的桌面根，不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
+[0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 为当前桌面正式版，沿用前序正式版 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 建立的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
 ### 0.9.6-dev.6 Windows x64 构建记录
 

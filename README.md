@@ -1,6 +1,6 @@
 # TrainingFeedback
 
-Windows 离线训练记录应用。桌面版使用 Tauri 2、Rust 和 React。[下载桌面版 0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5)。不接管旧 Python 客户端的数据。
+Windows 离线训练记录应用。桌面版使用 Tauri 2、Rust 和 React。[下载桌面版 0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6)。不接管旧 Python 客户端的数据。
 
 在计划页打开「内置计划 / 导入 / 导出计划文件」，可预览臀腹或臀腿普拉提计划。确认后保存为草稿，不会自动启用。
 
