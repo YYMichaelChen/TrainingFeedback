@@ -16,6 +16,13 @@
 
 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 为桌面正式版基线，仅接管格式 1、schema 3 的桌面根，不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
+### 0.9.6-dev.6 Windows x64 构建记录
+
+- 源码 `4fe8ff713a34d0eacc27979fdef97e2d9819345d`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
+- 本地文件 `TrainingFeedback Desktop_0.9.6-dev.6_x64-setup.exe`，378735086 字节，未签名。SHA-256：`cf1fc61b3669549603fe377858c3b733578f5964f2f2fbc3859be40a9af955cf`。
+- TypeScript、Vite、Rust fmt/check/release 编译、文档链接与身份核对、内置图文哈希校验和 NSIS 打包通过。应用自动测试、人工测试均为 0 项；未安装或启动候选，未进行 GUI 视觉验收，不认证客户端行为、安装验收或公开兼容。
+- [GitHub Release v0.9.6-dev.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6-dev.6) 于 2026-12-19 发布为预发布，标签目标为上述构建源码，不设为 latest。Release ID `488761839`，唯一公开附件 `TrainingFeedback.Desktop_0.9.6-dev.6_x64-setup.exe`，附件 ID `904361945`；公开大小与 SHA-256 和本地一致，0.9.5 保持 latest。
+
 ### 0.9.6-dev.2 Windows x64 构建记录
 
 - 源码 `6ddbeb711de30f31b33f8ce803e1a3f6b8ff77c0`，使用[打包脚本](../packaging/build.ps1)和 `-Installer` 构建 NSIS，包含 WebView2 离线安装程序。
