@@ -4358,7 +4358,7 @@
     {
       "id": "training-feedback.pilates.inner-thigh.zh-CN",
       "version": 1,
-      "sha256": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
+      "sha256": "0a5deea0561ea0fad60c42575e91c1939d47778768fdac3bde58ee5812f3ebe0",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4426,7 +4426,7 @@
               "caption": "侧卧内侧抬腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "1fdb1077bb1593f56e8d34f955073658a1137f54c7691b8743be13f4faab5070"
+              "sha256": "1c8bc497c2c7640cafff3d1e01ead0214b751d0192e4cf7c5d128efab0683f73"
             }
           ]
         }
@@ -4517,7 +4517,7 @@
     {
       "id": "training-feedback.pilates.wide-squat-twist.zh-CN",
       "version": 1,
-      "sha256": "0466da14393fa30a7605089551e9e037bbaa73d35123a0b27e51b17b3ab0605f",
+      "sha256": "224eb91ac3d7ebe084c59ed826980a6aca18b21eb980b99fefa471c9df6d5839",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4588,7 +4588,7 @@
               "caption": "宽距深蹲扭转动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "ff5b0d442d56eca6b34c67a5172978ea377a548d7e80597df470d9c7d5e1f9ad"
+              "sha256": "4901c4abae7736c2577028191eb47cc099fa9836b8a1650d6b14b943905eb7f2"
             }
           ]
         }
