@@ -5,8 +5,8 @@ import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, 
 import { Button } from './Button';
 import { Maintenance } from './Maintenance';
 import { isTauri } from '@tauri-apps/api/core';
-import { getCurrentWindow } from '@tauri-apps/api/window';
-import { LogicalSize } from '@tauri-apps/api/dpi';
+import { currentMonitor, getCurrentWindow, type Monitor } from '@tauri-apps/api/window';
+import { PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi';
 import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
@@ -33,10 +33,71 @@ const windowSizes: Record<WindowSize, WindowSizeOption> = {
   '720p': { label: '720P', width: 1280, height: 720 },
 };
 
-async function resizeWindow(size: WindowSize) {
-  if (!isTauri()) return;
-  const { width, height } = windowSizes[size];
-  await getCurrentWindow().setSize(new LogicalSize(width, height));
+const defaultPrefs: Preferences = { theme: 'system', scalePercent: null, windowSize: '2k' };
+
+function windowBounds(target: WindowSizeOption, area: Monitor['workArea'], inner: PhysicalSize, outer: PhysicalSize) {
+  // All measurements are physical pixels. Reserve the actual non-client frame at this DPI.
+  const frameWidth = outer.width - inner.width;
+  const frameHeight = outer.height - inner.height;
+  const availableWidth = area.size.width - frameWidth;
+  const availableHeight = area.size.height - frameHeight;
+  const units = Math.floor(Math.min(target.width / 16, availableWidth / 16, availableHeight / 9));
+  if (units < 1) return null;
+  const width = units * 16, height = units * 9;
+  const x = area.position.x + Math.floor((availableWidth - width) / 2);
+  const y = area.position.y + Math.floor((availableHeight - height) / 2);
+  return { width, height, x, y };
+}
+
+function useWindowSize(size: WindowSize | undefined) {
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!isTauri() || !size) return;
+    const win = getCurrentWindow();
+    const target = windowSizes[size];
+    let disposed = false;
+    let timer: number | undefined;
+    let lastMonitor: Monitor | undefined;
+    function reportError() {
+      if (!disposed) setError('无法调整窗口大小，请在设置中重新选择窗口大小。');
+    }
+    async function fit() {
+      if (disposed || await win.isMinimized()) return;
+      const monitor = await currentMonitor();
+      if (disposed) return;
+      if (!monitor) return reportError();
+      const { position, size } = monitor.workArea;
+      const previous = lastMonitor?.workArea;
+      // A normal drag within the same workspace must not snap the window back to center.
+      if (previous && lastMonitor?.scaleFactor === monitor.scaleFactor &&
+          previous.position.x === position.x && previous.position.y === position.y &&
+          previous.size.width === size.width && previous.size.height === size.height) return;
+      const [inner, outer] = await Promise.all([win.innerSize(), win.outerSize()]);
+      if (disposed) return;
+      const bounds = windowBounds(target, monitor.workArea, inner, outer);
+      if (!bounds) return reportError();
+      const { width, height, x, y } = bounds;
+      if (inner.width !== width || inner.height !== height) await win.setSize(new PhysicalSize(width, height));
+      if (disposed) return;
+      await win.setPosition(new PhysicalPosition(x, y));
+      lastMonitor = monitor;
+      if (!disposed) setError('');
+    }
+    // Wait for Windows to finish moving the frame and applying its new DPI.
+    function schedule() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void fit().catch(reportError), 150);
+    }
+    const listeners = [win.onScaleChanged(schedule), win.onMoved(schedule), win.onResized(schedule)];
+    for (const listener of listeners) void listener.catch(reportError);
+    void fit().catch(reportError);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      for (const listener of listeners) void listener.then(stop => stop(), () => undefined);
+    };
+  }, [size]);
+  return error;
 }
 
 const pageDescriptions: Record<Page, string> = {
@@ -64,14 +125,16 @@ function App() {
   const [version, setVersion] = useState('');
   const [busy, setBusy] = useState(true);
   const [notice, setNotice] = useState('');
-  const [prefs, setPrefs] = useState<Preferences>({ theme: 'system', scalePercent: null, windowSize: '2k' });
+  const [savedPrefs, setPrefs] = useState<Preferences | null>(null);
+  const prefs = savedPrefs ?? defaultPrefs;
+  const windowError = useWindowSize(savedPrefs?.windowSize);
   const token = root.state === 'ready' ? root.rootToken : null;
   useEffect(() => {
     Promise.allSettled([
       getAppInfo().then(info => setVersion(info.appVersion)),
-      getRootState().then(setRoot), call('get_preferences', {}).then(async saved => {
-        setPrefs(saved);
-        await resizeWindow(saved.windowSize);
+      getRootState().then(setRoot), call('get_preferences', {}).then(setPrefs, error => {
+        setPrefs(defaultPrefs);
+        throw error;
       }),
     ]).then(results => {
       setNotice(results.flatMap(r => r.status === 'rejected' ? [message(r.reason)] : []).filter((v,i,a) => a.indexOf(v) === i).join(' '));
@@ -118,11 +181,9 @@ function App() {
     });
   }
   function save(next: Preferences) {
-    const sizeChanged = next.windowSize !== prefs.windowSize;
     void update(async () => {
       await call('save_preferences', next);
       setPrefs(next);
-      if (sizeChanged) await resizeWindow(next.windowSize);
     });
   }
   const directory = <section className="panel stack directory-panel">
@@ -145,6 +206,7 @@ function App() {
     <main key={token} ref={main} className="app-main stack">
       {!focused && <header className="page-header"><h1>{page}</h1><p className="page-description">{pageDescriptions[page]}</p></header>}
       {notice && <p role="alert">{notice}</p>}
+      {windowError && <p role="alert">{windowError}</p>}
       {(!token || page === '设置') && directory}
       {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus}
         history={active => active ? null : <History token={token} exporter={ids => <Evidence token={token} ids={ids} />} />} />}
@@ -163,8 +225,7 @@ function App() {
           <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 外观，或选择固定配色</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
             <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option><option value="keqing">深色 · 刻晴</option>
           </select></label>
-          <label className="setting-row"><span><strong>窗口大小</strong><small>固定 16:9，默认 2560 × 1440；选择后立即应用，禁用边框缩放和最大化</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
-
+          <label className="setting-row"><span><strong>窗口大小</strong><small>按实际像素设置，默认 2560 × 1440。屏幕放不下时按 16:9 等比缩小，保留所选档位。</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
             {(Object.entries(windowSizes) as [WindowSize, WindowSizeOption][]).map(([value, size]) =>
               <option key={value} value={value}>{size.label} · {size.width} × {size.height}</option>)}
           </select></label>

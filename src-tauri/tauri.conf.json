@@ -12,9 +12,10 @@
       {
         "label": "main",
         "title": "训练反馈",
-        "width": 2560,
-        "height": 1440,
-
+        "width": 960,
+        "height": 540,
+        "preventOverflow": true,
+        "center": true,
         "resizable": false,
         "maximizable": false
       }

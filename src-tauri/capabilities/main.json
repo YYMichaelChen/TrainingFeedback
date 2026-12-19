@@ -6,6 +6,11 @@
     "core:event:allow-listen",
     "core:event:allow-unlisten",
     "core:window:allow-destroy",
+    "core:window:allow-current-monitor",
+    "core:window:allow-inner-size",
+    "core:window:allow-outer-size",
+    "core:window:allow-is-minimized",
+    "core:window:allow-set-position",
     "core:window:allow-set-size"
   ]
 }
