@@ -2835,7 +2835,7 @@
     {
       "id": "training-feedback.main.glute-bridge-single-leg-kick.zh-CN",
       "version": 2,
-      "sha256": "14ee08615e26bd8571b080c8ebb15371acbf5a060719e0a85c09e3e5d4efe720",
+      "sha256": "3ab9b663fa1da7cfb6f45958bfc6a0320ba7fd42aad966d8835adcca5cd2cd9a",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2938,7 +2938,7 @@
               "caption": "臀桥单侧踢腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "f5349f69c963f055bb385bc667564b52852f205cce333e4eba53dae3b7dccd07"
+              "sha256": "7fa5f731c76aad67e4a32dd9e881f72a5eac08de606d1de275252758a5be2458"
             }
           ]
         }
