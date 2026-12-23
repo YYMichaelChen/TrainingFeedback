@@ -6,15 +6,15 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 | 普拉提主训练序号 |
-| --- | --- | --- | --- | --- | --- |
-| A01 | [臀桥](#a01) | 01 | 三幅竖排 | `01-glute-bridge.png` | — |
-| A02 | [静态臀桥](#a02) | 07 | 三幅竖排 | `07-isometric-glute-bridge.png` | — |
-| A03 | [蝴蝶臀桥](#a03) | 05 | 三幅竖排 | `05-frog-bridge.png` | — |
-| A04 | [臀桥腿开合](#a04) | 26 | 三幅竖排 | `26-glute-bridge-leg-open-close.png` | — |
-| A05 | [臀桥单侧踢腿](#a05) | 27 | 三幅竖排 | `27-glute-bridge-single-leg-kick.png` | — |
-| A06 | [单腿臀桥](#a06) | 28 | 三幅竖排 | `28-single-leg-glute-bridge.png` | — |
-| A07 | [臀桥卷腹](#a07) | 普拉提 01 | 三幅竖排 | `pilates-glute-bridge-crunch.png` | 臀腹 · 主训练 1 |
+| 创作号 | 动作 | 排列 | 内置图 | 普拉提主训练位置 |
+| --- | --- | --- | --- | --- |
+| A01 | [臀桥](#a01) | 三幅竖排 | [查看](../images/01-glute-bridge.png) | — |
+| A02 | [静态臀桥](#a02) | 三幅竖排 | [查看](../images/07-isometric-glute-bridge.png) | — |
+| A03 | [蝴蝶臀桥](#a03) | 三幅竖排 | [查看](../images/05-frog-bridge.png) | — |
+| A04 | [臀桥腿开合](#a04) | 三幅竖排 | [查看](../images/26-glute-bridge-leg-open-close.png) | — |
+| A05 | [臀桥单侧踢腿](#a05) | 三幅竖排 | [查看](../images/27-glute-bridge-single-leg-kick.png) | — |
+| A06 | [单腿臀桥](#a06) | 三幅竖排 | [查看](../images/28-single-leg-glute-bridge.png) | — |
+| A07 | [臀桥卷腹](#a07) | 三幅竖排 | [查看](../images/pilates-glute-bridge-crunch.png) | 臀腹 · 主训练 1 |
 
 <a id="a01"></a>
 ## A01 臀桥

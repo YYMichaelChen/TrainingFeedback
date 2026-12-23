@@ -6,12 +6,12 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 |
-| --- | --- | --- | --- | --- |
-| K01 | [仰卧单膝抱胸](#k01) | 16 | 三幅竖排 | `16-supine-single-knee-to-chest.png` |
-| K02 | [跪姿双臂前伸拉伸](#k02) | 20 | 三幅竖排 | `20-kneeling-arms-forward-stretch.png` |
-| K03 | [站立体前屈（深度折叠）](#k03) | 14 | 三幅横排 | `14-standing-forward-fold.png` |
-| K04 | [扶墙小腿拉伸](#k04) | 15 | 三幅横排 | `15-wall-calf-stretch.png` |
+| 创作号 | 动作 | 排列 | 内置图 |
+| --- | --- | --- | --- |
+| K01 | [仰卧单膝抱胸](#k01) | 三幅竖排 | [查看](../images/16-supine-single-knee-to-chest.png) |
+| K02 | [跪姿双臂前伸拉伸](#k02) | 三幅竖排 | [查看](../images/20-kneeling-arms-forward-stretch.png) |
+| K03 | [站立体前屈](#k03) | 三幅横排 | [查看](../images/14-standing-forward-fold.png) |
+| K04 | [扶墙小腿拉伸](#k04) | 三幅横排 | [查看](../images/15-wall-calf-stretch.png) |
 
 <a id="k01"></a>
 ## K01 仰卧单膝抱胸

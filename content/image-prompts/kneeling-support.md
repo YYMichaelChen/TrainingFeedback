@@ -6,13 +6,13 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 | 普拉提主训练序号 |
-| --- | --- | --- | --- | --- | --- |
-| G01 | [跪姿臀冲](#g01) | 06 | 三幅横排 | `06-kneeling-hip-thrust.png` | — |
-| G02 | [小幅猫牛式](#g02) | 09 | 三幅竖排 | `09-small-cat-cow.png` | — |
-| G03 | [鸟狗式](#g03) | 18 | 三幅竖排 | `18-bird-dog.png` | — |
-| G04 | [跪姿冲肩](#g04) | 19 | 三幅竖排 | `19-kneeling-rock-back-push-up.png` | — |
-| G05 | [熊式收膝卷腹＋后踢](#g05) | 普拉提 02 | 三幅竖排 | `pilates-bear-crunch-kickback.png` | 臀腹 · 主训练 7 |
+| 创作号 | 动作 | 排列 | 内置图 | 普拉提主训练位置 |
+| --- | --- | --- | --- | --- |
+| G01 | [跪姿臀冲](#g01) | 三幅横排 | [查看](../images/06-kneeling-hip-thrust.png) | — |
+| G02 | [小幅猫牛式](#g02) | 三幅竖排 | [查看](../images/09-small-cat-cow.png) | — |
+| G03 | [鸟狗式](#g03) | 三幅竖排 | [查看](../images/18-bird-dog.png) | — |
+| G04 | [跪姿冲肩](#g04) | 三幅竖排 | [查看](../images/19-kneeling-rock-back-push-up.png) | — |
+| G05 | [熊式收膝卷腹＋后踢](#g05) | 三幅竖排 | [查看](../images/pilates-bear-crunch-kickback.png) | 臀腹 · 主训练 7 |
 
 <a id="g01"></a>
 ## G01 跪姿臀冲

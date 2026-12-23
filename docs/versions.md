@@ -4,7 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
-| Phase 12 后 · 开发版 · 更新 07 静态臀桥指导图，示意保持髋高及双臂举落 | `0.9.7-dev.1` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
+| Phase 12 后 · 开发版 · 更新 A02 静态臀桥指导图，示意保持髋高及双臂举落 | `0.9.7-dev.1` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 桌面正式版 · 16:9 物理像素窗口适配、动作库返回定位、NSIS 取消整包压缩及两张动作指导图更新 | `0.9.6` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发候选 · 更新侧卧内侧抬腿对照图与宽距深蹲扭转示意图（含返修替换） | `0.9.6-dev.6` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 补记 · 从动作详情返回时保留列表分页并恢复原卡片位置与焦点 | `0.9.6-dev.5` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |

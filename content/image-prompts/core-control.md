@@ -6,13 +6,13 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 | 普拉提主训练序号 |
-| --- | --- | --- | --- | --- | --- |
-| F01 | [仰卧360°膈肌呼吸](#f01) | 08 | 两幅竖排 | `08-supine-360-breathing.png` | — |
-| F02 | [死虫式](#f02) | 04 | 三幅竖排 | `04-dead-bug.png` | — |
-| F03 | [仰卧直腿开合](#f03) | 21 | 三幅竖排 | `21-supine-straight-leg-open-close.png` | — |
-| F04 | [祈祷式卷腹](#f04) | 普拉提 04 | 三幅竖排 | `pilates-prayer-crunch.png` | 臀腹 · 主训练 9 |
-| F05 | [低船式拍臂](#f05) | 普拉提 03 | 三幅竖排 | `pilates-low-boat-arm-pulses.png` | 臀腹 · 主训练 8 |
+| 创作号 | 动作 | 排列 | 内置图 | 普拉提主训练位置 |
+| --- | --- | --- | --- | --- |
+| F01 | [仰卧360°膈肌呼吸](#f01) | 两幅竖排 | [查看](../images/08-supine-360-breathing.png) | — |
+| F02 | [死虫式](#f02) | 三幅竖排 | [查看](../images/04-dead-bug.png) | — |
+| F03 | [仰卧直腿开合](#f03) | 三幅竖排 | [查看](../images/21-supine-straight-leg-open-close.png) | — |
+| F04 | [祈祷式卷腹](#f04) | 三幅竖排 | [查看](../images/pilates-prayer-crunch.png) | 臀腹 · 主训练 9 |
+| F05 | [低船式拍臂](#f05) | 三幅竖排 | [查看](../images/pilates-low-boat-arm-pulses.png) | 臀腹 · 主训练 8 |
 
 <a id="f01"></a>
 ## F01 仰卧360°膈肌呼吸

@@ -6,12 +6,12 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 |
-| --- | --- | --- | --- | --- |
-| B01 | [卷腹伸腿](#b01) | 22 | 三幅横排 | `22-seated-supported-leg-extension.png` |
-| B02 | [卷腹踩单车](#b02) | 23 | 三幅横排 | `23-seated-supported-bicycle.png` |
-| B03 | [卷腹并腿左右伸](#b03) | 24 | 三幅横排 | `24-seated-supported-lateral-extension.png` |
-| B04 | [卷腹并腿分腿交替伸](#b04) | 25 | 三幅横排 | `25-seated-supported-combination-extension.png` |
+| 创作号 | 动作 | 排列 | 内置图 |
+| --- | --- | --- | --- |
+| B01 | [卷腹伸腿](#b01) | 三幅横排 | [查看](../images/22-seated-supported-leg-extension.png) |
+| B02 | [卷腹踩单车](#b02) | 三幅横排 | [查看](../images/23-seated-supported-bicycle.png) |
+| B03 | [卷腹并腿左右伸](#b03) | 三幅横排 | [查看](../images/24-seated-supported-lateral-extension.png) |
+| B04 | [卷腹并腿分腿交替伸](#b04) | 三幅横排 | [查看](../images/25-seated-supported-combination-extension.png) |
 
 <a id="b01"></a>
 ## B01 卷腹伸腿

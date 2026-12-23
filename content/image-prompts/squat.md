@@ -6,15 +6,15 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 | 普拉提主训练序号 |
-| --- | --- | --- | --- | --- | --- |
-| H01 | [椅子深蹲](#h01) | 03 | 三幅横排 | `03-chair-squat.png` | — |
-| H02 | [徒手深蹲](#h02) | 普拉提 A | 三幅横排 | `pilates-bodyweight-squat.png` | 臀腿 · 主训练 12、15 |
-| H03 | [深蹲保持](#h03) | 普拉提 B | 两幅横排 | `pilates-squat-hold.png` | 臀腿 · 主训练 13 |
-| H04 | [深蹲小幅脉冲](#h04) | 普拉提 C | 三幅横排 | `pilates-squat-pulse.png` | 臀腿 · 主训练 14 |
-| H05 | [深蹲保持＋外展](#h05) | 普拉提 13 | 三幅横排 | `pilates-squat-hold-abduction.png` | 臀腿 · 主训练 16 |
-| H06 | [相扑深蹲提踵](#h06) | 普拉提 09 | 三幅横排 | `pilates-sumo-squat-calf-raise.png` | 臀腿 · 主训练 8 |
-| H07 | [宽距深蹲扭转](#h07) | 普拉提 10 | 三幅横排 | `pilates-wide-squat-twist.png` | 臀腿 · 主训练 9 |
+| 创作号 | 动作 | 排列 | 内置图 | 普拉提主训练位置 |
+| --- | --- | --- | --- | --- |
+| H01 | [椅子深蹲](#h01) | 三幅横排 | [查看](../images/03-chair-squat.png) | — |
+| H02 | [徒手深蹲](#h02) | 三幅横排 | [查看](../images/pilates-bodyweight-squat.png) | 臀腿 · 主训练 12、15 |
+| H03 | [深蹲保持](#h03) | 两幅横排 | [查看](../images/pilates-squat-hold.png) | 臀腿 · 主训练 13 |
+| H04 | [深蹲小幅脉冲](#h04) | 三幅横排 | [查看](../images/pilates-squat-pulse.png) | 臀腿 · 主训练 14 |
+| H05 | [深蹲保持＋外展](#h05) | 三幅横排 | [查看](../images/pilates-squat-hold-abduction.png) | 臀腿 · 主训练 16 |
+| H06 | [相扑深蹲提踵](#h06) | 三幅横排 | [查看](../images/pilates-sumo-squat-calf-raise.png) | 臀腿 · 主训练 8 |
+| H07 | [宽距深蹲扭转](#h07) | 三幅横排 | [查看](../images/pilates-wide-squat-twist.png) | 臀腿 · 主训练 9 |
 
 <a id="h01"></a>
 ## H01 椅子深蹲

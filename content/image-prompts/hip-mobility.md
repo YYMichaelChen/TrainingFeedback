@@ -6,12 +6,12 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 |
-| --- | --- | --- | --- | --- |
-| J01 | [坐姿90/90髋转换](#j01) | 10 | 三幅横排 | `10-seated-90-90-switch.png` |
-| J02 | [蝴蝶式](#j02) | 11 | 两幅横排 | `11-butterfly-stretch.png` |
-| J03 | [仰卧4字臀部拉伸](#j03) | 12 | 三幅竖排 | `12-supine-figure-four-stretch.png` |
-| J04 | [半跪髋屈肌拉伸](#j04) | 13 | 三幅横排 | `13-half-kneeling-hip-flexor-stretch.png` |
+| 创作号 | 动作 | 排列 | 内置图 |
+| --- | --- | --- | --- |
+| J01 | [坐姿90/90髋转换](#j01) | 三幅横排 | [查看](../images/10-seated-90-90-switch.png) |
+| J02 | [蝴蝶式](#j02) | 两幅横排 | [查看](../images/11-butterfly-stretch.png) |
+| J03 | [仰卧4字臀部拉伸](#j03) | 三幅竖排 | [查看](../images/12-supine-figure-four-stretch.png) |
+| J04 | [半跪髋屈肌拉伸](#j04) | 三幅横排 | [查看](../images/13-half-kneeling-hip-flexor-stretch.png) |
 
 <a id="j01"></a>
 ## J01 坐姿90/90髋转换

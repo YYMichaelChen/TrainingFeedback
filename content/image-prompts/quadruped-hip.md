@@ -6,13 +6,13 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 |
-| --- | --- | --- | --- | --- |
-| C01 | [直腿后踢](#c01) | 29 | 三幅竖排 | `29-quadruped-straight-leg-kickback.png` |
-| C02 | [驴踢](#c02) | 30 | 三幅竖排 | `30-donkey-kick.png` |
-| C03 | [驴踢脉冲](#c03) | 31 | 三幅竖排 | `31-donkey-kick-pulse.png` |
-| C04 | [斜向驴踢](#c04) | 32 | 三幅竖排 | `32-diagonal-donkey-kick.png` |
-| C05 | [消防栓](#c05) | 33 | 三幅竖排 | `33-fire-hydrant.png` |
+| 创作号 | 动作 | 排列 | 内置图 |
+| --- | --- | --- | --- |
+| C01 | [直腿后踢](#c01) | 三幅竖排 | [查看](../images/29-quadruped-straight-leg-kickback.png) |
+| C02 | [驴踢](#c02) | 三幅竖排 | [查看](../images/30-donkey-kick.png) |
+| C03 | [驴踢脉冲](#c03) | 三幅竖排 | [查看](../images/31-donkey-kick-pulse.png) |
+| C04 | [斜向驴踢](#c04) | 三幅竖排 | [查看](../images/32-diagonal-donkey-kick.png) |
+| C05 | [消防栓](#c05) | 三幅竖排 | [查看](../images/33-fire-hydrant.png) |
 
 <a id="c01"></a>
 ## C01 直腿后踢

@@ -6,11 +6,11 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 |
-| --- | --- | --- | --- | --- |
-| D01 | [俯卧直腿抬腿](#d01) | 34 | 三幅竖排 | `34-prone-straight-leg-raise.png` |
-| D02 | [俯卧屈腿抬腿](#d02) | 35 | 三幅竖排 | `35-prone-bent-knee-leg-raise.png` |
-| D03 | [俯卧双腿屈腿抬腿](#d03) | 36 | 三幅竖排 | `36-prone-double-bent-knee-leg-raise.png` |
+| 创作号 | 动作 | 排列 | 内置图 |
+| --- | --- | --- | --- |
+| D01 | [俯卧直腿抬腿](#d01) | 三幅竖排 | [查看](../images/34-prone-straight-leg-raise.png) |
+| D02 | [俯卧屈腿抬腿](#d02) | 三幅竖排 | [查看](../images/35-prone-bent-knee-leg-raise.png) |
+| D03 | [俯卧双腿屈腿抬腿](#d03) | 三幅竖排 | [查看](../images/36-prone-double-bent-knee-leg-raise.png) |
 
 <a id="d01"></a>
 ## D01 俯卧直腿抬腿

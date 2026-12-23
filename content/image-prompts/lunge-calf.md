@@ -6,11 +6,11 @@
 
 生成预览时复制整个 `text` 块。定稿时只将「成图标注：」之前的内容交给模型，后半段供[程序叠印](visual-v2-common.md#制作流程)。左右按人物自身，示范幅度不是目标。
 
-| 创作号 | 动作 | 原图号 | 排列 | 内置图文件名 | 普拉提主训练序号 |
-| --- | --- | --- | --- | --- | --- |
-| I01 | [后撤弓步＋交叉弓步](#i01) | 普拉提 11 | 三幅横排 | `pilates-reverse-lunge-curtsy-lunge.png` | 臀腿 · 主训练 10 |
-| I02 | [固定弓步前脚提踵](#i02) | 普拉提 12 | 三幅横排 | `pilates-lunge-calf-raise.png` | 臀腿 · 主训练 11 |
-| I03 | [扶墙提踵](#i03) | 17 | 三幅横排 | `17-wall-supported-calf-raise.png` | — |
+| 创作号 | 动作 | 排列 | 内置图 | 普拉提主训练位置 |
+| --- | --- | --- | --- | --- |
+| I01 | [后撤弓步＋交叉弓步](#i01) | 三幅横排 | [查看](../images/pilates-reverse-lunge-curtsy-lunge.png) | 臀腿 · 主训练 10 |
+| I02 | [固定弓步前脚提踵](#i02) | 三幅横排 | [查看](../images/pilates-lunge-calf-raise.png) | 臀腿 · 主训练 11 |
+| I03 | [扶墙提踵](#i03) | 三幅横排 | [查看](../images/17-wall-supported-calf-raise.png) | — |
 
 <a id="i01"></a>
 ## I01 后撤弓步＋交叉弓步
