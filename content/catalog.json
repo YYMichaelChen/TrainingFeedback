@@ -672,7 +672,7 @@
     {
       "id": "training-feedback.launch.static-glute-bridge.zh-CN",
       "version": 3,
-      "sha256": "61dc4679321c201fcc4dd2741b79cb469b5c867ee2addec545078475eca62dd7",
+      "sha256": "a5ca0b777f2b006a15c614699e16c5f35f3adf140c0dd38a37642989eb9a7ba5",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -771,7 +771,7 @@
               "caption": "静态臀桥动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "05882e1b638400e2ddce4a4da7f9b89a50a0fea8d0e056c3397c712de8c192ae"
+              "sha256": "702b185ea1d281fd1f8672099f6f829faa1a5b860fbacf7351dfa784800c26bb"
             }
           ]
         }
