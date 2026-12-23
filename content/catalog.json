@@ -22,7 +22,7 @@
     {
       "id": "training-feedback.launch.glute-bridge.zh-CN",
       "version": 4,
-      "sha256": "93e75191886da45e85b945047faf73c24ee4fbbacea8ed1ce46805a2d5cdb3e7",
+      "sha256": "4d5fc477289abe15a07077311b19a3f31152ec9ead2d70b1c2a42cca24d18eb7",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -123,7 +123,7 @@
               "caption": "臀桥动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "129b7bb055cbc6e87f01f1ed1518bf1bae6ebbe6325912a19bccabdd4792e976"
+              "sha256": "42779f6482fcccbc80289b7fa831623713b672e7adfdb336ca58137288bfd8cf"
             }
           ]
         }
@@ -133,7 +133,7 @@
     {
       "id": "training-feedback.launch.clamshell.zh-CN",
       "version": 3,
-      "sha256": "6c23dc273c94d62fd9f260af5efac770a52e33292a9f35db78e7265a7d562e6c",
+      "sha256": "19fa4dcf7e88d8f174d61a5dbe32281eeda4febee1d1b4d054b83dcb59393ddd",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -231,7 +231,7 @@
               "caption": "蚌式开合动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "376bf8142c8e81253bdb2d5eebeb338dfaa0932367c63e424cab6136b013f62e"
+              "sha256": "f8001c4f2da28af577c0fb9c9ec774e3cb3a434498d6949760faef87318a6435"
             }
           ]
         }
@@ -672,7 +672,7 @@
     {
       "id": "training-feedback.launch.static-glute-bridge.zh-CN",
       "version": 3,
-      "sha256": "a5ca0b777f2b006a15c614699e16c5f35f3adf140c0dd38a37642989eb9a7ba5",
+      "sha256": "61da0cfb9d01f0320501c7f6a9693ee57e3e7a044010aecd138a313f8f92e697",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -771,7 +771,7 @@
               "caption": "静态臀桥动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "702b185ea1d281fd1f8672099f6f829faa1a5b860fbacf7351dfa784800c26bb"
+              "sha256": "40ca37d17b6f3ed0beec8cc554b38f472e655ea611efcecc80c8edee1b413417"
             }
           ]
         }
