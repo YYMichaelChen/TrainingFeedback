@@ -2726,7 +2726,7 @@
     {
       "id": "training-feedback.main.glute-bridge-leg-open-close.zh-CN",
       "version": 3,
-      "sha256": "0a2b09a5ecf0a928b4cb5c550dbb5ff0a4c80adb727cbc02a0e54d5563dfdd40",
+      "sha256": "f5e7ebeac27095c19c6619617f6baeb00896301d1b653ee973ac4b6dc97b041f",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2825,7 +2825,7 @@
               "caption": "臀桥腿开合动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "69fb42977ec6a8ae931ef11a6c9e021d9de104b844eb441a107c97d79bf2e50e"
+              "sha256": "f150391ecefedf4f4c6c4a6710e0e7a55a09453688c4cba317e810fcc3caa6b0"
             }
           ]
         }
