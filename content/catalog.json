@@ -2948,7 +2948,7 @@
     {
       "id": "training-feedback.main.single-leg-glute-bridge.zh-CN",
       "version": 2,
-      "sha256": "95d5e6db61b66ff76053a66cf7a597d81fbe725ce77b705fcf21f8e9fd765934",
+      "sha256": "2de9a9ffd19c6b83e383bdf40f971bbda109974df4826b2b2798da5816ab911a",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3046,7 +3046,7 @@
               "caption": "单腿臀桥动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "13bb776a05adcabfe98f11c2eea809d280abdcc4d312e424ffcfc017a78e0abe"
+              "sha256": "bc490e6a1435d5be709adbe1112d78f2dd1c8323c62c43b9b56986231676ecc5"
             }
           ]
         }
