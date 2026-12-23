@@ -24,6 +24,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 
 - [A01 臀桥样图](../image-samples/A01-glute-bridge-visual-v2.2.png)是统一排版和臀部升降轨迹的基准：抬髋箭头从上一幅的低位沿右凸弧线指向抬起后的臀部，回落箭头沿原路返回，两端均避开手腕。
 - [A02 静态臀桥样图](../image-samples/A02-isometric-glute-bridge-visual-v2.14.png)是人物、服装和画风参考，也可对照等高保持、掌心方向和举臂弧线。不要把静态臀桥的髋高要求套到 A01 的抬落过程。
+- [A04 臀桥腿开合样图](../image-samples/A04-glute-bridge-leg-open-close-visual-v2.png)与[无字底图](../image-samples/A04-glute-bridge-leg-open-close-visual-v2-base.png)：从足端核对双膝开合，三幅均保持脚跟原位与髋高。
 - [E01 蚌式开合样图](../image-samples/E01-clamshell-visual-v2.5.png)用来对照开膝时的脚位：双脚跟全程贴合，前掌自然微分，引线指向两脚跟的接触处。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
