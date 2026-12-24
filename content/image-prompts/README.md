@@ -28,7 +28,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [A05 臀桥单侧踢腿定稿](../images/27-glute-bridge-single-leg-kick.png)与[无字底图](../image-samples/A05-glute-bridge-single-leg-kick-visual-v2-base.png)：对照左脚全掌支撑、髋高不变，右腿沿原路径伸收。
 - [A06 单腿臀桥定稿](../images/28-single-leg-glute-bridge.png)与[无字底图](../image-samples/A06-single-leg-glute-bridge-visual-v2.2-base.png)：对照左脚踩稳、右腿持续悬空、髋部抬起后沿原弧回落。
 - [A07 臀桥卷腹定稿](../images/pilates-glute-bridge-crunch.png)与[无字底图](../image-samples/A07-glute-bridge-crunch-visual-v2-base.png)：抬臀时头肩贴垫，落髋后再卷起肩胛，肩背沿原弧放回。
-- [B01 卷腹伸腿定稿](../images/22-seated-supported-leg-extension.png)与[无字底图](../image-samples/B01-seated-supported-leg-extension-visual-v2-base.png)：对齐双手与臀部，双脚并拢悬空，按脚踝位置标出前伸和收回的轨迹。
+- [B01 卷腹伸腿竖排定稿](../images/22-seated-supported-leg-extension.png)与[无字底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.1-base.png)：三行的双手与臀部上下对齐，双脚并拢悬空，按脚踝位置标出前伸和收回的轨迹。
 - [E01 蚌式开合样图](../image-samples/E01-clamshell-visual-v2.5.png)用来对照开膝时的脚位：双脚跟全程贴合，前掌自然微分，引线指向两脚跟的接触处。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
