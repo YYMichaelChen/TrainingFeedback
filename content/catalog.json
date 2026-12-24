@@ -3953,7 +3953,7 @@
     {
       "id": "training-feedback.pilates.glute-bridge-crunch.zh-CN",
       "version": 1,
-      "sha256": "efff568a1a6a457b4c45ae300e99f42dc3b81a74f1dfc9e8e646c4d3c70fd192",
+      "sha256": "018bce67877ad02bd93ffbd9f5f80f3ec9d23c5860c37dc1d3e1e82eeeac1b1b",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4026,7 +4026,7 @@
               "caption": "臀桥卷腹动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "a8a19f67bc871d85378c2c5766181941ef03f94986b2ae1f5b6367e69db6eb17"
+              "sha256": "0936ecc90bc1f7e214bd52d0b8c2c9a41096066b4c5225631a6bca793d4c781d"
             }
           ]
         }
