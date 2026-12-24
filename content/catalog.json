@@ -3398,7 +3398,7 @@
     {
       "id": "training-feedback.main.diagonal-donkey-kick.zh-CN",
       "version": 2,
-      "sha256": "36ad596cc0d5f36ed11d723f743dc20814588209539acbc269feb32284e2c67f",
+      "sha256": "da784ad9239d936926332f3a7a0ed3181174a6cadbee80789b5e9ce6a996a8d9",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3502,7 +3502,7 @@
               "caption": "斜向驴踢动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "27ed9beac79e94b913eeef86b499f146999af6e6ec8de5d51bac506c3b92ace0"
+              "sha256": "f6707fc1cc08e9a533a074608a6ec658d004944a45b4e48fea876d399304a42d"
             }
           ]
         }
