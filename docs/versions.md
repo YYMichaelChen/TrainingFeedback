@@ -4,6 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 后 · 开发版 · 重制 B04 卷腹并腿分腿交替伸示意图，展示并腿前伸和分腿伸出后各自屈膝回中 | `0.9.7-dev.16` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 重制 B03 卷腹并腿左右伸示意图，标明从中间开始、屈膝回中再换向 | `0.9.7-dev.15` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 重制 B02 卷腹踩单车示意图，三幅竖排展示双腿交替伸收 | `0.9.7-dev.14` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · B01 卷腹伸腿改为三幅竖排，方便对照上身位置和双腿伸收轨迹 | `0.9.7-dev.13` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |

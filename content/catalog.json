@@ -2614,7 +2614,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension-combination.zh-CN",
       "version": 3,
-      "sha256": "5d48b47c22193105d4c73d70e8b59fc5349e7f7e1e1a686b9666d27485a9c719",
+      "sha256": "83b0139aa2c2981a7f0c7bb03f2dae53c6afe2fa1ce24b670e7f3863413f0dce",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2716,7 +2716,7 @@
               "caption": "卷腹并腿分腿交替伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "a323a38e75ae1389d452931b1c395c85049e6cda774a5ca54360e3451b64c2e1"
+              "sha256": "95cff6507fa6ed0e00fa8604eeda15fd0d54d0f51cef463b404ce698544ab7b7"
             }
           ]
         }
