@@ -3056,7 +3056,7 @@
     {
       "id": "training-feedback.main.quadruped-straight-leg-kickback.zh-CN",
       "version": 4,
-      "sha256": "5b47853278807183bda8491cc1ef70db695d8ec1f6051938013e4d43658986c3",
+      "sha256": "ece4d19a7ffd48e3c334ebe034d2c4ee6715fd9e1bdfd81ced72093da94d98f1",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3160,7 +3160,7 @@
               "caption": "直腿后踢动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "863d8d5f0d9001ae893cda58fbf17d35c8daa34d262fde4044017be977ad7159"
+              "sha256": "c50a67280b217b41089b4864f7a74ba47f6b60afcfaaf594aecb93fd649d9b38"
             }
           ]
         }
