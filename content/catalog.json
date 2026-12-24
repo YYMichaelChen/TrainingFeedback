@@ -2507,7 +2507,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension-lateral.zh-CN",
       "version": 3,
-      "sha256": "e397bca8c3e2b77331e3270de00013244783087de526a6d59930063424846aff",
+      "sha256": "d6e9da9d6f41a06291e8cecfb70ca402c83e5d01bab593d97110e8781fa2844f",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2604,7 +2604,7 @@
               "caption": "卷腹并腿左右伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "9fc4dd651b1706b83338c65e3c7f4c8f9623d30368d522e50f9214012ff60aaf"
+              "sha256": "39b98a08dc9850d217c07aea3ac34e43d0aaff4f80544a54fde369dac2a3afb6"
             }
           ]
         }

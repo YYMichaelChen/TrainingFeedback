@@ -30,6 +30,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [A07 臀桥卷腹定稿](../images/pilates-glute-bridge-crunch.png)与[无字底图](../image-samples/A07-glute-bridge-crunch-visual-v2-base.png)：抬臀时头肩贴垫，落髋后再卷起肩胛，肩背沿原弧放回。
 - [B01 卷腹伸腿竖排定稿](../images/22-seated-supported-leg-extension.png)与[无字底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.1-base.png)：三行的双手与臀部上下对齐，双脚并拢悬空，按脚踝位置标出前伸和收回的轨迹。
 - [B02 卷腹踩单车竖排定稿](../images/23-seated-supported-bicycle.png)与[无字底图](../image-samples/B02-seated-supported-bicycle-visual-v2-base.png)：近侧右腿先伸出，第三行同时标出右腿收回和远侧左腿伸出，双手持续支撑。
+- [B03 卷腹并腿左右伸定稿](../images/24-seated-supported-lateral-extension.png)与[无字底图](../image-samples/B03-seated-supported-lateral-extension-visual-v2-base.png)：从中幅屈膝位开始，两端按人物自身左右示范并腿斜伸，先回中再换向。
 - [E01 蚌式开合样图](../image-samples/E01-clamshell-visual-v2.5.png)用来对照开膝时的脚位：双脚跟全程贴合，前掌自然微分，引线指向两脚跟的接触处。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
