@@ -2400,7 +2400,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension-bicycle.zh-CN",
       "version": 3,
-      "sha256": "8c7e0abcfededf8e837ca233aa31608cd1a970ee490e07a5dbcdb40b730847d4",
+      "sha256": "a7495c1ec97552262da1a6b777e25f949aab96967a0c3baaf741756453c77ce3",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2497,7 +2497,7 @@
               "caption": "卷腹踩单车动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "8111020f103146dab960506d92e5d9c400fee31ad3b3234e4befd5cc2f9fc6f4"
+              "sha256": "96885b5fdc4ea2e3182effd3b9aa978a290bf76d03e4938dd25e9238979f3849"
             }
           ]
         }
