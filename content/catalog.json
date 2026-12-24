@@ -3284,7 +3284,7 @@
     {
       "id": "training-feedback.main.donkey-kick-pulse.zh-CN",
       "version": 3,
-      "sha256": "5fe4ef721d9e5b544627f33501a732f1e8331610719dfca80930e3ea69b5eb84",
+      "sha256": "9c2840e4c381fd23da1db7aa394e0e4770da8fed290ea27a393cd090f27b195b",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3388,7 +3388,7 @@
               "caption": "驴踢脉冲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "58d1f2a8de60dfa66718a041dba4544a5c5136753fbf44ec2395dd34542c789f"
+              "sha256": "29acb06779efabafcb1514e0242e0d55c87b2ba449f18cd07b51c6ed63c7bc90"
             }
           ]
         }

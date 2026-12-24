@@ -34,6 +34,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [B04 卷腹并腿分腿交替伸定稿](../images/25-seated-supported-combination-extension.png)与[无字底图](../image-samples/B04-seated-supported-combination-extension-visual-v2-base.png)：从中幅开始，先并腿前伸再屈膝回中，再分腿伸出并屈膝回中，完成两段才算一次。
 - [C01 直腿后踢定稿](../images/29-quadruped-straight-leg-kickback.png)与[无字底图](../image-samples/C01-quadruped-straight-leg-kickback-visual-v2-base.png)：双手、左膝和左脚趾保持原位，右膝始终离垫，右脚尖沿原弧落回身后。
 - [C02 驴踢定稿](../images/30-donkey-kick.png)与[无字底图](../image-samples/C02-donkey-kick-visual-v2.1-base.png)：右膝保持约 90°，后抬和回位沿同一条弧线。对照 A02 的连体服，抬起的脚底也由腿部面料连续包覆。
+- [C03 驴踢脉冲定稿](../images/31-donkey-kick-pulse.png)与[无字底图](../image-samples/C03-donkey-kick-pulse-visual-v2-base.png)：水平虚线标出髋高，右膝小幅上抬后只回到虚线，不落垫。
 - [E01 蚌式开合样图](../image-samples/E01-clamshell-visual-v2.5.png)用来对照开膝时的脚位：双脚跟全程贴合，前掌自然微分，引线指向两脚跟的接触处。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
