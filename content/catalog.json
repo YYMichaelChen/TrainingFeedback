@@ -3170,7 +3170,7 @@
     {
       "id": "training-feedback.main.donkey-kick.zh-CN",
       "version": 2,
-      "sha256": "faa5dbc54cedffc6c787787e41f41161e110727177a008f09230002ed6fa647c",
+      "sha256": "cb80595bcfc8bb4fb2a0f0ceefc10e00ceba6adc5d2b7cdf31136b3ea78918d4",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3274,7 +3274,7 @@
               "caption": "驴踢动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "b5d1549d7a8d3ca0f447bb8ea85991ebe049e61bbb8b0624d41935bfb784338a"
+              "sha256": "e9373fdae15d3896ca068c9cd8d91ab005130735cc919617ef4ba952f19e0f48"
             }
           ]
         }
