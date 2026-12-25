@@ -133,7 +133,7 @@
     {
       "id": "training-feedback.launch.clamshell.zh-CN",
       "version": 3,
-      "sha256": "38b1529cac33362fcc222bf1943bd9648a986d81b4f6e12f44974f1d75c82a00",
+      "sha256": "6d330a7cf1661fbbeeb05d092f689257e44ad5fcd709a56ff7bd03dc703dd34f",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -231,7 +231,7 @@
               "caption": "蚌式开合动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "c93cd9db081b63956e4ae6877a34fd0ce285d61a2d869284811ed83524b538d0"
+              "sha256": "c12e6834038f492cd8ecd06c524b793858c61b0fbc7cb5066edf428aa85c3fa3"
             }
           ]
         }
