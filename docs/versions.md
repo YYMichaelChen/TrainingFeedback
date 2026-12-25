@@ -4,6 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 后 · 开发版 · E01 蚌式开合改为侧卧肘撑托头，调整屈髋幅度和腿部比例，开膝时仅脚跟相贴 | `0.9.7-dev.37` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 重制 E01 蚌式开合示意图，标出上膝开合轨迹和双脚跟接触点 | `0.9.7-dev.36` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · D01 俯卧直腿抬腿恢复为 `0.9.7-dev.33` 的示意图，D02、D03 不变 | `0.9.7-dev.35` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 调整 D01 俯卧直腿抬腿的腿长比例，正侧视展示右踝轨迹与髋踝示意角度 | `0.9.7-dev.34` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
