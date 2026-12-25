@@ -2948,7 +2948,7 @@
     {
       "id": "training-feedback.main.single-leg-glute-bridge.zh-CN",
       "version": 2,
-      "sha256": "cb682a2571cd419cf5ff3bd4f82a08fb80597d2e3895d3585e9b22718c3b017c",
+      "sha256": "8c6bd013990cbec939fcf0d8e485e0595a810b8719e946560206399ee957f9be",
       "content": {
         "exercise": {
           "source": "bundled",
