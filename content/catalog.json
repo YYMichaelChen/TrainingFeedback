@@ -3844,7 +3844,7 @@
     {
       "id": "training-feedback.main.prone-double-bent-knee-leg-raise.zh-CN",
       "version": 3,
-      "sha256": "93b53c4af40c0216cce43b07beaef80339f3fd2a162ad111add04a95fa5a3dc1",
+      "sha256": "7a0fffc4e4ed5f9a24b507470ff00374fa40e3a33336511358f809a5efca89a5",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3943,7 +3943,7 @@
               "caption": "俯卧双腿屈腿抬腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "97dc7ff1b8785b7fa323006a447d37fc145e335101a3bea60f1cc02352e23f31"
+              "sha256": "01744322db0a5340cc52ec90c0e98fa16da668ddc387238d75ac7e67c3e5b02b"
             }
           ]
         }
