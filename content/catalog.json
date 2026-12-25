@@ -781,7 +781,7 @@
     {
       "id": "training-feedback.launch.supine-360-diaphragmatic-breathing.zh-CN",
       "version": 3,
-      "sha256": "00acf462cacf7a2fe541c9a6080291dff92749ea0792ca7d55b1da14359f1caf",
+      "sha256": "49d2e520e987181a1f285f650a613f95c8741811b9be67086f0a6d9854994c08",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -874,7 +874,7 @@
               "caption": "仰卧360°膈肌呼吸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "57548cd9630159cd47d8ca44ce917d55015c13640cb3dad35601f8b647f82e68"
+              "sha256": "96b7d5b99024c66e200196777eb026d68501b96f6dc7aed59cf9af1582df89e7"
             }
           ]
         }
