@@ -3512,7 +3512,7 @@
     {
       "id": "training-feedback.main.fire-hydrant.zh-CN",
       "version": 2,
-      "sha256": "e456d6129b5d448a36a79e588c78f9389a56910f6fba6df81ff7a9d0d27e6ab0",
+      "sha256": "6251dc452f1b67783850dc247bb23acfd697ddfe2de6d484083faa8b28fef594",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3616,7 +3616,7 @@
               "caption": "消防栓动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "a88d7ca4eac21723b75ae2bb9b6472dda667ee34aa8c1e7b64fffa8d874d8418"
+              "sha256": "7509e58209710318d8d625630bc232e63906217f8081135aa120631879bf578e"
             }
           ]
         }
