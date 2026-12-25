@@ -38,6 +38,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [C04 斜向驴踢横排定稿](../images/32-diagonal-donkey-kick.png)与[竖排无字底图](../image-samples/C04-diagonal-donkey-kick-visual-v2-base.png)：从左到右看右脚从左脚外侧向右后方伸出，再沿原弧跨回。左膝和左脚保持原位。
 - [C05 消防栓定稿](../images/33-fire-hydrant.png)与[无字底图](../image-samples/C05-fire-hydrant-visual-v2-base.png)：参照 A01 的人物体态重新绘制。右膝屈曲侧抬，小腿和脚一起离垫，右膝沿原弧收回髋下。
 - [D01 俯卧直腿抬腿定稿](../images/34-prone-straight-leg-raise.png)与[无字底图](../image-samples/D01-prone-straight-leg-raise-visual-v2-base.png)：左腿留在垫上，右膝和右踝一起抬起。虚线标出髋踝连线与垫面的夹角，30–45° 仅作示意。
+- [D02 俯卧屈腿抬腿定稿](../images/35-prone-bent-knee-leg-raise.png)与[无字底图](../image-samples/D02-prone-bent-knee-leg-raise-visual-v2-base.png)：左膝始终贴垫，右大腿带动右膝抬起再放回。双膝保持弯曲，双脚分开悬空。
 - [E01 蚌式开合样图](../image-samples/E01-clamshell-visual-v2.5.png)用来对照开膝时的脚位：双脚跟全程贴合，前掌自然微分，引线指向两脚跟的接触处。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
