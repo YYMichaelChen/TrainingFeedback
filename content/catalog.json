@@ -3626,7 +3626,7 @@
     {
       "id": "training-feedback.main.prone-straight-leg-raise.zh-CN",
       "version": 3,
-      "sha256": "e1c41395d40bdbe32cd63639eba5b6dccaee61fe273117eded8dafddea6747cf",
+      "sha256": "0ad47f4f47b7f6d8b76ee0089a1de8c0d62efd89dd873dacfe25e9bb4608f929",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3725,7 +3725,7 @@
               "caption": "俯卧直腿抬腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "20ff7da7bc54a98d0ab5ff6fa0c9b6c4715871ca0b1a2bc4485e063e1b9149cc"
+              "sha256": "8b8656e8a215b2bcda08e33321dd94c82f2c4cf19fa1032bb84447455f299544"
             }
           ]
         }
