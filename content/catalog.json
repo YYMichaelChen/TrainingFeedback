@@ -4358,7 +4358,7 @@
     {
       "id": "training-feedback.pilates.inner-thigh.zh-CN",
       "version": 1,
-      "sha256": "f55e126a325067ccb1ee2fce6e7d9454039fea3b9ebdc61d34368e868da4ac18",
+      "sha256": "135fe3e63d670a709b88e43ec0b953bd7dcbe377f9a8f44d6a4b39d762dbab7c",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4426,7 +4426,7 @@
               "caption": "侧卧内侧抬腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "f86d469bfc137d51d523a1a0133f731f5c5e4b34aab8c7b3307edddacfc2b80b"
+              "sha256": "b03a645f665ae9d70014d48c0466c182cd260d905a6073f88c6c642bf36d4246"
             }
           ]
         }

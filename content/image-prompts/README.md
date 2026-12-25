@@ -42,6 +42,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [D02 俯卧屈腿抬腿定稿](../images/35-prone-bent-knee-leg-raise.png)与[无字底图](../image-samples/D02-prone-bent-knee-leg-raise-visual-v2-base.png)：左膝始终贴垫，右大腿带动右膝抬起再放回。双膝保持弯曲，双脚分开悬空。
 - [D03 俯卧双腿屈腿抬腿定稿](../images/36-prone-double-bent-knee-leg-raise.png)与[无字底图](../image-samples/D03-prone-double-bent-knee-leg-raise-visual-v2-base.png)：双膝同时小幅离垫，再沿原路轻放回垫。双脚始终分开悬空，抬起并放回共计一次，不换侧。
 - [E01 蚌式开合定稿](../images/02-clamshell.png)与[无字底图](../image-samples/E01-clamshell-visual-v2.9-base.png)：右肘撑垫、右手托头，左膝打开后沿原弧合拢。开膝时只有脚跟相贴，前掌微分，引线指向两脚跟的接触处。
+- [E03 侧卧内侧抬腿定稿](../images/pilates-inner-thigh.png)与[无字底图](../image-samples/E03-inner-thigh-visual-v2-base.png)：左栏示范基础和顶部短停，右栏先沿垫面前移约45°再抬腿。两栏分别跟踪下侧脚踝，角度仅指垫面方向。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
 ## 新增动作
