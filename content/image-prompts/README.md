@@ -44,6 +44,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [E01 蚌式开合定稿](../images/02-clamshell.png)与[无字底图](../image-samples/E01-clamshell-visual-v2.9-base.png)：右肘撑垫、右手托头，左膝打开后沿原弧合拢。开膝时只有脚跟相贴，前掌微分，引线指向两脚跟的接触处。
 - [E03 侧卧内侧抬腿定稿](../images/pilates-inner-thigh.png)与[无字底图](../image-samples/E03-inner-thigh-visual-v2-base.png)：左栏示范基础和顶部短停，右栏先沿垫面前移约45°再抬腿。两栏分别跟踪下侧脚踝，角度仅指垫面方向。
 - [F01 仰卧360°膈肌呼吸定稿](../images/08-supine-360-breathing.png)与[无字底图](../image-samples/F01-supine-360-breathing-visual-v2-base.png)：双手轻贴下肋，吸气时箭头向外，呼气时沿原路向内，肩背和臀部保持贴垫。
+- [F02 死虫式定稿](../images/04-dead-bug.png)与[无字底图](../image-samples/F02-dead-bug-visual-v2-base.png)：从右侧偏头端俯看，右臂后伸、左腿前伸，左臂竖直、右腿屈膝。收回时双膝回到各自髋部上方。
 - 样图只供创作对照，不能代替[动作指导](../../docs/exercises.md)或[产品规范](../../docs/product.md)，不表示专业审核或批准替换内置图。
 
 ## 新增动作

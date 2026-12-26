@@ -348,7 +348,7 @@
     {
       "id": "training-feedback.launch.dead-bug.zh-CN",
       "version": 3,
-      "sha256": "f0ff327f0d89a35d03509f7b2b4ce95207d72d44a1ad77cafe58919b6b8270b6",
+      "sha256": "a2aca2ccf5eca1eb7e1910523d73f1bc741926de43520eeb6da83f487a5c94cb",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -444,7 +444,7 @@
               "caption": "死虫式动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "2d5971e1b36568ea627b5015fa8fbf6e94979cd22dc14a3faddd954e40ca2bc7"
+              "sha256": "fa2e67fcc67015622d2ac15c5605642195985e800c5bdf98f26d8ab23d6e99e7"
             }
           ]
         }

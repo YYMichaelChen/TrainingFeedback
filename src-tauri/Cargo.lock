@@ -3776,7 +3776,7 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "training-feedback-desktop"
-version = "0.9.7-dev.41"
+version = "0.9.7-dev.42"
 
 
 dependencies = [
