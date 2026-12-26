@@ -1,10 +1,10 @@
 # 动作示意图提示词
 
-从下表点动作名。生成预览时复制整个 `text` 块；定稿时按「成图标注：」分开，前半段给 AI 画无字底图，后半段供程序叠印文字和箭头。详见[制作流程](visual-v2-common.md#制作流程)和[统一排版](visual-v2-common.md#定稿排版)。
+先读[重制纲领](visual-v2-common.md#重制顺序)，再查[重制清单](remake-review.md)和下表的动作分镜。预览、重画、返修都按下列顺序实际附齐四张原图。已通过的样图只供对照动作和排版。
 
 **人物参考**　[面容 v4](../image-samples/instructor-v4-face.png) · [全身 v5](../image-samples/instructor-v5-body.png) · [足部 v6](../image-samples/instructor-v6-feet.png) · [悬空斜侧 v6](../image-samples/instructor-v6-oblique.png)
 
-[本轮重制清单](remake-review.md)分开列出待重制的旧版、需要再画的新版和可继续使用的新版。出图前按[参考图分工](visual-v2-common.md#教练参考图)选图。
+预览复制整个 `text` 块。定稿时取「成图标注：」之前的完整提示词画无字底图，按[四图分工](visual-v2-common.md#教练参考图)逐幅核对人物、服装、支撑脚和悬空脚，再用后半段[叠印文字和箭头](visual-v2-common.md#制作流程)。[统一排版](visual-v2-common.md#定稿排版)沿用 A01。
 
 重制前先看[正侧视遮挡与肢体核对](visual-v2-common.md#正侧视遮挡与肢体核对)和[腿长、脚型与包脚面料](visual-v2-common.md#腿长脚型与包脚面料)。把每幅应露出的轮廓、机位和接触要求写进该动作的独立代码块。返图时逐项复核，不能修好一项又丢掉另一项。
 **创作号 = 组字母 + 组内两位序号**，是示意图索引、样图文件名与制作沟通的唯一编号。各组索引链接到当前内置图；普拉提主训练位置只用于定位计划，不作为示意图编号。
@@ -41,7 +41,7 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [B04 卷腹并腿分腿交替伸定稿](../images/25-seated-supported-combination-extension.png)与[无字底图](../image-samples/B04-seated-supported-combination-extension-visual-v2-base.png)：从中幅开始，先并腿前伸再屈膝回中，再分腿伸出并屈膝回中，完成两段才算一次。
 - [C01 直腿后踢定稿](../images/29-quadruped-straight-leg-kickback.png)与[无字底图](../image-samples/C01-quadruped-straight-leg-kickback-visual-v2-base.png)：双手、左膝和左脚趾保持原位，右膝始终离垫，右脚尖沿原弧落回身后。
 - [C02 驴踢定稿](../images/30-donkey-kick.png)与[无字底图](../image-samples/C02-donkey-kick-visual-v2.1-base.png)：右膝保持约 90°，后抬和回位沿同一条弧线。抬起的脚底也由腿部面料连续包覆。
-- [C03 驴踢脉冲定稿](../images/31-donkey-kick-pulse.png)与[无字底图](../image-samples/C03-donkey-kick-pulse-visual-v2-base.png)：水平虚线标出髋高，右膝小幅上抬后只回到虚线，不落垫。
+- [C03 驴踢脉冲现行内置图](../images/31-donkey-kick-pulse.png)与[原底图](../image-samples/C03-donkey-kick-pulse-visual-v2-base.png)仅供对照髋高虚线和小幅往返。新样图的[退回原因与返修要求](remake-review.md#c03-返修)另列。
 - [C04 斜向驴踢横排定稿](../images/32-diagonal-donkey-kick.png)与[竖排无字底图](../image-samples/C04-diagonal-donkey-kick-visual-v2-base.png)：从左到右看右脚从左脚外侧向右后方伸出，再沿原弧跨回。左膝和左脚保持原位。
 - [C05 消防栓定稿](../images/33-fire-hydrant.png)与[无字底图](../image-samples/C05-fire-hydrant-visual-v2-base.png)：右膝屈曲侧抬，小腿和脚一起离垫，右膝沿原弧收回髋下。
 - [D01 俯卧直腿抬腿定稿](../images/34-prone-straight-leg-raise.png)与[无字底图](../image-samples/D01-prone-straight-leg-raise-visual-v2-base.png)：左腿留在垫上，右膝和右踝一起抬起。虚线标出髋踝连线与垫面的夹角，30–45° 仅作示意。

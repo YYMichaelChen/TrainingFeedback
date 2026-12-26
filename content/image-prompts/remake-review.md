@@ -1,12 +1,12 @@
 # 动作图重制清单
 
-[动作索引](README.md) · [教练参考图](visual-v2-common.md#教练参考图) · [已重制图的取舍](visual-v2-common.md#已重制图的取舍)
+[动作索引](README.md) · [重制纲领](visual-v2-common.md#重制顺序) · [教练参考图](visual-v2-common.md#教练参考图) · [已重制图的取舍](visual-v2-common.md#已重制图的取舍)
 
 以 [0.9.7-dev.42](../../docs/versions.md) 的 50 张内置成图为准。22 张已采用这轮重制风格，其中 4 张已有新样图，18 张沿用。另有 28 张仍为旧版。下表保留内置图供对照，尚未替换应用资源。
 
 ## 已重画的 4 张样图
 
-B02、B01、B04 的样图已由用户确认通过。C03 v2.1 因服装不符退回，v2.2 待确认。这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
+用户已确认 B02、B01、B04 三张样图通过。**C03 待重画**。v2.1 因服装不符退回，v2.2 因“小胖脚”验收不通过。这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
 
 创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
 
@@ -15,7 +15,19 @@ B02、B01、B04 的样图已由用户确认通过。C03 v2.1 因服装不符退�
 | [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | [成图](../image-samples/B02-seated-supported-bicycle-visual-v2.1.png) · [底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png) | 原图前掌接近裸肤色。新版保持黑纱从小腿连续到趾端，先伸右腿，末行右腿收回、左腿伸出，箭头分上下两条。 |
 | [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | [成图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2.png) · [底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png) | 原图并腿伸出时有深色重边。新版用近远遮挡区分两腿，回程箭头指向悬空的踝部，留出双脚轮廓。 |
 | [B04](seated-supported.md#b04) | [卷腹并腿分腿交替伸](../images/25-seated-supported-combination-extension.png) | [成图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1.png) · [底图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1-base.png) | 原图前掌短圆。新版从前上方展示脚背和趾端斜弧，保留中幅起步、向两侧分图伸腿和每次回屈的顺序。 |
-| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [成图 v2.2](../image-samples/C03-donkey-kick-pulse-visual-v2.2.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.2-base.png) | 对照全身 v5 和已通过的 B02 重新绘制。躯干为哑黑面料，袖子与双腿使用明度相近的透肤黑纱，连续包到脚尖。近侧右腿高位小幅抬落，远侧左膝与脚趾支撑。 |
+| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [退回稿 v2.2](../image-samples/C03-donkey-kick-pulse-visual-v2.2.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.2-base.png) | 三行悬空右脚踝跟连成圆角、前掌短而尖，左脚勾趾支撑缩成短粗弯钩。不可用作人物参考。 |
+
+### C03 返修
+
+v2.2 的出图记录仅列全身 v5 和 B02 底图，缺面容 v4 和两张足部 v6。后续试稿补齐了四图，却沿用旧提示词的斜前机位，三行均露出两条手臂，弃用。[C03 分镜](quadruped-hip.md#c03)固定为右侧水平正侧视。
+
+下次按[四图顺序](visual-v2-common.md#教练参考图)重画。先看三行剪影，再看原尺寸。
+
+| 检查位置 | 三行都要保留 | 退回条件 |
+| --- | --- | --- |
+| 右侧水平正侧视 | 双手实际支撑，画面只见右臂和右手一套轮廓，垫子只见水平侧边 | 第二个肘、腕、掌缘或指尖露出，能看到垫面，或为露出远手而错开支点 |
+| 右腿与左腿 | 右膝在髋高起止，中行略高。左膝和勾趾落点固定 | 两腿粘连、首尾落膝、只抬脚或髋高跟着变 |
+| 足部与服装 | 右脚侧面跟掌分明，左跟离垫、趾段贴垫。哑黑躯干，袖腿同透度，细纱连续包脚 | 踝跟成团、脚背缩短、支撑脚呈短钩、脚尖裸露或服装分区改变 |
 
 ## 直接沿用的 18 张
 
