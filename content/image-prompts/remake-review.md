@@ -50,9 +50,11 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[G01 跪姿臀冲](kneeling-support.md#g01) v2.2** 的[无字底图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2-base.png)已由用户确认，[标注成图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2.png)待确认。v2.1 中幅近侧脚短粗，返修时依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和原底图，调整了脚跟与前掌的轮廓。标注以近侧膝为圆心，中幅向左后下方画至后坐髋位，末幅沿原弧回到膝正上方，避开扶髋的手和臀跟间隙。
 
-**[G02 小幅猫牛式](kneeling-support.md#g02) v2.2** 的[两幅底图](../image-samples/G02-small-cat-cow-visual-v2.2-base.png)和[标注成图](../image-samples/G02-small-cat-cow-visual-v2.2.png)待用户确认。沿用 [v2.1 底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)的前两幅，整体等比放大。按手膝和垫边对齐，第二幅箭头从中立背线向上指到微拱最高点。页脚说明吸气微展背和一拱一展计一次，中立摆位不计次。
+**[G02 小幅猫牛式](kneeling-support.md#g02) v2.2** 的[两幅底图](../image-samples/G02-small-cat-cow-visual-v2.2-base.png)和[标注成图](../image-samples/G02-small-cat-cow-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。沿用 [v2.1 底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)的前两幅，整体等比放大。按手膝和垫边对齐，第二幅箭头从中立背线向上指到微拱最高点。页脚说明吸气微展背和一拱一展计一次，中立摆位不计次。
 
 首稿中立位与微展背过于相似，马尾贴背。v2.1 重画时依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。用户确认底图后，在[三幅成图](../image-samples/G02-small-cat-cow-visual-v2.1.png)中指出第三幅肋缘过于突出，决定只保留中立准备和呼气微拱背。两幅近侧脚背贴垫，远侧可见小腿和脚跟，前掌和趾端由近脚遮住。
+
+**[G03 鸟狗式](kneeling-support.md#g03) v2.2** 的[无字底图](../image-samples/G03-bird-dog-visual-v2.2-base.png)和[标注成图](../image-samples/G03-bird-dog-visual-v2.2.png)待用户确认。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿裁到末幅垫边，第二稿末幅偏小且悬脚趾缝偏深。v2.2 首尾均为四点支撑，近侧左脚背贴垫，远侧右脚跟可见，前掌由近脚遮挡。末幅人物和垫子仍略小于首幅。中幅左掌、右膝和右脚背留在垫上，右臂前伸，左脚悬空。仅在右腕和左踝下方标出向两端伸长的水平方向。
 
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
@@ -62,7 +64,8 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 | [F05 低船式拍臂](core-control.md#f05) | 1 | 旧试稿把斜视躯干和正侧视双腿混在一起。三行统一水平正侧视，近侧手脚完全遮住远侧，垫子只见水平侧边。双脚悬空，只有双臂同步轻拍，按可见腕位画一条轨迹。 |
 | [G01 跪姿臀冲](kneeling-support.md#g01) | 1 | 侧前 15°，垫子与人物同向略斜。高跪、后坐、回正三幅膝位固定，脚背贴垫，后坐时臀部不压脚跟。 |
 | [G02 小幅猫牛式](kneeling-support.md#g02) | 1 | 两幅竖排，侧面略偏头端，手膝固定，脚背贴垫。对照中立和微拱背线，吸气微展用页脚说明。 |
-| [G03–G05](kneeling-support.md#g03) | 3 | 区分脚背贴垫、勾趾和悬空。鸟狗式从肩髋核对对侧手脚，熊式保留膝下空隙。 |
+| [G03 鸟狗式](kneeling-support.md#g03) | 1 | 从人物左侧偏头端看。中幅近侧左掌撑垫、左腿向后伸，远侧右臂向前伸、右膝和脚背贴垫。收回落在原位。 |
+| [G04–G05](kneeling-support.md#g04) | 2 | 区分脚背贴垫、勾趾和悬空，熊式保留膝下空隙。 |
 | [H01–H07](squat.md) | 7 | 保持、脉冲、外展和扭转时脚位不变。H06 站起后才同步提踵。 |
 | [I01–I03](lunge-calf.md) | 3 | 分清后撤与交叉落点、前脚单独提踵与双脚同步提踵。 |
 | [J01–J04](hip-mobility.md) | 4 | 保留转髋时的腿脚归属、双脚掌相贴时的足外缘、4 字搭踝与半跪后脚背。 |
