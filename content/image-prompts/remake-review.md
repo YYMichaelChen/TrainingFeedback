@@ -48,6 +48,8 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)和[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
 
+**[G01 跪姿臀冲](kneeling-support.md#g01) v2.2** 的[无字底图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2-base.png)已由用户确认，[标注成图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2.png)待确认。v2.1 中幅近侧脚短粗，返修时依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和原底图，调整了脚跟与前掌的轮廓。标注以近侧膝为圆心，中幅向左后下方画至后坐髋位，末幅沿原弧回到膝正上方，避开扶髋的手和臀跟间隙。
+
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
 | [A03 蝴蝶臀桥](glute-bridge.md#a03) | 1 | 脚掌相贴，脚外缘和跟部触垫，膝盖开度不变。 |
