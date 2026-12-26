@@ -46,7 +46,7 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[F03 仰卧直腿开合](core-control.md#f03) v2.1** 的[无字底图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1-base.png)和[标注成图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。中幅箭头从并腿时的双踝位置向外展开，右幅沿原弧收回，箭尖避开脚踝轮廓。
 
-**[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)已由用户确认，[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)待确认。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
+**[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)和[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
 
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
@@ -54,7 +54,8 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 | [E02 跪撑侧平板腿外展](side-support.md#e02) | 1 | 试稿的悬脚容易缩成圆团。略偏头端看清脚背和前掌，左膝支撑、上侧脚不落垫。 |
 | [F03–F04](core-control.md#f03) | 2 | F03 保留头端正中三幅横排，双腿向身体两侧打开，脚背朝头端。F04 双脚踩稳。 |
 | [F05 低船式拍臂](core-control.md#f05) | 1 | 旧试稿把斜视躯干和正侧视双腿混在一起。三行统一水平正侧视，近侧手脚完全遮住远侧，垫子只见水平侧边。双脚悬空，只有双臂同步轻拍，按可见腕位画一条轨迹。 |
-| [G01–G05](kneeling-support.md) | 5 | 区分脚背贴垫、勾趾和悬空。鸟狗式从肩髋核对对侧手脚，熊式保留膝下空隙。 |
+| [G01 跪姿臀冲](kneeling-support.md#g01) | 1 | 侧前 15°，垫子与人物同向略斜。高跪、后坐、回正三幅膝位固定，脚背贴垫，后坐时臀部不压脚跟。 |
+| [G02–G05](kneeling-support.md#g02) | 4 | 区分脚背贴垫、勾趾和悬空。鸟狗式从肩髋核对对侧手脚，熊式保留膝下空隙。 |
 | [H01–H07](squat.md) | 7 | 保持、脉冲、外展和扭转时脚位不变。H06 站起后才同步提踵。 |
 | [I01–I03](lunge-calf.md) | 3 | 分清后撤与交叉落点、前脚单独提踵与双脚同步提踵。 |
 | [J01–J04](hip-mobility.md) | 4 | 保留转髋时的腿脚归属、双脚掌相贴时的足外缘、4 字搭踝与半跪后脚背。 |
