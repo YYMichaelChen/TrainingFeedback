@@ -50,7 +50,7 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[G01 跪姿臀冲](kneeling-support.md#g01) v2.2** 的[无字底图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2-base.png)已由用户确认，[标注成图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2.png)待确认。v2.1 中幅近侧脚短粗，返修时依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和原底图，调整了脚跟与前掌的轮廓。标注以近侧膝为圆心，中幅向左后下方画至后坐髋位，末幅沿原弧回到膝正上方，避开扶髋的手和臀跟间隙。
 
-**[G02 小幅猫牛式](kneeling-support.md#g02) v2.1** 的[无字底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)和[标注成图](../image-samples/G02-small-cat-cow-visual-v2.1.png)均待用户确认。首稿中立位与微展背过于相似，马尾贴背。重画时依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行近侧脚背贴垫，远侧可见小腿和脚跟，前掌和趾端由近脚遮住。按手膝和垫边对齐，第二行箭头从中立背线向上指到微拱处，第三行从微拱处向下指到微展背线。
+**[G02 小幅猫牛式](kneeling-support.md#g02) v2.1** 的[无字底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)已由用户确认，[标注成图](../image-samples/G02-small-cat-cow-visual-v2.1.png)待确认。首稿中立位与微展背过于相似，马尾贴背。重画时依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行近侧脚背贴垫，远侧可见小腿和脚跟，前掌和趾端由近脚遮住。左侧粗箭头居中连接相邻阶段标。按手膝和垫边对齐背中段，第二行从中立背线向上指到微拱最高点，第三行从该点向下经过中立位，止于微展背线。
 
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
