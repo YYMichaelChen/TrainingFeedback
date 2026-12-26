@@ -6,7 +6,7 @@
 
 ## 已重画的 4 张样图
 
-用户已确认 B02、B01、B04 三张样图通过。**C03 待重画**。v2.1 因服装不符退回，v2.2 因“小胖脚”验收不通过。这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
+用户已确认 B02、B01、B04 三张样图通过。**C03 v2.3 无字底图已确认，标注成图待确认。** 这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
 
 创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
 
@@ -15,13 +15,13 @@
 | [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | [成图](../image-samples/B02-seated-supported-bicycle-visual-v2.1.png) · [底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png) | 原图前掌接近裸肤色。新版保持黑纱从小腿连续到趾端，先伸右腿，末行右腿收回、左腿伸出，箭头分上下两条。 |
 | [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | [成图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2.png) · [底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png) | 原图并腿伸出时有深色重边。新版用近远遮挡区分两腿，回程箭头指向悬空的踝部，留出双脚轮廓。 |
 | [B04](seated-supported.md#b04) | [卷腹并腿分腿交替伸](../images/25-seated-supported-combination-extension.png) | [成图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1.png) · [底图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1-base.png) | 原图前掌短圆。新版从前上方展示脚背和趾端斜弧，保留中幅起步、向两侧分图伸腿和每次回屈的顺序。 |
-| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [退回稿 v2.2](../image-samples/C03-donkey-kick-pulse-visual-v2.2.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.2-base.png) | 三行悬空右脚踝跟连成圆角、前掌短而尖，左脚勾趾支撑缩成短粗弯钩。不可用作人物参考。 |
+| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [成图 v2.3](../image-samples/C03-donkey-kick-pulse-visual-v2.3.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.3-base.png) | 三行正侧视，远臂被近臂遮住。水平虚线标出髋高，右膝旁的短箭头从虚线向上，再沿原弧回到虚线。 |
 
 ### C03 返修
 
-v2.2 的出图记录仅列全身 v5 和 B02 底图，缺面容 v4 和两张足部 v6。后续试稿补齐了四图，却沿用旧提示词的斜前机位，三行均露出两条手臂，弃用。[C03 分镜](quadruped-hip.md#c03)固定为右侧水平正侧视。
+v2.1 因服装不符退回。[v2.2](../image-samples/C03-donkey-kick-pulse-visual-v2.2.png) 因“小胖脚”退回，右脚踝跟连成圆角，左脚勾趾支撑缩成短钩。该版仅附全身 v5 和 B02 底图。后续斜前试稿露出两条手臂，弃用。[C03 分镜](quadruped-hip.md#c03)固定为右侧水平正侧视。
 
-下次按[四图顺序](visual-v2-common.md#教练参考图)重画。先看三行剪影，再看原尺寸。
+v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。标注沿用用户确认的底图，按各行右髋与右膝的位置取点。短箭头向左平移，避开膝盖轮廓。
 
 | 检查位置 | 三行都要保留 | 退回条件 |
 | --- | --- | --- |
