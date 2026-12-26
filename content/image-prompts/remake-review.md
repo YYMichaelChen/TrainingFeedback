@@ -6,14 +6,16 @@
 
 ## 已重画的 4 张样图
 
-按制作顺序排列。创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
+B02、B01、B04 的样图已由用户确认通过。C03 v2.1 因服装不符退回，v2.2 待确认。这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
+
+创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
 
 | 创作号 | 动作与当前内置图 | 新样图 | 新旧对照 |
 | --- | --- | --- | --- |
 | [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | [成图](../image-samples/B02-seated-supported-bicycle-visual-v2.1.png) · [底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png) | 原图前掌接近裸肤色。新版保持黑纱从小腿连续到趾端，先伸右腿，末行右腿收回、左腿伸出，箭头分上下两条。 |
 | [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | [成图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2.png) · [底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png) | 原图并腿伸出时有深色重边。新版用近远遮挡区分两腿，回程箭头指向悬空的踝部，留出双脚轮廓。 |
 | [B04](seated-supported.md#b04) | [卷腹并腿分腿交替伸](../images/25-seated-supported-combination-extension.png) | [成图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1.png) · [底图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1-base.png) | 原图前掌短圆。新版从前上方展示脚背和趾端斜弧，保留中幅起步、向两侧分图伸腿和每次回屈的顺序。 |
-| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [成图](../image-samples/C03-donkey-kick-pulse-visual-v2.1.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.1-base.png) | 原图抬脚短钝。新版接近正侧视，保留踝跟转折和左脚勾趾支撑。中行右膝略高于髋，末行回到虚线高度。腿部面料比三张坐姿图偏深。 |
+| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [成图 v2.2](../image-samples/C03-donkey-kick-pulse-visual-v2.2.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.2-base.png) | 对照全身 v5 和已通过的 B02 重新绘制。躯干为哑黑面料，袖子与双腿使用明度相近的透肤黑纱，连续包到脚尖。近侧右腿高位小幅抬落，远侧左膝与脚趾支撑。 |
 
 ## 直接沿用的 18 张
 
