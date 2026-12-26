@@ -46,6 +46,8 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[F03 仰卧直腿开合](core-control.md#f03) v2.1** 的[无字底图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1-base.png)和[标注成图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。中幅箭头从并腿时的双踝位置向外展开，右幅沿原弧收回，箭尖避开脚踝轮廓。
 
+**[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)已由用户确认，[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)待确认。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
+
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
 | [A03 蝴蝶臀桥](glute-bridge.md#a03) | 1 | 脚掌相贴，脚外缘和跟部触垫，膝盖开度不变。 |
