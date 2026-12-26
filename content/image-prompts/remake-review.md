@@ -44,6 +44,8 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 这些动作已更新独立提示词。试稿只作取舍参考，不能据此把内置图记为已更新。
 
+**[F03 仰卧直腿开合](core-control.md#f03) v2.1** 的[无字底图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1-base.png)已由用户确认，[标注成图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1.png)待确认。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。中幅箭头从并腿时的双踝位置向外展开，右幅沿原弧收回，箭尖避开脚踝轮廓。
+
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
 | [A03 蝴蝶臀桥](glute-bridge.md#a03) | 1 | 脚掌相贴，脚外缘和跟部触垫，膝盖开度不变。 |
