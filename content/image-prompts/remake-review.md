@@ -2,18 +2,18 @@
 
 [动作索引](README.md) · [教练参考图](visual-v2-common.md#教练参考图) · [已重制图的取舍](visual-v2-common.md#已重制图的取舍)
 
-以 [0.9.7-dev.42](../../docs/versions.md) 的 50 张内置成图为准。按整页阅读效果筛选，再放大核对有疑问的部位。22 张已采用这轮重制风格，建议其中 **4 张重画，18 张沿用**。另有 28 张仍为旧版。以下是下一轮制作建议，尚未替换图片。
+以 [0.9.7-dev.42](../../docs/versions.md) 的 50 张内置成图为准。22 张已采用这轮重制风格，其中 4 张已有新样图，18 张沿用。另有 28 张仍为旧版。下表保留内置图供对照，尚未替换应用资源。
 
-## 建议再画的 4 张
+## 已重画的 4 张样图
 
-按建议顺序排列。点击动作名称看当前成图，点击创作号复制新版提示词。重画时用教练参考图重新生成无字底图，按实际关节位置重取箭头起止点。
+按制作顺序排列。创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
 
-| 创作号 | 当前成图 | 画面中差距明显的地方 | 重画时要保留和修正的细节 |
+| 创作号 | 动作与当前内置图 | 新样图 | 新旧对照 |
 | --- | --- | --- | --- |
-| [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | 首行两脚及中行伸出的右脚接近裸肤色，趾缝逐根分开，黑纱从小腿到前掌逐渐消失。 | 保留右腿先伸、左腿再伸和双手原位支撑。屈腿与伸腿的脚都按 v6 斜侧特写表现踝跟、前掌和连续黑纱。 |
-| [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | 中行两条腿之间有很长的深色重边，延伸到两脚，趾端层层叠起。首尾两行的小趾也像逐根露在衣料外。 | 保留并腿、悬空和上身对齐。用近远遮挡分清双踝与双跟，远脚只露自然可见的部分，减弱趾缝。 |
-| [B04](seated-supported.md#b04) | [卷腹并腿分腿交替伸](../images/25-seated-supported-combination-extension.png) | 左幅并腿时两脚像两个圆头，右幅分腿后前掌仍很厚，踝到脚背的转折不清。 | 保留正前上方俯视、中幅起步和两次回中。按 v6 足背图表现脚背向前掌展宽、趾端由内向外斜收，避免为露侧面转脚。 |
-| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | 三行抬起的右脚都短钝，踝、跟和前掌几乎连成直角块，支撑脚也像一截厚黑袜。 | 保留右膝在髋高附近小幅往返、左脚勾趾支撑。按足部侧面核对足长、跟部起伏和朝上的足底，保留趾端薄纱。 |
+| [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | [成图](../image-samples/B02-seated-supported-bicycle-visual-v2.1.png) · [底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png) | 原图前掌接近裸肤色。新版保持黑纱从小腿连续到趾端，先伸右腿，末行右腿收回、左腿伸出，箭头分上下两条。 |
+| [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | [成图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2.png) · [底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png) | 原图并腿伸出时有深色重边。新版用近远遮挡区分两腿，回程箭头指向悬空的踝部，留出双脚轮廓。 |
+| [B04](seated-supported.md#b04) | [卷腹并腿分腿交替伸](../images/25-seated-supported-combination-extension.png) | [成图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1.png) · [底图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1-base.png) | 原图前掌短圆。新版从前上方展示脚背和趾端斜弧，保留中幅起步、向两侧分图伸腿和每次回屈的顺序。 |
+| [C03](quadruped-hip.md#c03) | [驴踢脉冲](../images/31-donkey-kick-pulse.png) | [成图](../image-samples/C03-donkey-kick-pulse-visual-v2.1.png) · [底图](../image-samples/C03-donkey-kick-pulse-visual-v2.1-base.png) | 原图抬脚短钝。新版接近正侧视，保留踝跟转折和左脚勾趾支撑。中行右膝略高于髋，末行回到虚线高度。腿部面料比三张坐姿图偏深。 |
 
 ## 直接沿用的 18 张
 
