@@ -114,9 +114,11 @@ I01 初稿至 v2.3 的四次出图均依次附面容 v4、全身 v5、足部四�
 
 两次人物出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿脚背偏短，趾端像并排踩地。v2.1 提高正面机位，露出从跟部到趾端的接触线，但膝部超出原垫边。v2.2 保留人物位置，沿用 J01 制作时生成的空垫素材，按双膝最大展开范围调整透视。将[同一张横垫](../image-samples/J02-butterfly-stretch-visual-v2.2-mat.png)分别置于 1254 × 1254 底图的 (15, 632) 和 (626, 632)。远端、中段、近端的对应边均相隔 611 像素。
 
-**[J03 仰卧4字臀部拉伸](hip-mobility.md#j03) v2.9** 的[无字底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9-base.png)和[标注成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9.png)待用户确认。三幅横排，从足端正中俯看。左幅左脚平踩，右膝朝画面左侧打开。左幅和中幅的右脚越过左大腿向画面右侧伸出，脚跟、足外缘和趾端可见，左膝遮住部分搭点。中幅左脚离垫，露出足底。左小腿遮住相扣的手指，两侧能看到托住大腿的手掌。右幅已解除搭接，双脚平踩。
+**[J03 仰卧4字臀部拉伸](hip-mobility.md#j03) v2.11** 使用用户指定的[无字底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11-base.png)（原图文件名以 `exec-b01fa294` 开头）。用户已确认底图正确，[标注成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11.png)待确认。保留整张原图，等比排版后重新定位两处右踝搭点和中幅左膝旁的短箭头。左幅左脚平踩，中幅左脚离垫，足底朝向镜头，脚趾在上、脚跟在下，左小腿遮住相扣的手指。右幅解开后双脚平踩。
 
-用户指出 [v2.6](../image-samples/J03-supine-figure-four-stretch-visual-v2.6.png) 脚型更不自然。此前用钟面角度约束趾尖，右脚向小腿折回，踝跟难辨。这轮五次出图均只附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6。v2.7、v2.8 从左侧看，两膝靠得太近。v2.9 改从足端看，按右膝、右踝和左大腿的关系定脚的朝向。另两次试稿分别出现手抱小腿、悬空左脚方向异常，未采用。沿用 J01 的空垫素材，将[同一垫面](../image-samples/J03-supine-figure-four-stretch-visual-v2.9-mat.png)放在 1404 × 1404 底图的 (0, 235)、(468, 235)、(936, 235)，留足头顶空间。
+上次选错了[底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9-base.png)，[v2.9 成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9.png)中幅的左脚在叠印前就已脚跟在上、脚趾在下。叠印前先对照用户指定的原图和文件名，分清交叉的右脚与抬起的左脚，叠印后再核对同一幅中足跟与趾端的上下关系。
+
+用户指出 [v2.6](../image-samples/J03-supine-figure-four-stretch-visual-v2.6.png) 脚型更不自然。此前用钟面角度约束趾尖，右脚向小腿折回，踝跟难辨。这轮五次出图均只附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6。v2.7、v2.8 从左侧看，两膝靠得太近。v2.9 改从足端看，按右膝、右踝和左大腿的关系定脚的朝向。v2.10 双手抱住小腿。v2.11 才是用户选定的原图。v2.9 曾沿用 J01 的空垫素材，将[同一垫面](../image-samples/J03-supine-figure-four-stretch-visual-v2.9-mat.png)放在 1404 × 1404 底图的 (0, 235)、(468, 235)、(936, 235)，留足头顶空间。
 
 用户指出 [v2.3](../image-samples/J03-supine-figure-four-stretch-visual-v2.3.png) 前两行右脚趾翘得过高。原提示词把回勾写在脚尖，返修时分开描述踝部转折和脚趾方向。三次返修都依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。v2.4 右脚绷直，中幅袖口偏短。v2.5 和 v2.6 另附 [v2.3 无字底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.3-base.png)固定构图。v2.5 前掌过于靠近小腿。v2.6 右脚斜向左上方，趾根到趾端平顺，左膝仍完整露出。三幅排入 1400 × 1400 白底，垫面上下相隔 410 像素，按新图重新定位踝圈和左膝箭头。
 
