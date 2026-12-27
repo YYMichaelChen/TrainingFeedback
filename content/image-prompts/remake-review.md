@@ -72,7 +72,9 @@ v2.2 人物三次出图均依次附面容 v4、全身 v5、足部四视图 v6 �
 
 **[H04 深蹲小幅脉冲](squat.md#h04) v2** 的[无字底图](../image-samples/H04-squat-pulse-visual-v2-base.png)和[标注成图](../image-samples/H04-squat-pulse-visual-v2.png)均已由用户确认通过，尚未替换内置图。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三幅垫面随人物斜铺，双脚全掌踩实，双手在胸前轻合。以首幅浅蹲髋高为准，在三幅同一高度画短虚线。中幅吸气小幅下沉，末幅呼气回到原蹲位，髋旁两支短箭头只标出这段高度差。
 
-**[H05 深蹲保持＋外展](squat.md#h05) v2.3** 的[无字底图](../image-samples/H05-squat-hold-abduction-visual-v2.3-base.png)和[标注成图](../image-samples/H05-squat-hold-abduction-visual-v2.3.png)待用户确认。四次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6，局部返修另附底图。三幅正面浅蹲，垫子前沿水平，髋旁短虚线等高。首尾膝距相同，中幅双膝向外打开。两侧箭头按膝位变化绘制，略上移避开膝盖，末幅箭尖止于起始膝位上方。
+**[H05 深蹲保持＋外展](squat.md#h05) v2.5** 的[无字底图](../image-samples/H05-squat-hold-abduction-visual-v2.5-base.png)和[标注成图](../image-samples/H05-squat-hold-abduction-visual-v2.5.png)待用户确认。三幅正面浅蹲，垫子前沿水平，髋旁短虚线等高。首尾膝距相同，中幅双膝向外打开。两侧箭头按膝位变化绘制，略上移避开膝盖，末幅箭尖止于起始膝位上方。
+
+用户指出 [v2.3 成图](../image-samples/H05-squat-hold-abduction-visual-v2.3.png)有点“小肥脚”。两次返修均依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和 [v2.3 底图](../image-samples/H05-squat-hold-abduction-visual-v2.3-base.png)。v2.4 脚背稍长，趾缝仍偏深。选用 v2.5，三幅双脚从踝到趾根都有一段舒展的脚背，前掌较薄，趾端从内向外逐渐回收。三幅脚掌均贴垫，中幅踝距与首尾更接近。
 
 首稿中幅脚距偏宽，v2.1 首尾膝位改善，但中幅双膝打开偏大。v2.2 重画后中幅站距差异更明显。v2.3 以 v2.1 为底图收窄中幅双脚间距，三幅的前掌内外缘都贴垫，中幅双踝间距仍略窄于首尾。
 
