@@ -56,9 +56,13 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 
 **[G03 鸟狗式](kneeling-support.md#g03) v2.2** 的[无字底图](../image-samples/G03-bird-dog-visual-v2.2-base.png)和[标注成图](../image-samples/G03-bird-dog-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿裁到末幅垫边，第二稿末幅偏小且悬脚趾缝偏深。v2.2 首尾均为四点支撑，近侧左脚背贴垫，远侧右脚跟可见，前掌由近脚遮挡。末幅人物和垫子仍略小于首幅。中幅左掌、右膝和右脚背留在垫上，右臂前伸，左脚悬空。仅在右腕和左踝下方标出向两端伸长的水平方向。
 
-**[G04 跪姿冲肩](kneeling-support.md#g04) v2.3** 的[无字底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3-base.png)和[标注成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3.png)待用户确认。用户指出 [v2.2 成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2.png)的水平垫边与人物斜侧视角不符。保留 [v2.2 底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2-base.png)的人物和支点，三幅共用单独生成的紫色瑜伽垫。脚端稍远，手端稍近，首幅由膝朝手的虚线与近侧长边平行。肩部箭头仍先前移再下降，推起后沿原弯线后坐，避开下巴。
+**[G04 跪姿冲肩](kneeling-support.md#g04) v2.3** 的[无字底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3-base.png)和[标注成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3.png)均已由用户确认通过，尚未替换内置图。返修经验见[人物与垫面透视](visual-v2-common.md#人物与垫面透视)。用户指出 [v2.2 成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2.png)的水平垫边与人物斜侧视角不符。保留 [v2.2 底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2-base.png)的人物和支点，三幅共用单独生成的紫色瑜伽垫。脚端稍远，手端稍近，首幅由膝朝手的虚线与近侧长边平行。肩部箭头仍先前移再下降，推起后沿原弯线后坐，避开下巴。
 
 v2.2 人物三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿中幅髋偏高，第二稿近侧手膝偏后。v2.2 三幅手掌和脚背位置一致，近脚背贴垫，远脚跟可见，前掌被挡住。中幅近侧膝部轮廓仍比首尾略靠后，双膝着垫，屈肘后胸下留空。
+
+**[G05 熊式收膝卷腹＋后踢](kneeling-support.md#g05) v2.5** 的[无字底图](../image-samples/G05-bear-crunch-kickback-visual-v2.5-base.png)和[标注成图](../image-samples/G05-bear-crunch-kickback-visual-v2.5.png)待用户确认。每次依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6，局部返修另附底图。三幅垫面左远右近，双掌和左前掌支撑，左膝下方留白。首幅双脚勾趾，第二幅近侧右膝收向右肘、右脚悬在左小腿前，第三幅右腿向后伸至接近髋高。箭头分别跟踪右膝和右脚跟。
+
+早期试稿的支撑脚移到活动脚原位，另有一稿收膝时两脚几乎相碰。v2.5 中幅左前掌仍比首尾偏后，继续校准未改善，未采用后续试稿。返修时保持三幅垫角和双掌对齐，以首幅远侧左前掌为准，保留两脚间距及左膝下方空隙。
 
 | 创作号 | 数量 | 下次出图重点 |
 | --- | ---: | --- |
@@ -70,7 +74,7 @@ v2.2 人物三次出图均依次附面容 v4、全身 v5、足部四视图 v6 �
 | [G02 小幅猫牛式](kneeling-support.md#g02) | 1 | 两幅竖排，侧面略偏头端，手膝固定，脚背贴垫。对照中立和微拱背线，吸气微展用页脚说明。 |
 | [G03 鸟狗式](kneeling-support.md#g03) | 1 | 从人物左侧偏头端看。中幅近侧左掌撑垫、左腿向后伸，远侧右臂向前伸、右膝和脚背贴垫。收回落在原位。 |
 | [G04 跪姿冲肩](kneeling-support.md#g04) | 1 | 侧前 15°，垫子随人物左远右近，长边向右下微斜。首尾髋在膝后上方，中幅前移屈肘，胸下留空。双掌、双膝和脚背不移。推起后再后坐。 |
-| [G05 熊式收膝卷腹＋后踢](kneeling-support.md#g05) | 1 | 区分勾趾和悬空，保留支撑膝下的空隙。 |
+| [G05 熊式收膝卷腹＋后踢](kneeling-support.md#g05) | 1 | 右侧偏头端低机位，垫面左远右近，双掌和左前掌固定。左膝三幅都悬空，近侧右膝收向右肘，右腿再向后伸。 |
 | [H01–H07](squat.md) | 7 | 保持、脉冲、外展和扭转时脚位不变。H06 站起后才同步提踵。 |
 | [I01–I03](lunge-calf.md) | 3 | 分清后撤与交叉落点、前脚单独提踵与双脚同步提踵。 |
 | [J01–J04](hip-mobility.md) | 4 | 保留转髋时的腿脚归属、双脚掌相贴时的足外缘、4 字搭踝与半跪后脚背。 |
