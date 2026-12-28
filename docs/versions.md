@@ -62,12 +62,13 @@
 
 ### 0.9.7-dev.43 Windows x64 构建记录
 
-- 本地开发候选，源码 `cbb73d780c368cc727d2a09c731622909c59d2f2`。构建输入无未提交改动，未跟踪的制图工作文件和样图未纳入构建。使用[打包脚本](../packaging/build.ps1)和 `-Installer` 生成当前用户安装的 NSIS 安装包，包含 WebView2 离线安装程序。
+- 预发布构建，源码 `cbb73d780c368cc727d2a09c731622909c59d2f2`。构建输入无未提交改动，未跟踪的制图工作文件和样图未纳入构建。使用[打包脚本](../packaging/build.ps1)和 `-Installer` 生成当前用户安装的 NSIS 安装包，包含 WebView2 离线安装程序。
 - 安装包 `TrainingFeedback Desktop_0.9.7-dev.43_x64-setup.exe`，373221874 字节，未签名。SHA-256 为 `e2483915ad665404402c164a47777e85c4f3c753dfd9931e625c3fdee18dd010`。
 - 主程序 `training-feedback-desktop.exe`，77712896 字节，未签名。SHA-256 为 `ec2d534a48ce661c6b98b074c973afd0fd81b5a60117701027c2ed5433172e97`。
 - 相比上次安装包 0.9.6，50 张内置动作图均已更新。根格式 `1`、数据库 schema `3`、动作内容 `pilates-1`、动作指导 `v1` 和计划／证据合同 `1` 不变。
 - 首次下载 NSIS 超时，重试后完成打包。TypeScript、Vite、Rust release 编译和内置图文构建检查通过。构建目录含 50 个动作条目和 50 张缩略图，图片路径、图片与内容指纹均与源码清单一致。
-- 应用自动测试和人工测试均为 0 项。未安装或启动候选，未进行独立安装验收或外部专业内容审核，未上传 GitHub Release，不声明正式发布或公开兼容。
+- 应用自动测试和人工测试均为 0 项。未安装或启动候选，未进行独立安装验收或外部专业内容审核，不声明正式发布或公开兼容。
+- [GitHub Release v0.9.7-dev.43](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7-dev.43) 于 2026-12-28 预发布，标签指向上述构建源码，v0.9.6 保持 latest。Release ID 为 `500344481`，唯一公开附件 [TrainingFeedback.Desktop_0.9.7-dev.43_x64-setup.exe](https://github.com/YYMichaelChen/TrainingFeedback/releases/download/v0.9.7-dev.43/TrainingFeedback.Desktop_0.9.7-dev.43_x64-setup.exe) 的 ID 为 `956161073`。公开更新说明与发布稿一致，附件大小和 SHA-256 与本地一致，下载链接的 HEAD 请求返回 HTTP 200。
 
 ### 0.9.6 Windows x64 构建记录
 
