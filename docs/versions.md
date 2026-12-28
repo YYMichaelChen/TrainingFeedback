@@ -62,6 +62,16 @@
 
 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 为当前桌面正式版，沿用前序正式版 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 建立的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
+### 0.9.7-dev.45 Windows x64 构建记录
+
+- 预发布构建，源码 `caad4f0c439e4b319e30163f7654c0f379f11e1a`。构建输入无未提交改动。使用[打包脚本](../packaging/build.ps1)和 `-Installer` 生成当前用户安装的 NSIS 安装包，包含 WebView2 离线安装程序。
+- 安装包 `TrainingFeedback Desktop_0.9.7-dev.45_x64-setup.exe`，373365234 字节，未签名。SHA-256 为 `179431f3d4cfc0bfdf59489e86b5a9a3a51d253c912ae939e1917d1fbce761ec`。
+- 主程序 `training-feedback-desktop.exe`，77856256 字节，未签名。SHA-256 为 `8d379050d0c619885e21cd3e737de23e09ec1a7fee1a0913c45ea8a65af33020`。
+- 相比上次预发布安装包 0.9.7-dev.43，修复两套内置普拉提计划的失效动作引用，默认补齐两套内置计划并支持移除、重新添加和复制修改。根格式 `1`、数据库 schema `3`、动作内容 `pilates-1`、动作指导 `v1` 和计划／证据合同 `1` 不变。
+- `check_docs.py`（25 篇文档）、TypeScript、Vite、Rust release 编译和内置图文及计划引用构建检查通过。应用自动测试和人工测试均为 0 项，未进行独立安装验收、GUI 视觉验收或外部专业内容审核，不声明正式发布或公开兼容。
+- [GitHub Release v0.9.7-dev.45](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7-dev.45) 于 2026-12-28 预发布，标签指向上述构建源码，v0.9.6 保持 latest。Release ID 为 `500725534`，唯一公开附件 [TrainingFeedback.Desktop_0.9.7-dev.45_x64-setup.exe](https://github.com/YYMichaelChen/TrainingFeedback/releases/download/v0.9.7-dev.45/TrainingFeedback.Desktop_0.9.7-dev.45_x64-setup.exe) 的 ID 为 `957912736`。公开更新说明与发布稿一致，附件大小和 SHA-256 与本地一致，下载链接的 HEAD 请求返回 HTTP 200。
+- 经用户授权，用上述本地安装包在本机执行 NSIS 静默覆盖安装（`/S`，退出码 `0`），覆盖原 `0.9.7-dev.43` 安装。注册表 `DisplayVersion` 与 `D:\Program Files\TrainingFeedback Desktop\training-feedback-desktop.exe` 的 `FileVersion` 均为 `0.9.7-dev.45`，文件长度 77856256 字节；安装后未启动客户端，实际启动与界面行为未经观察。
+
 ### 0.9.7-dev.43 Windows x64 构建记录
 
 - 预发布构建，源码 `cbb73d780c368cc727d2a09c731622909c59d2f2`。构建输入无未提交改动，未跟踪的制图工作文件和样图未纳入构建。使用[打包脚本](../packaging/build.ps1)和 `-Installer` 生成当前用户安装的 NSIS 安装包，包含 WebView2 离线安装程序。
