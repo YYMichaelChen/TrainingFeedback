@@ -2,26 +2,25 @@
 
 [动作索引](README.md) · [重制纲领](visual-v2-common.md#重制顺序) · [教练参考图](visual-v2-common.md#教练参考图) · [已重制图的取舍](visual-v2-common.md#已重制图的取舍)
 
-以 [0.9.7-dev.42](../../docs/versions.md) 的 50 张内置成图为准。22 张已采用这轮重制风格，其中 4 张已有新样图，18 张沿用。另有 28 张仍为旧版。下表保留内置图供对照，尚未替换应用资源。
+[0.9.7-dev.43](../../docs/versions.md) 已将本轮 32 张标注成图换入[内置动作目录](../catalog.json)，另 18 张沿用。50 个创作号各对应一个动作和一张内置 PNG，图片路径不变。无字底图和试稿只供创作参考。
 
 ## 50 张图的创作进度
 
-按本轮最新样图归类，每个创作号只计一次。下文另按应用当前内置图分组。
+与 0.9.7-dev.42 相比，原有 22 张重制图中更新了 4 张，沿用 18 张，另外 28 张旧图全部换入本轮成图。每个创作号只计一次。用户确认和应用收录均不代表专业审核。
 
 | 状态 | 数量 | 创作号 |
 | --- | ---: | --- |
 | 沿用内置图 | 18 | A01、A02、A04–A07、B03、C01、C02、C04、C05、D01–D03、E01、E03、F01、F02 |
-| 新样图已确认通过 | 28 | A03、B01、B02、B04、C03、E02、F03–F05、G01–G04、H01–H07、I01–I03、J01–J04、K01 |
-| 按用户意见保留现版样图 | 1 | G05 |
-| 新样图待确认 | 3 | K02–K04 |
+| 用户确认通过并已换入 | 31 | A03、B01、B02、B04、C03、E02、F03–F05、G01–G04、H01–H07、I01–I03、J01–J04、K01–K04 |
+| 按用户意见保留并换入 v2.5 | 1 | G05 |
 
-## 已重画的 4 张样图
+## 再次重画并换入的 4 张
 
-用户已确认 B02、B01、B04 和 C03 v2.3 四张样图通过。这里记录的是样图取舍，不代表专业审核或应用内置图已经更新。
+B02 v2.1、B01 v2.2、B04 v2.1 和 C03 v2.3 已由用户确认通过。
 
 创作号链接到动作提示词。底图由 imagegen 重新生成，成图按新底图的关节位置叠印标注。
 
-| 创作号 | 动作与当前内置图 | 新样图 | 新旧对照 |
+| 创作号 | 动作与当前内置图 | 对应样图 | 新旧对照 |
 | --- | --- | --- | --- |
 | [B02](seated-supported.md#b02) | [卷腹踩单车](../images/23-seated-supported-bicycle.png) | [成图](../image-samples/B02-seated-supported-bicycle-visual-v2.1.png) · [底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png) | 原图前掌接近裸肤色。新版保持黑纱从小腿连续到趾端，先伸右腿，末行右腿收回、左腿伸出，箭头分上下两条。 |
 | [B01](seated-supported.md#b01) | [卷腹伸腿](../images/22-seated-supported-leg-extension.png) | [成图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2.png) · [底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png) | 原图并腿伸出时有深色重边。新版用近远遮挡区分两腿，回程箭头指向悬空的踝部，留出双脚轮廓。 |
@@ -51,63 +50,63 @@ v2.3 已按[四图顺序](visual-v2-common.md#教练参考图)附面容 v4、全
 | [E01、E03](side-support.md) | 2 | E01 脚跟接触点和前掌间隙清楚。E03 六幅人物较小，支撑脚和抬腿路径仍可辨。 |
 | [F01、F02](core-control.md) | 2 | 下肋手位、对侧伸展和悬空间隙清楚。F02 远脚细节较少，保留斜俯视带来的自然缩短。 |
 
-## 内置图仍为旧版的 28 张
+## 由旧版换入新图的 28 张
 
-这些动作已更新独立提示词。试稿只作取舍参考，不能据此把内置图记为已更新。
+各动作首段的标注成图为本轮换入版本。后文保留早期试稿与返修原因。
 
-**[A03 蝴蝶臀桥](glute-bridge.md#a03) v2.5** 的[无字底图](../image-samples/A03-frog-bridge-visual-v2.5-base.png)和[标注成图](../image-samples/A03-frog-bridge-visual-v2.5.png)均已由用户确认通过，尚未替换内置图。用户指出 [v2.2 成图](../image-samples/A03-frog-bridge-visual-v2.2.png)的高机位看不清抬髋。三次返修均按顺序附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。v2.3 过于接近正侧视，双脚像并排平踩。v2.4 只见脚跟支撑，脚尖翘起。
+**[A03 蝴蝶臀桥](glute-bridge.md#a03) v2.5** 的[无字底图](../image-samples/A03-frog-bridge-visual-v2.5-base.png)和[标注成图](../image-samples/A03-frog-bridge-visual-v2.5.png)均已由用户确认通过。用户指出 [v2.2 成图](../image-samples/A03-frog-bridge-visual-v2.2.png)的高机位看不清抬髋。三次返修均按顺序附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。v2.3 过于接近正侧视，双脚像并排平踩。v2.4 只见脚跟支撑，脚尖翘起。
 
 v2.5 从侧面偏足端低位观察，首尾臀部贴垫，中行手臂上方露出臀下空隙。双膝外开，近脚外缘贴垫，远脚露出部分脚背与趾端。按肩和脚跟对齐，整行平移到纵向间隔 478 像素的位置，用首行空垫边缘补齐末行右下角。按近侧臀缘重画往返弧线，避开腕部。
 
 返修前的三版底图也按相同顺序附四张标准图。斜看时首稿近膝遮挡小腿，垫角被裁，第二稿垫边在手旁弯折。[v2.2 底图](../image-samples/A03-frog-bridge-visual-v2.2-base.png)从右侧高处正对腰部，垫子长边水平，三行对应角约相隔 500 像素。
 
-**[E02 跪撑侧平板腿外展](side-support.md#e02) v2.5** 的[无字底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.5-base.png)和[标注成图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.5.png)均已由用户确认通过，尚未替换内置图。用户指出 [v2.2 成图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.2.png)的头部向上抬。三次返修均按顺序附四张人物标准图，首次另附 [v2.2 底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.2-base.png)，后两次另附 [v2.3 底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.3-base.png)。v2.3 脸仍偏正，v2.4 头偏低。v2.5 三行头颈顺躯干自然延伸，马尾下垂。左前臂和左膝支撑，左脚在膝后露出跟部和外缘。右脚首尾悬空，中行抬高。按右踝位置重画往返弧线，右侧短注避开马尾。
+**[E02 跪撑侧平板腿外展](side-support.md#e02) v2.5** 的[无字底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.5-base.png)和[标注成图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.5.png)均已由用户确认通过。用户指出 [v2.2 成图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.2.png)的头部向上抬。三次返修均按顺序附四张人物标准图，首次另附 [v2.2 底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.2-base.png)，后两次另附 [v2.3 底图](../image-samples/E02-kneeling-side-plank-abduction-visual-v2.3-base.png)。v2.3 脸仍偏正，v2.4 头偏低。v2.5 三行头颈顺躯干自然延伸，马尾下垂。左前臂和左膝支撑，左脚在膝后露出跟部和外缘。右脚首尾悬空，中行抬高。按右踝位置重画往返弧线，右侧短注避开马尾。
 
 返修前的三版底图也按相同顺序附四张标准图。首稿右脚趾与垫边相接，第二稿中行脚背与小腿近乎连成直线。v2.2 从胸前略偏头端看，垫面左远右近，三行对应角约相隔 420 像素。
 
-**[F03 仰卧直腿开合](core-control.md#f03) v2.1** 的[无字底图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1-base.png)和[标注成图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。中幅箭头从并腿时的双踝位置向外展开，右幅沿原弧收回，箭尖避开脚踝轮廓。
+**[F03 仰卧直腿开合](core-control.md#f03) v2.1** 的[无字底图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1-base.png)和[标注成图](../image-samples/F03-supine-straight-leg-open-close-visual-v2.1.png)均已由用户确认通过。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。中幅箭头从并腿时的双踝位置向外展开，右幅沿原弧收回，箭尖避开脚踝轮廓。
 
-**[F04 祈祷式卷腹](core-control.md#f04) v2.1** 的[无字底图](../image-samples/F04-prayer-crunch-visual-v2.1-base.png)和[标注成图](../image-samples/F04-prayer-crunch-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。保留用户选定的整张底图，按每行双脚和垫角分别定位。三行双脚跟和前掌都贴垫，首尾肩背放下、双掌向上，中行肩胛离垫、合掌向膝间伸。弧线止于指尖旁，回程沿原弧返回，手与膝之间保持留白。
+**[F04 祈祷式卷腹](core-control.md#f04) v2.1** 的[无字底图](../image-samples/F04-prayer-crunch-visual-v2.1-base.png)和[标注成图](../image-samples/F04-prayer-crunch-visual-v2.1.png)均已由用户确认通过。保留用户选定的整张底图，按每行双脚和垫角分别定位。三行双脚跟和前掌都贴垫，首尾肩背放下、双掌向上，中行肩胛离垫、合掌向膝间伸。弧线止于指尖旁，回程沿原弧返回，手与膝之间保持留白。
 
-**[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)和[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)均已由用户确认通过，尚未替换内置图。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
+**[F05 低船式拍臂](core-control.md#f05) v2.1** 的[无字底图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1-base.png)和[标注成图](../image-samples/F05-low-boat-arm-pulses-visual-v2.1.png)均已由用户确认通过。底图按顺序附了面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三行均为水平正侧视，远侧手脚由近侧遮住。按垫边对齐腕位，第二行在腕旁画一支向下的短箭头，第三行沿原路向上，保留掌膝间隙。
 
-**[G01 跪姿臀冲](kneeling-support.md#g01) v2.2** 的[无字底图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2-base.png)和[标注成图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。v2.1 中幅近侧脚短粗，返修时依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和原底图，调整了脚跟与前掌的轮廓。标注以近侧膝为圆心，中幅向左后下方画至后坐髋位，末幅沿原弧回到膝正上方，避开扶髋的手和臀跟间隙。
+**[G01 跪姿臀冲](kneeling-support.md#g01) v2.2** 的[无字底图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2-base.png)和[标注成图](../image-samples/G01-kneeling-hip-thrust-visual-v2.2.png)均已由用户确认通过。v2.1 中幅近侧脚短粗，返修时依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和原底图，调整了脚跟与前掌的轮廓。标注以近侧膝为圆心，中幅向左后下方画至后坐髋位，末幅沿原弧回到膝正上方，避开扶髋的手和臀跟间隙。
 
-**[G02 小幅猫牛式](kneeling-support.md#g02) v2.2** 的[两幅底图](../image-samples/G02-small-cat-cow-visual-v2.2-base.png)和[标注成图](../image-samples/G02-small-cat-cow-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。沿用 [v2.1 底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)的前两幅，整体等比放大。按手膝和垫边对齐，第二幅箭头从中立背线向上指到微拱最高点。页脚说明吸气微展背和一拱一展计一次，中立摆位不计次。
+**[G02 小幅猫牛式](kneeling-support.md#g02) v2.2** 的[两幅底图](../image-samples/G02-small-cat-cow-visual-v2.2-base.png)和[标注成图](../image-samples/G02-small-cat-cow-visual-v2.2.png)均已由用户确认通过。沿用 [v2.1 底图](../image-samples/G02-small-cat-cow-visual-v2.1-base.png)的前两幅，整体等比放大。按手膝和垫边对齐，第二幅箭头从中立背线向上指到微拱最高点。页脚说明吸气微展背和一拱一展计一次，中立摆位不计次。
 
 首稿中立位与微展背过于相似，马尾贴背。v2.1 重画时依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。用户确认底图后，在[三幅成图](../image-samples/G02-small-cat-cow-visual-v2.1.png)中指出第三幅肋缘过于突出，决定只保留中立准备和呼气微拱背。两幅近侧脚背贴垫，远侧可见小腿和脚跟，前掌和趾端由近脚遮住。
 
-**[G03 鸟狗式](kneeling-support.md#g03) v2.2** 的[无字底图](../image-samples/G03-bird-dog-visual-v2.2-base.png)和[标注成图](../image-samples/G03-bird-dog-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿裁到末幅垫边，第二稿末幅偏小且悬脚趾缝偏深。v2.2 首尾均为四点支撑，近侧左脚背贴垫，远侧右脚跟可见，前掌由近脚遮挡。末幅人物和垫子仍略小于首幅。中幅左掌、右膝和右脚背留在垫上，右臂前伸，左脚悬空。仅在右腕和左踝下方标出向两端伸长的水平方向。
+**[G03 鸟狗式](kneeling-support.md#g03) v2.2** 的[无字底图](../image-samples/G03-bird-dog-visual-v2.2-base.png)和[标注成图](../image-samples/G03-bird-dog-visual-v2.2.png)均已由用户确认通过。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿裁到末幅垫边，第二稿末幅偏小且悬脚趾缝偏深。v2.2 首尾均为四点支撑，近侧左脚背贴垫，远侧右脚跟可见，前掌由近脚遮挡。末幅人物和垫子仍略小于首幅。中幅左掌、右膝和右脚背留在垫上，右臂前伸，左脚悬空。仅在右腕和左踝下方标出向两端伸长的水平方向。
 
-**[G04 跪姿冲肩](kneeling-support.md#g04) v2.3** 的[无字底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3-base.png)和[标注成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3.png)均已由用户确认通过，尚未替换内置图。返修经验见[人物与垫面透视](visual-v2-common.md#人物与垫面透视)。用户指出 [v2.2 成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2.png)的水平垫边与人物斜侧视角不符。保留 [v2.2 底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2-base.png)的人物和支点，三幅共用单独生成的紫色瑜伽垫。脚端稍远，手端稍近，首幅由膝朝手的虚线与近侧长边平行。肩部箭头仍先前移再下降，推起后沿原弯线后坐，避开下巴。
+**[G04 跪姿冲肩](kneeling-support.md#g04) v2.3** 的[无字底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3-base.png)和[标注成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.3.png)均已由用户确认通过。返修经验见[人物与垫面透视](visual-v2-common.md#人物与垫面透视)。用户指出 [v2.2 成图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2.png)的水平垫边与人物斜侧视角不符。保留 [v2.2 底图](../image-samples/G04-kneeling-rock-back-push-up-visual-v2.2-base.png)的人物和支点，三幅共用单独生成的紫色瑜伽垫。脚端稍远，手端稍近，首幅由膝朝手的虚线与近侧长边平行。肩部箭头仍先前移再下降，推起后沿原弯线后坐，避开下巴。
 
 v2.2 人物三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿中幅髋偏高，第二稿近侧手膝偏后。v2.2 三幅手掌和脚背位置一致，近脚背贴垫，远脚跟可见，前掌被挡住。中幅近侧膝部轮廓仍比首尾略靠后，双膝着垫，屈肘后胸下留空。
 
-**[G05 熊式收膝卷腹＋后踢](kneeling-support.md#g05) v2.5** 的[无字底图](../image-samples/G05-bear-crunch-kickback-visual-v2.5-base.png)和[标注成图](../image-samples/G05-bear-crunch-kickback-visual-v2.5.png)按用户意见保留现版，尚未替换内置图。每次依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6，局部返修另附底图。三幅垫面左远右近，双掌和左前掌支撑，左膝下方留白。首幅双脚勾趾，第二幅近侧右膝收向右肘、右脚悬在左小腿前，第三幅右腿向后伸至接近髋高。箭头分别跟踪右膝和右脚跟。
+**[G05 熊式收膝卷腹＋后踢](kneeling-support.md#g05) v2.5** 的[无字底图](../image-samples/G05-bear-crunch-kickback-visual-v2.5-base.png)和[标注成图](../image-samples/G05-bear-crunch-kickback-visual-v2.5.png)按用户意见保留现版。每次依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6，局部返修另附底图。三幅垫面左远右近，双掌和左前掌支撑，左膝下方留白。首幅双脚勾趾，第二幅近侧右膝收向右肘、右脚悬在左小腿前，第三幅右腿向后伸至接近髋高。箭头分别跟踪右膝和右脚跟。
 
 早期试稿的支撑脚移到活动脚原位，另有一稿收膝时两脚几乎相碰。v2.5 中幅左前掌仍比首尾偏后，继续校准未改善，未采用后续试稿。返修时保持三幅垫角和双掌对齐，以首幅远侧左前掌为准，保留两脚间距及左膝下方空隙。
 
-**[H01 椅子深蹲](squat.md#h01) v2.2** 的[无字底图](../image-samples/H01-chair-squat-visual-v2.2-base.png)和[标注成图](../image-samples/H01-chair-squat-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿臀部与椅面的接触不清，第二稿中幅脚位偏前。v2.2 首尾站立，中幅臀部下缘接触紫色坐面，背部离开靠背。三幅双脚的脚跟和前掌均着地，中幅近侧脚跟与椅脚的间距仍稍大。以近侧脚跟为参照，后坐箭头向左下指到臀侧，站起箭头沿原路返回，露出接触处。
+**[H01 椅子深蹲](squat.md#h01) v2.2** 的[无字底图](../image-samples/H01-chair-squat-visual-v2.2-base.png)和[标注成图](../image-samples/H01-chair-squat-visual-v2.2.png)均已由用户确认通过。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿臀部与椅面的接触不清，第二稿中幅脚位偏前。v2.2 首尾站立，中幅臀部下缘接触紫色坐面，背部离开靠背。三幅双脚的脚跟和前掌均着地，中幅近侧脚跟与椅脚的间距仍稍大。以近侧脚跟为参照，后坐箭头向左下指到臀侧，站起箭头沿原路返回，露出接触处。
 
-**[H02 徒手深蹲](squat.md#h02) v2** 的[无字底图](../image-samples/H02-bodyweight-squat-visual-v2-base.png)和[标注成图](../image-samples/H02-bodyweight-squat-visual-v2.png)均已由用户确认通过，尚未替换内置图。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三幅独立斜铺防滑垫，近侧右脚和远侧左脚的脚跟、前掌均踩实。中幅双臂前伸，髋向后下方移动。末幅手臂垂回髋侧，回程箭头向外平移避开手腕。页脚的宽距、窄距足印并列展示，主图蹲起全程保持同一站距。
+**[H02 徒手深蹲](squat.md#h02) v2** 的[无字底图](../image-samples/H02-bodyweight-squat-visual-v2-base.png)和[标注成图](../image-samples/H02-bodyweight-squat-visual-v2.png)均已由用户确认通过。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三幅独立斜铺防滑垫，近侧右脚和远侧左脚的脚跟、前掌均踩实。中幅双臂前伸，髋向后下方移动。末幅手臂垂回髋侧，回程箭头向外平移避开手腕。页脚的宽距、窄距足印并列展示，主图蹲起全程保持同一站距。
 
-**[H03 深蹲保持](squat.md#h03) v2** 的[无字底图](../image-samples/H03-squat-hold-visual-v2-base.png)和[标注成图](../image-samples/H03-squat-hold-visual-v2.png)均已由用户确认通过，尚未替换内置图。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。两幅垫面随人物斜铺，双脚全掌着垫。左幅站稳，右幅双手在胸前轻合，髋部高于膝盖。只在两幅之间画流程箭头。右幅用水平短虚线标出保持时的髋高，配无数字秒表，提示到位后计时、自然呼吸。
+**[H03 深蹲保持](squat.md#h03) v2** 的[无字底图](../image-samples/H03-squat-hold-visual-v2-base.png)和[标注成图](../image-samples/H03-squat-hold-visual-v2.png)均已由用户确认通过。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。两幅垫面随人物斜铺，双脚全掌着垫。左幅站稳，右幅双手在胸前轻合，髋部高于膝盖。只在两幅之间画流程箭头。右幅用水平短虚线标出保持时的髋高，配无数字秒表，提示到位后计时、自然呼吸。
 
-**[H04 深蹲小幅脉冲](squat.md#h04) v2** 的[无字底图](../image-samples/H04-squat-pulse-visual-v2-base.png)和[标注成图](../image-samples/H04-squat-pulse-visual-v2.png)均已由用户确认通过，尚未替换内置图。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三幅垫面随人物斜铺，双脚全掌踩实，双手在胸前轻合。以首幅浅蹲髋高为准，在三幅同一高度画短虚线。中幅吸气小幅下沉，末幅呼气回到原蹲位，髋旁两支短箭头只标出这段高度差。
+**[H04 深蹲小幅脉冲](squat.md#h04) v2** 的[无字底图](../image-samples/H04-squat-pulse-visual-v2-base.png)和[标注成图](../image-samples/H04-squat-pulse-visual-v2.png)均已由用户确认通过。出图依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三幅垫面随人物斜铺，双脚全掌踩实，双手在胸前轻合。以首幅浅蹲髋高为准，在三幅同一高度画短虚线。中幅吸气小幅下沉，末幅呼气回到原蹲位，髋旁两支短箭头只标出这段高度差。
 
-**[H05 深蹲保持＋外展](squat.md#h05) v2.5** 的[无字底图](../image-samples/H05-squat-hold-abduction-visual-v2.5-base.png)和[标注成图](../image-samples/H05-squat-hold-abduction-visual-v2.5.png)均已由用户确认通过，尚未替换内置图。三幅正面浅蹲，垫子前沿水平，髋旁短虚线等高。首尾膝距相同，中幅双膝向外打开。两侧箭头按膝位变化绘制，略上移避开膝盖，末幅箭尖止于起始膝位上方。
+**[H05 深蹲保持＋外展](squat.md#h05) v2.5** 的[无字底图](../image-samples/H05-squat-hold-abduction-visual-v2.5-base.png)和[标注成图](../image-samples/H05-squat-hold-abduction-visual-v2.5.png)均已由用户确认通过。三幅正面浅蹲，垫子前沿水平，髋旁短虚线等高。首尾膝距相同，中幅双膝向外打开。两侧箭头按膝位变化绘制，略上移避开膝盖，末幅箭尖止于起始膝位上方。
 
 用户指出 [v2.3 成图](../image-samples/H05-squat-hold-abduction-visual-v2.3.png)有点“小肥脚”。两次返修均依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和 [v2.3 底图](../image-samples/H05-squat-hold-abduction-visual-v2.3-base.png)。v2.4 脚背稍长，趾缝仍偏深。选用 v2.5，三幅双脚从踝到趾根都有一段舒展的脚背，前掌较薄，趾端从内向外逐渐回收。三幅脚掌均贴垫，中幅踝距与首尾更接近。
 
 首稿中幅脚距偏宽，v2.1 首尾膝位改善，但中幅双膝打开偏大。v2.2 重画后中幅站距差异更明显。v2.3 以 v2.1 为底图收窄中幅双脚间距，三幅的前掌内外缘都贴垫，中幅双踝间距仍略窄于首尾。
 
-**[H06 相扑深蹲提踵](squat.md#h06) v2.2** 的[无字底图](../image-samples/H06-sumo-squat-calf-raise-visual-v2.2-base.png)和[标注成图](../image-samples/H06-sumo-squat-calf-raise-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿中幅近侧脚跟下的空隙不清楚，v2.1 远侧脚跟抬得偏低。v2.2 垫子沿宽站的双脚连线横铺，近侧右脚可见脚背，远侧左脚可见内侧足弓。首幅蹲位两脚跟和前掌踩实，中幅直立时两脚跟离垫，前掌和趾端仍贴垫，远侧跟下空隙略小。末幅保持直立，两跟落回垫面。以各自前掌为参照，在跟旁画提踵和落跟的短箭头，露出跟下空隙。
+**[H06 相扑深蹲提踵](squat.md#h06) v2.2** 的[无字底图](../image-samples/H06-sumo-squat-calf-raise-visual-v2.2-base.png)和[标注成图](../image-samples/H06-sumo-squat-calf-raise-visual-v2.2.png)均已由用户确认通过。三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿中幅近侧脚跟下的空隙不清楚，v2.1 远侧脚跟抬得偏低。v2.2 垫子沿宽站的双脚连线横铺，近侧右脚可见脚背，远侧左脚可见内侧足弓。首幅蹲位两脚跟和前掌踩实，中幅直立时两脚跟离垫，前掌和趾端仍贴垫，远侧跟下空隙略小。末幅保持直立，两跟落回垫面。以各自前掌为参照，在跟旁画提踵和落跟的短箭头，露出跟下空隙。
 
-**[H07 宽距深蹲扭转](squat.md#h07) v2.2** 的[无字底图](../image-samples/H07-wide-squat-twist-visual-v2.2-base.png)和[标注成图](../image-samples/H07-wide-squat-twist-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。三幅正面宽距浅蹲，各自垫子前沿水平。中幅正对前方，左幅向本人右转，右幅向本人左转，脸和合掌随胸口转动。三幅骨盆朝前，髋高和膝距基本一致，双脚脚背可见，脚跟和前掌贴垫。两端的短弧从各自中线向外，放在合掌下方，避开前臂。幅间不画流程箭头，页脚提示从中间开始，回中再换向。
+**[H07 宽距深蹲扭转](squat.md#h07) v2.2** 的[无字底图](../image-samples/H07-wide-squat-twist-visual-v2.2-base.png)和[标注成图](../image-samples/H07-wide-squat-twist-visual-v2.2.png)均已由用户确认通过。三幅正面宽距浅蹲，各自垫子前沿水平。中幅正对前方，左幅向本人右转，右幅向本人左转，脸和合掌随胸口转动。三幅骨盆朝前，髋高和膝距基本一致，双脚脚背可见，脚跟和前掌贴垫。两端的短弧从各自中线向外，放在合掌下方，避开前臂。幅间不画流程箭头，页脚提示从中间开始，回中再换向。
 
 用户指出 [v2 成图](../image-samples/H07-wide-squat-twist-visual-v2.png)又出现了“小肥脚”。原图垫面纵深浅，脚背短，趾缝较深。两次返修均依次附面容 v4、全身 v5、足部四视图 v6、悬空斜侧特写 v6 和 [v2 底图](../image-samples/H07-wide-squat-twist-visual-v2-base.png)。v2.1 脚背较长，大脚趾前缘仍偏圆。选用 v2.2，三幅都增加了脚背和垫面的纵深，前掌更薄，细纱覆住趾缝，趾端从内向外逐渐回收。
 
-**[I01 后撤弓步＋交叉弓步](lunge-calf.md#i01) v2.19** 的[无字底图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.19-base.png)和[标注成图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.19.png)均已由用户确认通过，尚未替换内置图。正面略俯看，三张垫子前沿水平。短横线标出左脚，紫点跟随右踝。中、右幅都能从左髋沿前腿看到踩实的左脚。末幅右膝部分被前腿遮住，右小腿从后方穿过，右踝和前掌露在左脚的画面右上方。页脚脚尖朝下，两条路径分别从站立右脚出发。
+**[I01 后撤弓步＋交叉弓步](lunge-calf.md#i01) v2.19** 的[无字底图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.19-base.png)和[标注成图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.19.png)均已由用户确认通过。正面略俯看，三张垫子前沿水平。短横线标出左脚，紫点跟随右踝。中、右幅都能从左髋沿前腿看到踩实的左脚。末幅右膝部分被前腿遮住，右小腿从后方穿过，右踝和前掌露在左脚的画面右上方。页脚脚尖朝下，两条路径分别从站立右脚出发。
 
 用户认为 [v2.16 成图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.16.png)末幅的支撑腿看起来像换了侧，要求重写提示词。v2.17 至 v2.19 每次只依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6，从空白画人物和垫子，未沿用 [v2.16 底图](../image-samples/I01-reverse-lunge-curtsy-lunge-visual-v2.16-base.png)。v2.17 前脚趾端偏圆，v2.18 末幅后脚没有越过前脚。v2.19 先指定两脚落点，末幅两脚之间可见垫面。三幅左脚相对垫边的位置略有偏差。
 
@@ -121,23 +120,23 @@ v2.10 至 v2.15 六次出图均依次附面容 v4、全身 v5、足部四视图 
 
 I01 初稿至 v2.3 的四次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿中幅后跟被挡，v2.1 后脚贴近垫边，末幅脚背偏短。v2.2 略增机位偏角，v2.3 另附 v2.2 底图调整垫面。v2.4 以固定的左踝为准，首幅垫边向右、末幅垫边向左各调整 26 像素，保留人物和脚下接触阴影。末幅左脚尖比首幅稍靠近垫子前缘。
 
-**[I02 固定弓步前脚提踵](lunge-calf.md#i02) v2** 的[无字底图](../image-samples/I02-lunge-calf-raise-visual-v2-base.png)和[标注成图](../image-samples/I02-lunge-calf-raise-visual-v2.png)均已由用户确认通过，尚未替换内置图。依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6 重新绘制。底图为横幅，等比排进方形画布。教练朝左，左脚在前，垫子左近右远。首尾左脚跟和前掌贴垫，中幅左前掌仍贴垫，左跟下方留空。三幅右膝悬空，右脚跟抬起，右前掌和趾段压垫。髋旁短虚线等高，升降箭头放在左脚跟旁，页脚注明前脚跟落地计前侧一次。
+**[I02 固定弓步前脚提踵](lunge-calf.md#i02) v2** 的[无字底图](../image-samples/I02-lunge-calf-raise-visual-v2-base.png)和[标注成图](../image-samples/I02-lunge-calf-raise-visual-v2.png)均已由用户确认通过。依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6 重新绘制。底图为横幅，等比排进方形画布。教练朝左，左脚在前，垫子左近右远。首尾左脚跟和前掌贴垫，中幅左前掌仍贴垫，左跟下方留空。三幅右膝悬空，右脚跟抬起，右前掌和趾段压垫。髋旁短虚线等高，升降箭头放在左脚跟旁，页脚注明前脚跟落地计前侧一次。
 
-**[I03 扶墙提踵](lunge-calf.md#i03) v2.5** 的[无字底图](../image-samples/I03-wall-supported-calf-raise-visual-v2.5-base.png)和[标注成图](../image-samples/I03-wall-supported-calf-raise-visual-v2.5.png)均已由用户确认通过，尚未替换内置图。镜头在正后方，教练正对墙，马尾沿背部中线垂下，双掌在肩外侧对称贴墙，肩髋与水平墙脚线平行。首尾双跟等高落地。中幅两侧足跟同步抬起，露出部分足底，头、肩和髋一起升高。前掌着地处从背面只能看到后缘，趾尖自然遮挡。两组箭头放在脚跟外侧，双脚一起抬起再落回算一次。
+**[I03 扶墙提踵](lunge-calf.md#i03) v2.5** 的[无字底图](../image-samples/I03-wall-supported-calf-raise-visual-v2.5-base.png)和[标注成图](../image-samples/I03-wall-supported-calf-raise-visual-v2.5.png)均已由用户确认通过。镜头在正后方，教练正对墙，马尾沿背部中线垂下，双掌在肩外侧对称贴墙，肩髋与水平墙脚线平行。首尾双跟等高落地。中幅两侧足跟同步抬起，露出部分足底，头、肩和髋一起升高。前掌着地处从背面只能看到后缘，趾尖自然遮挡。两组箭头放在脚跟外侧，双脚一起抬起再落回算一次。
 
 六次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿远侧脚跟被挡，v2.1 试排的落跟箭头容易指向近侧脚背，v2.2 踝间更窄。用户指出 v2.3 看起来像侧身扶墙，图中墙脚线和双脚连线斜向相反。v2.4 改从右后方看，头和脚尖仍显得偏右。v2.5 改从正后方看，按双手、双肩、骨盆和两脚跟的左右对称关系重画。
 
-**[J01 坐姿90/90髋转换](hip-mobility.md#j01) v2.3** 的[无字底图](../image-samples/J01-seated-90-90-switch-visual-v2.3-base.png)和[标注成图](../image-samples/J01-seated-90-90-switch-visual-v2.3.png)均已由用户确认通过，尚未替换内置图。中幅为起点，双膝朝上，两脚分开踩垫。左幅本人左小腿横在身前，左脚在画面左下，右小腿向后折，右脚在左上。右幅本人右腿在前，右脚在画面右下，左脚在右上。两端各从中幅对应膝位画两条短弧，避开掌缘和膝关节。到达目标侧计该侧一次，回中不计。
+**[J01 坐姿90/90髋转换](hip-mobility.md#j01) v2.3** 的[无字底图](../image-samples/J01-seated-90-90-switch-visual-v2.3-base.png)和[标注成图](../image-samples/J01-seated-90-90-switch-visual-v2.3.png)均已由用户确认通过。中幅为起点，双膝朝上，两脚分开踩垫。左幅本人左小腿横在身前，左脚在画面左下，右小腿向后折，右脚在左上。右幅本人右腿在前，右脚在画面右下，左脚在右上。两端各从中幅对应膝位画两条短弧，避开掌缘和膝关节。到达目标侧计该侧一次，回中不计。
 
 用户指出 [v2.2 成图](../image-samples/J01-seated-90-90-switch-visual-v2.2.png)三幅垫子朝向不一致。[底图](../image-samples/J01-seated-90-90-switch-visual-v2.2-base.png)的左右两垫从远端到近端分别向外偏约 7 像素。v2.3 依次附四张人物标准图和 v2.2 底图生成空垫，校正后将[同一垫面](../image-samples/J01-seated-90-90-switch-visual-v2.3-mat.png)放在 1254 × 1254 底图的 (23, 568)、(426, 568)、(829, 568)，坐标取空垫图层左上角。三幅原有的人物、支点和标注位置不变。远端、中段、近端的对应垫边均相隔 403 像素。
 
 三次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿侧后膝压到垫边，v2.1 两端的后脚与手掌重叠，前脚过于绷直。v2.2 双掌收在臀后，仅露出掌缘。前脚向垫子近边自然转折，后脚可见跟部和外缘，朝远处的趾段因透视显得较短。
 
-**[J02 蝴蝶式](hip-mobility.md#j02) v2.2** 的[无字底图](../image-samples/J02-butterfly-stretch-visual-v2.2-base.png)和[标注成图](../image-samples/J02-butterfly-stretch-visual-v2.2.png)均已由用户确认通过，尚未替换内置图。左幅坐直，双手轻扶同侧小腿下端。右幅示范按需从髋部略前倾，双膝向外自然下降，手肘不压膝。两幅双脚掌相贴，接触线、足外缘和脚背可见，踝与趾端位置基本一致。右幅胸骨和膝旁的短箭头只示意进入保持位的方向。
+**[J02 蝴蝶式](hip-mobility.md#j02) v2.2** 的[无字底图](../image-samples/J02-butterfly-stretch-visual-v2.2-base.png)和[标注成图](../image-samples/J02-butterfly-stretch-visual-v2.2.png)均已由用户确认通过。左幅坐直，双手轻扶同侧小腿下端。右幅示范按需从髋部略前倾，双膝向外自然下降，手肘不压膝。两幅双脚掌相贴，接触线、足外缘和脚背可见，踝与趾端位置基本一致。右幅胸骨和膝旁的短箭头只示意进入保持位的方向。
 
 两次人物出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿脚背偏短，趾端像并排踩地。v2.1 提高正面机位，露出从跟部到趾端的接触线，但膝部超出原垫边。v2.2 保留人物位置，沿用 J01 制作时生成的空垫素材，按双膝最大展开范围调整透视。将[同一张横垫](../image-samples/J02-butterfly-stretch-visual-v2.2-mat.png)分别置于 1254 × 1254 底图的 (15, 632) 和 (626, 632)。远端、中段、近端的对应边均相隔 611 像素。
 
-**[J03 仰卧4字臀部拉伸](hip-mobility.md#j03) v2.11** 使用用户指定的[无字底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11-base.png)（原图文件名以 `exec-b01fa294` 开头）。用户已确认底图和[标注成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11.png)均通过，尚未替换内置图。保留整张原图，等比排版后重新定位两处右踝搭点和中幅左膝旁的短箭头。左幅左脚平踩，中幅左脚离垫，足底朝向镜头，脚趾在上、脚跟在下，左小腿遮住相扣的手指。右幅解开后双脚平踩。
+**[J03 仰卧4字臀部拉伸](hip-mobility.md#j03) v2.11** 使用用户指定的[无字底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11-base.png)（原图文件名以 `exec-b01fa294` 开头）。用户已确认底图和[标注成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.11.png)均通过。保留整张原图，等比排版后重新定位两处右踝搭点和中幅左膝旁的短箭头。左幅左脚平踩，中幅左脚离垫，足底朝向镜头，脚趾在上、脚跟在下，左小腿遮住相扣的手指。右幅解开后双脚平踩。
 
 上次选错了[底图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9-base.png)，[v2.9 成图](../image-samples/J03-supine-figure-four-stretch-visual-v2.9.png)中幅的左脚在叠印前就已脚跟在上、脚趾在下。叠印前先对照用户指定的原图和文件名，分清交叉的右脚与抬起的左脚，叠印后再核对同一幅中足跟与趾端的上下关系。
 
@@ -147,15 +146,15 @@ I01 初稿至 v2.3 的四次出图均依次附面容 v4、全身 v5、足部四�
 
 四次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿右前臂从右腿外绕过。v2.1 右踝与左膝重叠，v2.2 右脚跟遮住了左小腿。v2.3 明确右脚在画面中位于左膝靠头一侧，左膝和左小腿轮廓连续可见。三行整幅平移排入 1620 × 1620 白底，垫面上下相隔 475 像素，沿用首行垫边补齐末行右下角。
 
-**[J04 半跪髋屈肌拉伸](hip-mobility.md#j04) v2.3** 的[无字底图](../image-samples/J04-half-kneeling-hip-flexor-stretch-visual-v2.3-base.png)和[标注成图](../image-samples/J04-half-kneeling-hip-flexor-stretch-visual-v2.3.png)均已由用户确认通过，尚未替换内置图。首幅右髋在右膝上方，中幅躯干保持直立，骨盆按需小幅前移，末幅退回半跪起点。三幅左脚跟和前掌踩实，右膝、右小腿和右脚背贴垫，右脚跟朝上，趾端向后。垫角和支点在底图上横向约隔 674 像素。中幅淡紫圈标右髋前侧，短箭头按骨盆位移向右，末幅沿原路向左。页脚按跪地腿计时，原位已有轻微牵拉即可保持。
+**[J04 半跪髋屈肌拉伸](hip-mobility.md#j04) v2.3** 的[无字底图](../image-samples/J04-half-kneeling-hip-flexor-stretch-visual-v2.3-base.png)和[标注成图](../image-samples/J04-half-kneeling-hip-flexor-stretch-visual-v2.3.png)均已由用户确认通过。首幅右髋在右膝上方，中幅躯干保持直立，骨盆按需小幅前移，末幅退回半跪起点。三幅左脚跟和前掌踩实，右膝、右小腿和右脚背贴垫，右脚跟朝上，趾端向后。垫角和支点在底图上横向约隔 674 像素。中幅淡紫圈标右髋前侧，短箭头按骨盆位移向右，末幅沿原路向左。页脚按跪地腿计时，原位已有轻微牵拉即可保持。
 
 四次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿和 v2.1 在方形画布横排三幅，后侧小腿和脚偏短。v2.2 改用宽幅底图，后脚从跟到趾仍像一段斜坡。v2.3 分开描述跟、足弓和前掌，侧面能看见跟部转折和放松的趾端。叠印时将整张宽幅原图等比排入方形画布，不单独改动人体。
 
-**[K01 仰卧单膝抱胸](stretch.md#k01) v2.6** 的[无字底图](../image-samples/K01-supine-single-knee-to-chest-visual-v2.6-base.png)和[标注成图](../image-samples/K01-supine-single-knee-to-chest-visual-v2.6.png)均已由用户确认通过，尚未替换内置图。首尾双膝屈起，双脚平踩，近侧右脚在画面下方，远侧左脚跟部分被右小腿遮住。中行双手托右大腿后侧，远侧前臂被大腿遮住，右脚悬空，外踝、脚跟和趾端可辨，左脚仍踩在原位。三行垫角在底图上竖向相隔 512 像素。按垫角对齐右膝，抱近与放回共用同一条反向弧线。
+**[K01 仰卧单膝抱胸](stretch.md#k01) v2.6** 的[无字底图](../image-samples/K01-supine-single-knee-to-chest-visual-v2.6-base.png)和[标注成图](../image-samples/K01-supine-single-knee-to-chest-visual-v2.6.png)均已由用户确认通过。首尾双膝屈起，双脚平踩，近侧右脚在画面下方，远侧左脚跟部分被右小腿遮住。中行双手托右大腿后侧，远侧前臂被大腿遮住，右脚悬空，外踝、脚跟和趾端可辨，左脚仍踩在原位。三行垫角在底图上竖向相隔 512 像素。按垫角对齐右膝，抱近与放回共用同一条反向弧线。
 
 七次出图均依次附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。首稿抱得过紧。v2.1 至 v2.5 调整膝位和头端、足端视角，仍有垫角被裁切或右脚与左腿轮廓相接的情况。v2.6 从右侧高机位对准身体中点，右小腿自然遮住部分左大腿，右脚背与左腿之间露出紫色垫面。按整张底图等比排版，未移动单独的肢体。
 
-K02–K04 每次出图均按顺序附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。以下三张均待用户确认，尚未替换内置图。
+K02–K04 每次出图均按顺序附面容 v4、全身 v5、足部四视图 v6 和悬空斜侧特写 v6。三张底图与标注成图均已由用户确认通过。
 
 **[K02 跪姿双臂前伸拉伸](stretch.md#k02) v2.1** 的[无字底图](../image-samples/K02-kneeling-arms-forward-stretch-visual-v2.1-base.png)和[标注成图](../image-samples/K02-kneeling-arms-forward-stretch-visual-v2.1.png)采用三行竖排。[初稿](../image-samples/K02-kneeling-arms-forward-stretch-visual-v2-base.png)末行人物略矮，垫边弯曲，返回位复用完整首行。三行双膝、小腿及脚背贴垫，近侧右脚外缘可见，远脚被遮住。首尾双手放在大腿上，中行臀部留在脚跟处，额头贴垫，双臂分开前伸。只在两腕旁沿垫面画前伸箭头。
 

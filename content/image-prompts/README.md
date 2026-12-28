@@ -35,13 +35,13 @@ A–D 先按[动作库四个动作族](../../docs/exercises.md#动作族与体�
 - [A05 臀桥单侧踢腿定稿](../images/27-glute-bridge-single-leg-kick.png)与[无字底图](../image-samples/A05-glute-bridge-single-leg-kick-visual-v2-base.png)：对照左脚全掌支撑、髋高不变，右腿沿原路径伸收。
 - [A06 单腿臀桥定稿](../images/28-single-leg-glute-bridge.png)与[无字底图](../image-samples/A06-single-leg-glute-bridge-visual-v2.2-base.png)：对照左脚踩稳、右腿持续悬空、髋部抬起后沿原弧回落。
 - [A07 臀桥卷腹定稿](../images/pilates-glute-bridge-crunch.png)与[无字底图](../image-samples/A07-glute-bridge-crunch-visual-v2-base.png)：抬臀时头肩贴垫，落髋后再卷起肩胛，肩背沿原弧放回。
-- [B01 卷腹伸腿竖排定稿](../images/22-seated-supported-leg-extension.png)与[无字底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.1-base.png)：三行的双手与臀部上下对齐，双脚并拢悬空，按脚踝位置标出前伸和收回的轨迹。
-- [B02 卷腹踩单车竖排定稿](../images/23-seated-supported-bicycle.png)与[无字底图](../image-samples/B02-seated-supported-bicycle-visual-v2-base.png)：近侧右腿先伸出，第三行同时标出右腿收回和远侧左腿伸出，双手持续支撑。
+- [B01 卷腹伸腿竖排定稿](../images/22-seated-supported-leg-extension.png)与[无字底图](../image-samples/B01-seated-supported-leg-extension-visual-v2.2-base.png)：三行的双手与臀部上下对齐，双脚并拢悬空，按脚踝位置标出前伸和收回的轨迹。
+- [B02 卷腹踩单车竖排定稿](../images/23-seated-supported-bicycle.png)与[无字底图](../image-samples/B02-seated-supported-bicycle-visual-v2.1-base.png)：近侧右腿先伸出，第三行同时标出右腿收回和远侧左腿伸出，双手持续支撑。
 - [B03 卷腹并腿左右伸定稿](../images/24-seated-supported-lateral-extension.png)与[无字底图](../image-samples/B03-seated-supported-lateral-extension-visual-v2-base.png)：从中幅屈膝位开始，两端按人物自身左右示范并腿斜伸，先回中再换向。
-- [B04 卷腹并腿分腿交替伸定稿](../images/25-seated-supported-combination-extension.png)与[无字底图](../image-samples/B04-seated-supported-combination-extension-visual-v2-base.png)：从中幅开始，先并腿前伸再屈膝回中，再分腿伸出并屈膝回中，完成两段才算一次。
+- [B04 卷腹并腿分腿交替伸定稿](../images/25-seated-supported-combination-extension.png)与[无字底图](../image-samples/B04-seated-supported-combination-extension-visual-v2.1-base.png)：从中幅开始，先并腿前伸再屈膝回中，再分腿伸出并屈膝回中，完成两段才算一次。
 - [C01 直腿后踢定稿](../images/29-quadruped-straight-leg-kickback.png)与[无字底图](../image-samples/C01-quadruped-straight-leg-kickback-visual-v2-base.png)：双手、左膝和左脚趾保持原位，右膝始终离垫，右脚尖沿原弧落回身后。
 - [C02 驴踢定稿](../images/30-donkey-kick.png)与[无字底图](../image-samples/C02-donkey-kick-visual-v2.1-base.png)：右膝保持约 90°，后抬和回位沿同一条弧线。抬起的脚底也由腿部面料连续包覆。
-- [C03 驴踢脉冲现行内置图](../images/31-donkey-kick-pulse.png)与[原底图](../image-samples/C03-donkey-kick-pulse-visual-v2-base.png)仅供对照髋高虚线和小幅往返。新样图的[退回原因与返修要求](remake-review.md#c03-返修)另列。
+- [C03 驴踢脉冲定稿](../images/31-donkey-kick-pulse.png)与[无字底图](../image-samples/C03-donkey-kick-pulse-visual-v2.3-base.png)用于对照正侧视遮挡、髋高虚线和右膝小幅往返。另见[历次返修记录](remake-review.md#c03-返修)。
 - [C04 斜向驴踢横排定稿](../images/32-diagonal-donkey-kick.png)与[竖排无字底图](../image-samples/C04-diagonal-donkey-kick-visual-v2-base.png)：从左到右看右脚从左脚外侧向右后方伸出，再沿原弧跨回。左膝和左脚保持原位。
 - [C05 消防栓定稿](../images/33-fire-hydrant.png)与[无字底图](../image-samples/C05-fire-hydrant-visual-v2-base.png)：右膝屈曲侧抬，小腿和脚一起离垫，右膝沿原弧收回髋下。
 - [D01 俯卧直腿抬腿定稿](../images/34-prone-straight-leg-raise.png)与[无字底图](../image-samples/D01-prone-straight-leg-raise-visual-v2-base.png)：左腿留在垫上，右膝和右踝一起抬起。虚线标出髋踝连线与垫面的夹角，30–45° 仅作示意。

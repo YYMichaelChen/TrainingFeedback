@@ -241,7 +241,7 @@
     {
       "id": "training-feedback.launch.chair-squat.zh-CN",
       "version": 3,
-      "sha256": "4a31004053a659bceb3a5c5cae55e1d6ee32412d7d52b08ce3ec006a2f916ee9",
+      "sha256": "b852b237fd6065121ad4bdf1012778bff19cb5ac2df33d1e395e069bd1fcc3f7",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -338,7 +338,7 @@
               "caption": "椅子深蹲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "461b4bbbf3369a4e4c08d4471275f4319371360500b96a13bd767ebd4a0dc065"
+              "sha256": "538ec0a39364198f18036f6985e3b0bdc985907cd6888525901b677a26cac160"
             }
           ]
         }
@@ -454,7 +454,7 @@
     {
       "id": "training-feedback.launch.butterfly-glute-bridge.zh-CN",
       "version": 4,
-      "sha256": "8966e044ddc9193a665db84d97ac570d3c25e4ed980478df493e966dce68fac3",
+      "sha256": "d766ca1be5b65a3d9a63a5564de8f26ee5ecc42b766cd40226f045131b8a0d1d",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -553,7 +553,7 @@
               "caption": "蝴蝶臀桥动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "0415359bde758dd1e50506102d30ce5b631fecb88561435224fb0b0e62a63808"
+              "sha256": "70d6e8a8f6e122a3ea8845f6b8d9c3982437603fe5a880a515e9243cfde16cdd"
             }
           ]
         }
@@ -563,7 +563,7 @@
     {
       "id": "training-feedback.launch.kneeling-hip-thrust.zh-CN",
       "version": 3,
-      "sha256": "62b1fc7592cf7ba240e26e6df15941367c979253183620dab584751b6113f098",
+      "sha256": "75c97384d0f6d90911f04042f37df61b22f43ba69cc61af8690b4af34c7f0ab6",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -662,7 +662,7 @@
               "caption": "跪姿臀冲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "2556c2ce1ff92e26ab85a087091187be3f46a54779f1c0d673e679ef7da8fce6"
+              "sha256": "05049ab8279ee1c4c2fc808602589b8c31799cae4c7463190386f7c400b6577a"
             }
           ]
         }
@@ -884,7 +884,7 @@
     {
       "id": "training-feedback.launch.small-cat-cow.zh-CN",
       "version": 3,
-      "sha256": "a9f1a32d5dd98c6f41706004013f66f8133f9d5fcebf744d65e7e5575f08ffef",
+      "sha256": "e0539135d86a12a59e3dd9ebf78032b40bb653231769cc5501adb385b282fca6",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -982,7 +982,7 @@
               "caption": "小幅猫牛式动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "c9eb6d427a54203b0f7a1f58d0d41540bccafb3d3eecd60b4ab8af4e58b3e164"
+              "sha256": "d66ef65c24ba5e2481e7267571b8253a46a23e5ad0f66d6336cbedbf89947ba3"
             }
           ]
         }
@@ -992,7 +992,7 @@
     {
       "id": "training-feedback.launch.seated-90-90-hip-switch.zh-CN",
       "version": 4,
-      "sha256": "daeca71750650f41d4dc3e8278d171b29d7ecd872641072ad7b75d35aef2cdc0",
+      "sha256": "c806d8a1406753c71b085f1b1d0b6f01f88a3aa2101af9d2f1283f1f60147a08",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1089,7 +1089,7 @@
               "caption": "坐姿90/90髋转换动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "d901ff75f3aff5ceaf6b67b86002da62effd895dff8bb5f898e0899074b6e8be"
+              "sha256": "c15416177671e62f525a93fed57e8cded2335de343707338ac030ea1fba4d9bf"
             }
           ]
         }
@@ -1099,7 +1099,7 @@
     {
       "id": "training-feedback.launch.butterfly-stretch.zh-CN",
       "version": 2,
-      "sha256": "a899415518426a6869fa5162f26009f337f4e5dd64da88c099e37474a2e8722c",
+      "sha256": "a2cefbccf1973e273816bac67a991b60e07bd3db93be1f897e5743d96eb24b73",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1186,7 +1186,7 @@
               "caption": "蝴蝶式动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "22b2c1308fe946f1b4ac4cb4240ba9a41dc58c46abc3602cb6c69e4988c95c5a"
+              "sha256": "ef3e59f6e57dd4fcbf1a7c5da1c0c4c85da6240c3e2a9baa68e98ad8a34ea82f"
             }
           ]
         }
@@ -1196,7 +1196,7 @@
     {
       "id": "training-feedback.launch.supine-figure-four-stretch.zh-CN",
       "version": 4,
-      "sha256": "048e2af2178a160155be7dab35c3d1118ef60c7a7558ae38865b63ef4f85f18a",
+      "sha256": "6811ca1fe2260d1bd2bf2742f76067af5af45164b6529f676c17bed0a7d2c24c",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1288,7 +1288,7 @@
               "caption": "仰卧4字臀部拉伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "bf57805645eec93547229c7fa8e54901bb7571db7786c80c06548bc42861ca50"
+              "sha256": "9621e0ee1a666a89493737b76eadfd9d60d1600433e3d54f1d9819be33e44004"
             }
           ]
         }
@@ -1298,7 +1298,7 @@
     {
       "id": "training-feedback.launch.half-kneeling-hip-flexor-stretch.zh-CN",
       "version": 3,
-      "sha256": "31a133089fddd32da8fa7160e2791c7c80ba530c523015e64bc5cfbb596dc65e",
+      "sha256": "5d5daf2fe031e47dae475d9fb586c7df7cc7bb0c7111cd902d6ecf7a734eeea2",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1395,7 +1395,7 @@
               "caption": "半跪髋屈肌拉伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "22b04cc536114d92aa874997cebd644bfc2bac37eef76a6c91efae1ad7eeeee6"
+              "sha256": "9347cb9ec7d73beaf2910e2c3491bc1b466d651021907ff94e91f44f28563e65"
             }
           ]
         }
@@ -1405,7 +1405,7 @@
     {
       "id": "training-feedback.launch.standing-forward-fold.zh-CN",
       "version": 5,
-      "sha256": "3a5a41d6ca91e648fe4fc7ba5a48dc9547c44c32029e4ff68ff7187a47af5a76",
+      "sha256": "e1fe0128be3078e2d8957abc80b04436802a7699615b7b0cffca532e75c6776e",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1509,7 +1509,7 @@
               "caption": "站立体前屈动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "47c1ea3c8bf155c53f9b63feb0f0d5cace0f84076ed4e7a8649bd3c996b0587b"
+              "sha256": "82f9623579fc97b25a89b550aed5f882b36abbd6bc0c33396b1697e07dcddf58"
             }
           ]
         }
@@ -1519,7 +1519,7 @@
     {
       "id": "training-feedback.support.wall-calf-stretch.zh-CN",
       "version": 3,
-      "sha256": "7a4b5a1a6ab73e673708c9d74537e7528f9ee19e65a51b490614ad595169554b",
+      "sha256": "8d324c26df9b0065a7996764a14355b926cbf3b6f191a9cc1438fde9d885a4c1",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1612,7 +1612,7 @@
               "caption": "扶墙小腿拉伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "9b26831776bc793db595feff1b112a884fc547a239a7cb588b97da5d5be2457a"
+              "sha256": "45c9b0ad3cce784dec28eb722752d9580968b66aa1c76639e3b54167ad7430a8"
             }
           ]
         }
@@ -1622,7 +1622,7 @@
     {
       "id": "training-feedback.support.supine-single-knee-to-chest.zh-CN",
       "version": 4,
-      "sha256": "691dc8ab0a44f4dbfdba2605d5fa558a3d038d0adf8c5eef756b8fbf73fdf717",
+      "sha256": "3835c8eedb82d859ee1af72e4d9798e6d2c819a059832345660d376c75e87e0c",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1720,7 +1720,7 @@
               "caption": "仰卧单膝抱胸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "023779ac3aec107b8149554c70d7643a14d90679195dc208a4c8a98e18d9f1db"
+              "sha256": "341713749832863eacf2946482825df0c65b04ae178177ae7a1838e1580525b3"
             }
           ]
         }
@@ -1730,7 +1730,7 @@
     {
       "id": "training-feedback.main.wall-supported-calf-raise.zh-CN",
       "version": 2,
-      "sha256": "ac83ed7d053a7e595e16d8f824e36fcc100de5e680730de4267b9f25a442ad8a",
+      "sha256": "a70406fe269edea79bc0de7f933ec79b830dad153f7d915c3983c86be4acc2d8",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1828,7 +1828,7 @@
               "caption": "扶墙提踵动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "71f54da85a2ce4f86710f19a3a286a71239ada6b77351ef8bb53b9e42a64f452"
+              "sha256": "1e422a85b86c1a440f84ac419eb37fb4afd4d1fc9db38a403522147b8ed4d539"
             }
           ]
         }
@@ -1838,7 +1838,7 @@
     {
       "id": "training-feedback.main.bird-dog.zh-CN",
       "version": 2,
-      "sha256": "3d7de23244a8fc49a3eec37bbe63c6e5c15db0b1d583b61596766667bb6c1620",
+      "sha256": "3a0048fa22474e6d33c6b209e7f3122b1c04b6bd87ff969ea0a5a1c5bf366df9",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -1948,7 +1948,7 @@
               "caption": "鸟狗式动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "7cbeabadd17861799007574e666f10f0347ed50686a224579d61a6ac77c90473"
+              "sha256": "092f8b399c32de96fa3cc84d1b0ab56e52cf84f38f1d044b7921536ba39a1bfa"
             }
           ]
         }
@@ -1958,7 +1958,7 @@
     {
       "id": "training-feedback.main.kneeling-straight-arm-lean.zh-CN",
       "version": 3,
-      "sha256": "dae5191a020b062d2d449e8302772f380d162807ef7ba6b7e096bd154b9db385",
+      "sha256": "ee7fa6824aa8471129dd61ebcc295bd77d4630cc00199f84533ede166c1a27e2",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2066,7 +2066,7 @@
               "caption": "跪姿冲肩动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "80d2de023a72c2caf7de8f34f589e4a7cee3dbcf409949bf07bca1e2d85a79d5"
+              "sha256": "f6ae8118ec9b767ae97b6a89bbf241f10d1d6df1e7b9cf77a9b6b4aab116cf5a"
             }
           ]
         }
@@ -2076,7 +2076,7 @@
     {
       "id": "training-feedback.support.seated-upper-back-stretch.zh-CN",
       "version": 3,
-      "sha256": "17b83074db05765051dcbdcfea343c39e8cfc84da0ec7e71e346433d70450e79",
+      "sha256": "f7581a022e645fcce1fc1ab55984734d212b9c0d15eb150f7ed43798a45e805b",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2173,7 +2173,7 @@
               "caption": "跪姿双臂前伸拉伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "e3ae3806088d44414d836db257585600fd7e2e613079f56f0bfb21e39fb2b746"
+              "sha256": "72f38e5187253affd4666ae53e5bebe369f2500ef8c2ce557dc9d03373ae1467"
             }
           ]
         }
@@ -2183,7 +2183,7 @@
     {
       "id": "training-feedback.main.supine-straight-leg-open-close.zh-CN",
       "version": 3,
-      "sha256": "b9a7e91198ec406e0131338f73802528f9afae8f4733ba97646b48b80701272a",
+      "sha256": "a7dfc573352782c7b7cfc568eed342dd6f17dda9b0e79a3a436d273eccedfd4a",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2285,7 +2285,7 @@
               "caption": "仰卧直腿开合动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "f7e8c070be012b91f21823347109a49d68ef2165b27d354d7e0acb6d5ce5ee8b"
+              "sha256": "7237cca19478c5d241d2d6ef103121d015b170087d58a9b5ee386ce3436e474d"
             }
           ]
         }
@@ -2295,7 +2295,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension.zh-CN",
       "version": 3,
-      "sha256": "0fa3f3773e7194b979c369a67bbba644dbfe9fe8b8922d0e6b084165b71a5536",
+      "sha256": "90d6082c1ca142aa262f123681ebc12dba681e45cb93b3d0ae9644adc0b2874d",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2390,7 +2390,7 @@
               "caption": "卷腹伸腿动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "6ef25a326f68f9f8a2d71e256c2ad69d51401bd334d3129307dbbb4a8be82e9b"
+              "sha256": "40630ef50014acc144cc1ff9d89df096daed81905afa383f4d8b5e899f63d9ef"
             }
           ]
         }
@@ -2400,7 +2400,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension-bicycle.zh-CN",
       "version": 3,
-      "sha256": "a7495c1ec97552262da1a6b777e25f949aab96967a0c3baaf741756453c77ce3",
+      "sha256": "bfe07069cb59c7074825cddd3851222a2c4f155613215f1096c6e1ae84ecb0cc",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2497,7 +2497,7 @@
               "caption": "卷腹踩单车动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "96885b5fdc4ea2e3182effd3b9aa978a290bf76d03e4938dd25e9238979f3849"
+              "sha256": "317bdf865058237559b727d9414b42276d845943495e1945e86639d14ea8795a"
             }
           ]
         }
@@ -2614,7 +2614,7 @@
     {
       "id": "training-feedback.main.crunch-leg-extension-combination.zh-CN",
       "version": 3,
-      "sha256": "83b0139aa2c2981a7f0c7bb03f2dae53c6afe2fa1ce24b670e7f3863413f0dce",
+      "sha256": "90caa86a760e86032da941a183a2004b12d9f70e5179601608d5309be02009e4",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -2716,7 +2716,7 @@
               "caption": "卷腹并腿分腿交替伸动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "95cff6507fa6ed0e00fa8604eeda15fd0d54d0f51cef463b404ce698544ab7b7"
+              "sha256": "6f1559bf9e50d25279b34fb5afa2784362f58039dd2dbb01b205410973779207"
             }
           ]
         }
@@ -3284,7 +3284,7 @@
     {
       "id": "training-feedback.main.donkey-kick-pulse.zh-CN",
       "version": 3,
-      "sha256": "9c2840e4c381fd23da1db7aa394e0e4770da8fed290ea27a393cd090f27b195b",
+      "sha256": "13174a58b3cff562b6ba03a345bd6d1fc917b8b69ffc363a878d7db0be5fb5b1",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -3388,7 +3388,7 @@
               "caption": "驴踢脉冲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "29acb06779efabafcb1514e0242e0d55c87b2ba449f18cd07b51c6ed63c7bc90"
+              "sha256": "6b62426587ba5ff0d058eeb04558fe8989f66840b37a6e668ea65803f5b5b675"
             }
           ]
         }
@@ -4036,7 +4036,7 @@
     {
       "id": "training-feedback.pilates.bear-crunch-kickback.zh-CN",
       "version": 1,
-      "sha256": "1f7e54bdc99efe7dc06d3f6d3e7c14df06a9d337a8b98ada2ff36344c5b86232",
+      "sha256": "e61bbe544f954295252036a6f6d96ac3e0cd75c84687747acae0bfe7576949f6",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4109,7 +4109,7 @@
               "caption": "熊式收膝卷腹＋后踢动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "4cb855755f6d5d4c5d3abf48381ff1ca6ddbe0613fb2450f6fce0870a6d579e2"
+              "sha256": "2b7a4ca99e6fa35e0b55f97aea53d3d1dd41a220d37b64a0802934c0988fdf21"
             }
           ]
         }
@@ -4119,7 +4119,7 @@
     {
       "id": "training-feedback.pilates.low-boat-arm-pulses.zh-CN",
       "version": 1,
-      "sha256": "cd07579a3127072ebabb8d1cbb895f31260b282728ecb482d92a98ba5784e36b",
+      "sha256": "ad4fcac07b0987e5bd707d6349d9e022eb7d0a66d42b00187b8bcbda6b86f754",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4187,7 +4187,7 @@
               "caption": "低船式拍臂动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "48a3003adff754736a810682ddfd596b46d35449f68f80d40a07b6e7ddd6ee79"
+              "sha256": "46e50ba97b9d567793ce693fde16a452a710a09a08cdc31cb839dbe704f442a9"
             }
           ]
         }
@@ -4197,7 +4197,7 @@
     {
       "id": "training-feedback.pilates.prayer-crunch.zh-CN",
       "version": 1,
-      "sha256": "ead6f3fe5492ae39e82b9843a6d27883dd9bf49d1b28c2ad3224f387511a8d4d",
+      "sha256": "09055c5fb44f8211b8b46674483c6bcf04858c0610beeda1426107ec0200cd83",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4265,7 +4265,7 @@
               "caption": "祈祷式卷腹动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "7105cd16847feab21a543db2eab119900db6769c632b936b802d834fdcecc53c"
+              "sha256": "83b51d997abf18f9b770d5b4f01332097db588e05ff12d881d5827cec31d5dcb"
             }
           ]
         }
@@ -4275,7 +4275,7 @@
     {
       "id": "training-feedback.pilates.kneeling-side-plank-abduction.zh-CN",
       "version": 1,
-      "sha256": "e232ae8e5a17acc249443e8a439ddf92b09c02c31c3c52bf10c17fb48553fe74",
+      "sha256": "74c1740f0ee88e80695ddba3faf57add2e4d53da09f5e2c3115728c07c369310",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4348,7 +4348,7 @@
               "caption": "跪撑侧平板腿外展动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "4d1467d11924e984e54fbec6a3de097067c1002ff48d8f7a32d5ff70ff6b46cd"
+              "sha256": "c6b3cd56da83e5db0013419506bf2244deec0796c79d021bcc125c314ab40a3f"
             }
           ]
         }
@@ -4436,7 +4436,7 @@
     {
       "id": "training-feedback.pilates.sumo-squat-calf-raise.zh-CN",
       "version": 1,
-      "sha256": "f084433686aeae4d51455e729c8b06967563518e709e1dbe5b2c2fd290184c4f",
+      "sha256": "ba40ed36b4bdf0d413649b50ca7a9167d61c244358d58975f87e65c0af4209d1",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4507,7 +4507,7 @@
               "caption": "相扑深蹲提踵动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "991f86c7898414520be55bdd20686e896338822958273b8fd698d22b09f060de"
+              "sha256": "ad7792494c46d3d6d14690e0ea275557ad23784ea3ec9a1f9ba78619929d0f3f"
             }
           ]
         }
@@ -4517,7 +4517,7 @@
     {
       "id": "training-feedback.pilates.wide-squat-twist.zh-CN",
       "version": 1,
-      "sha256": "76029d3bb578dba0b0d8a029cc02013260c1c0e55c03a7db31559d27c31e0125",
+      "sha256": "247b636d168d740930260c4e982b3bbbe5428499eadc86a334aafff452d9b3d9",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4588,7 +4588,7 @@
               "caption": "宽距深蹲扭转动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "b73254c91d7edca5234c0b006ac76cacf7e7cfdabb9015015f8376155dc389ae"
+              "sha256": "b39af7f9784c6368f6799f41fd0c9d5108b3aa77849b12fbf11e1c8f515ef188"
             }
           ]
         }
@@ -4598,7 +4598,7 @@
     {
       "id": "training-feedback.pilates.reverse-lunge-curtsy-lunge.zh-CN",
       "version": 1,
-      "sha256": "c722464b3e79d2d75d5460c6e9574219978a7a36da2698e3dda01297695610b3",
+      "sha256": "255028bc2ea57416029c372abb33201e82f41b09be92ff5050cbf8988661f37c",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4669,7 +4669,7 @@
               "caption": "后撤弓步＋交叉弓步动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "6558f09863128018f282726928a033bc32213653c98f6d9f69afff6671688a4c"
+              "sha256": "d58df1f18db961a768fcd9ff8bd0782933b2774bea5c7fbc6d598cb9d1b42399"
             }
           ]
         }
@@ -4679,7 +4679,7 @@
     {
       "id": "training-feedback.pilates.lunge-calf-raise.zh-CN",
       "version": 1,
-      "sha256": "c3eba94a4bffb015e348838c4434eb016ac9d40e3694b57ec06f54e74d93b25d",
+      "sha256": "42156ab436df77473424896e2e03fccdf1e4b484b051b29246fc6b7763481bee",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4750,7 +4750,7 @@
               "caption": "固定弓步前脚提踵动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "90168347509ecefafbf191cf10f73cf0ae5976fd01165a9ac88374b9aeca1d01"
+              "sha256": "6df1a24d55ec057332fb00c15a80e8be319326d0c5e920849def3425a8416533"
             }
           ]
         }
@@ -4760,7 +4760,7 @@
     {
       "id": "training-feedback.pilates.bodyweight-squat.zh-CN",
       "version": 1,
-      "sha256": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
+      "sha256": "bb967c684ad5480a53e66421bfdb95d7f4a7b3fe09e86f52d7f1bfc8ff35d1ab",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4831,7 +4831,7 @@
               "caption": "徒手深蹲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "56b0d3c5ae457b34ec5a440c186e3e3c86b79aa7fb69689e35e7056c2e1c0086"
+              "sha256": "45df13ce6154f9bde9dc14313847c484a8df565e3e162fc49a987e8ad015ad56"
             }
           ]
         }
@@ -4841,7 +4841,7 @@
     {
       "id": "training-feedback.pilates.squat-hold.zh-CN",
       "version": 1,
-      "sha256": "4af352def8e2e600ec22f5aa2e7fc4217d28c617f2e09b37cda46b1e5a033075",
+      "sha256": "7fd6ba807783f2616433abad5118842ff19e7cd131de4f1459c7dfa7932cf305",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4912,7 +4912,7 @@
               "caption": "深蹲保持动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "664425b939e26130b400e81726f18f8d3fcc3d7291449387755a0204e27da4b9"
+              "sha256": "db89fefef3e59aaa1d361c61ad259fa39ca81474dcef9019bcbfdd2e7e9fcd6f"
             }
           ]
         }
@@ -4922,7 +4922,7 @@
     {
       "id": "training-feedback.pilates.squat-pulse.zh-CN",
       "version": 1,
-      "sha256": "ea9f08748734cb1139d955c4c77b2e5891e5edd668199cdb4a4b79fbdb41bd31",
+      "sha256": "0baba50d43c601cc80565dfb167172f0add52d528376c0f7ad7843a2c3bb7d26",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -4993,7 +4993,7 @@
               "caption": "深蹲小幅脉冲动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "644a0290b36291d1ad3cb54da7303c70ecb87fa7c4989a6aa67e6e53a8758f00"
+              "sha256": "e2404006772d02a92c544443d03f15553a183eca63cf0c35fad96d79f28632a8"
             }
           ]
         }
@@ -5003,7 +5003,7 @@
     {
       "id": "training-feedback.pilates.squat-hold-abduction.zh-CN",
       "version": 1,
-      "sha256": "ffb7f244270bcbc2b38175edb1e6db1a89a8197c70fe6c9e888814c0f8988d62",
+      "sha256": "7863d6f585875124a16a730194f9b100b78f26b850a48ff00a2370683ac4e0ad",
       "content": {
         "exercise": {
           "source": "bundled",
@@ -5074,7 +5074,7 @@
               "caption": "深蹲保持＋外展动作示意图",
               "status": "available",
               "required": true,
-              "sha256": "bcde79df03c05b909e483eecbd318f1d464ea4c9ebfe9ee3e49f8a575bbb8720"
+              "sha256": "7e7dd5e566b99c3d90fd55002878094d3ecd1d1eb75bf86ec6e32977f7b99efc"
             }
           ]
         }
