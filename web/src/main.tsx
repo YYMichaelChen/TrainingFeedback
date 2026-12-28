@@ -123,6 +123,7 @@ function App() {
   }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
   const [version, setVersion] = useState('');
+  const [versionFailed, setVersionFailed] = useState(false);
   const [busy, setBusy] = useState(true);
   const [notice, setNotice] = useState('');
   const [savedPrefs, setPrefs] = useState<Preferences | null>(null);
@@ -131,7 +132,7 @@ function App() {
   const token = root.state === 'ready' ? root.rootToken : null;
   useEffect(() => {
     Promise.allSettled([
-      getAppInfo().then(info => setVersion(info.appVersion)),
+      getAppInfo().then(info => { setVersion(info.appVersion); setVersionFailed(false); }, error => { setVersionFailed(true); throw error; }),
       getRootState().then(setRoot), call('get_preferences', {}).then(setPrefs, error => {
         setPrefs(defaultPrefs);
         throw error;
@@ -188,7 +189,8 @@ function App() {
   }
   const directory = <section className="panel stack directory-panel">
     <h2><FolderOpen />训练数据目录</h2>
-    <p>{root.state === 'ready' ? root.displayName : busy ? '正在读取数据目录…' : '先选择独立的数据目录。新建时请使用程序目录外的空文件夹。'}</p>
+    <p>{root.state === 'ready' ? root.displayName : busy ? '正在读取数据目录…' : '尚未选择训练数据目录。可打开已有目录，或新建一个独立空目录。'}</p>
+    <p className="muted-small">「打开数据目录」选择本应用已经建好的目录；「在空目录新建」请选一个程序安装目录之外的空文件夹。无法确认归属或格式不受支持的目录会被拒绝，原文件保持不变。</p>
     <div className="row">
       <Button className="primary" disabled={busy} onClick={() => choose('open')}><FolderOpen />打开数据目录</Button>
       <button disabled={busy} onClick={() => choose('create')}>在空目录新建</button>
@@ -225,17 +227,19 @@ function App() {
           <label className="setting-row"><span><strong>主题</strong><small>可跟随 Windows 外观，或选择固定配色</small></span><select disabled={busy} value={prefs.theme} onChange={e => save({ ...prefs, theme: e.target.value as Preferences['theme'] })}>
             <option value="system">跟随系统</option><option value="light">浅色 · 莫奈</option><option value="dark">深色 · Nebula</option><option value="keqing">深色 · 刻晴</option>
           </select></label>
-          <label className="setting-row"><span><strong>窗口大小</strong><small>按实际像素设置，默认 2560 × 1440。屏幕放不下时按 16:9 等比缩小，保留所选档位。</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
+          <label className="setting-row"><span><strong>窗口大小</strong><small>窗口固定为 16:9。屏幕扣除任务栏后放不下所选档位时，会自动等比缩小到放得下的大小，不改变已保存档位。</small></span><select disabled={busy} value={prefs.windowSize} onChange={e => save({ ...prefs, windowSize: e.target.value as Preferences['windowSize'] })}>
             {(Object.entries(windowSizes) as [WindowSize, WindowSizeOption][]).map(([value, size]) =>
               <option key={value} value={value}>{size.label} · {size.width} × {size.height}</option>)}
           </select></label>
-          <label className="setting-row"><span><strong>界面缩放</strong><small>根据阅读距离调整，不重复叠加系统 DPI</small></span><select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
+          <label className="setting-row"><span><strong>界面缩放</strong><small>「跟随系统」按 Windows 显示设置缩放界面；选择百分比（例如 110%）会直接放大或缩小文字和按钮，不额外叠加系统缩放。</small></span><select disabled={busy} value={prefs.scalePercent ?? ''} onChange={e => save({ ...prefs, scalePercent: Number(e.target.value) || null })}>
             <option value="">跟随系统</option>{Array.from({ length: 13 }, (_, i) => 80 + 10*i).map(n => <option key={n} value={n}>{n}%</option>)}
           </select></label>
         </div>
-        <p className="muted">桌面开发版 · {version || '版本未读取'}</p>
       </section>}
-      {page === '设置' && <Maintenance token={token} />}
+      {page === '设置' && <Maintenance token={token} version={version} versionFailed={versionFailed} onRetryVersion={() => {
+        setVersionFailed(false);
+        void getAppInfo().then(info => { setVersion(info.appVersion); setVersionFailed(false); }, () => setVersionFailed(true));
+      }} />}
     </main>
     </RootToken.Provider>
   </div>;

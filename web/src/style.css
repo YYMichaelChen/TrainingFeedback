@@ -198,6 +198,11 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .setting-row > span { display: grid; gap: .15rem; }
 .setting-row small { color: var(--muted); font-size: .85rem; }
 .setting-row select { width: min(20rem, 55%); }
+.version-status { justify-content: flex-end; }
+.version-value { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.update-block { padding-top: .5rem; border-top: 1px solid var(--edge); }
+.update-notes summary { font-size: .88rem; font-weight: 500; }
+.update-notes p { margin-top: .4rem; font-size: .9rem; line-height: 1.65; }
 
 dialog[open] {
   width: 95vw;
