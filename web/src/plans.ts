@@ -83,6 +83,7 @@ export interface PlanListItem {
   isComplete: boolean;
   issueCount: number;
   occurrenceCount: number;
+  isBuiltin: boolean;
   editVersion: number;
   createdAt: string;
   updatedAt: string;

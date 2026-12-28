@@ -4,7 +4,7 @@ import { Button } from './Button';
 import { message } from './desktop';
 import { useDirty } from './dirty';
 import { fileBytes } from './library';
-import { STATUS_LABELS, type BuiltinPlan, type PlanListItem } from './plans';
+import { STATUS_LABELS, formatTimestamp, type BuiltinPlan, type PlanListItem } from './plans';
 import { DiffList, OccurrenceList } from './PlanEditor';
 import {
   SESSION_STATUS_LABELS,
@@ -107,7 +107,7 @@ function TemplateTools({ token, actions }: { token: string; actions: PlanSave })
     }
   }
 
-  return <section className="stack" aria-label="空白计划模板">
+  return <div className="stack" aria-label="空白计划模板">
     <div className="row">
       <select aria-label="计划模板格式" value={format} disabled={disabled} onChange={event => {
         setFormat(event.target.value === 'md' ? 'md' : 'json');
@@ -133,7 +133,7 @@ function TemplateTools({ token, actions }: { token: string; actions: PlanSave })
     {error && <p role="alert">{error}</p>}
     {show && template && <textarea aria-label={`${label} 模板预览`} readOnly rows={10}
       value={template[field]} onFocus={event => event.target.select()} />}
-  </section>;
+  </div>;
 }
 
 function PlanExportCard({ preview, actions, close }: {
@@ -148,11 +148,14 @@ function PlanExportCard({ preview, actions, close }: {
       <span className="badge">{preview.intent === 'upgrade' ? '升级草稿文件' : '新建计划文件'}</span>
       <span className="muted">{STATUS_LABELS[preview.status]}</span>
     </div>
-    <p className="muted">
-      来源版本：{preview.sourceVersion ?? '未记录'}
-      {preview.targetBaseNumber !== null ? ` · 目标基础编号 ${String(preview.targetBaseNumber).padStart(3, '0')}` : ''}
-      {preview.planCode ? ` · 目标启用版 ${preview.planCode}` : ''}
-    </p>
+    <details className="version-details">
+      <summary>编号与目标详情</summary>
+      <p className="muted">
+        来源版本：{preview.sourceVersion ?? '未记录'}
+        {preview.targetBaseNumber !== null ? ` · 目标基础编号 ${String(preview.targetBaseNumber).padStart(3, '0')}` : ''}
+        {preview.planCode ? ` · 目标启用计划编号 ${preview.planCode}` : ''}
+      </p>
+    </details>
     <p>
       可用图片 {preview.imageCount} 张
       {preview.missingImages.length > 0 ? ` · 缺失 ${preview.missingImages.length} 张（已在文件中标记，不替代）` : ''}
@@ -179,10 +182,9 @@ function PlanExportCard({ preview, actions, close }: {
   </section>;
 }
 
-export function PlanExchange({ token, reload, importRequest, plans, builtins }: {
+export function PlanExchange({ token, reload, plans, builtins }: {
   token: string;
   reload: () => Promise<void>;
-  importRequest: number;
   plans: PlanListItem[];
   builtins: BuiltinPlan[];
 }) {
@@ -200,14 +202,6 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
   useDirty(busy || Boolean(pendingImport) || Boolean(exportPreview));
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (!importRequest) return;
-    setOpen(true);
-    const frame = requestAnimationFrame(() => fileInputRef.current?.focus());
-    return () => cancelAnimationFrame(frame);
-  }, [importRequest]);
-
-  useEffect(() => { setExportPreview(null); }, [revisionId]);
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -258,9 +252,8 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
 
   function chooseFile(file: File | undefined) {
     if (!file) return;
-    if (pendingImport && !confirm('选择新文件将替换当前未确认的导入预览。确定继续？')) return;
+    if (pendingImport && !confirm('选择新文件后，只有新文件校验成功才会替换当前导入预览；取消或失败时原预览保留。确定选择新文件？')) return;
     void run(async () => {
-      setPendingImport(null);
       if (file.size > MAX_IMPORT_BYTES) {
         setError('文件过大，请选择不超过 4 MiB 的计划文件。');
         return;
@@ -269,31 +262,25 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
       const sha256 = await sha256Hex(new Uint8Array(bytes));
       const preview = await previewPlanImport(token, file.name, bytes);
       setPendingImport({ fileName: file.name, bytes, sha256, preview });
-      setExportPreview(null);
+      setOpen(true);
     });
   }
 
-  return <section className="panel stack" aria-label="计划文件交接">
-    <TemplateTools token={token} actions={actions} />
+  return <section className="panel stack" aria-label="计划导入／导出">
     <div className="row">
       <div className="grow">
-        <h3>计划文件导入与导出</h3>
-        <p className="muted">支持 TrainingFeedback 计划 v1（UTF-8 JSON，最大 4 MiB）。导入只保存为新草稿，不会启用计划或生成训练记录。</p>
+        <h3>导入／导出</h3>
+        <p className="muted">计划文件与空白模板。导入只保存为草稿，不会启用计划或生成训练记录。</p>
       </div>
-      <button disabled={busy} onClick={() => {
-        if (open && (pendingImport || exportPreview) && !confirm('关闭面板将放弃当前预览，确定关闭？')) return;
-        setOpen(!open);
-        setPendingImport(null);
-        setExportPreview(null);
-      }}>{open ? '收起交接面板' : '导入 / 导出计划文件'}</button>
+      <button aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? '收起' : '导入／导出'}</button>
     </div>
+    <div hidden={!open} className="stack">
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
-    {open && <>
       <div className="split">
         <div className="panel stack">
           <h3>导入外部计划</h3>
-          <p className="muted">读取一次原件并校验格式、重复键、嵌套和取值上限；确认前会展示完整差异和执行顺序。</p>
+          <p className="muted">支持 TrainingFeedback 计划 v1（UTF-8 JSON，最大 4 MiB）。读取一次原件并校验格式与取值上限；确认前展示完整差异和执行顺序。</p>
           <label className="field">
             <span>选择计划 JSON 文件</span>
             <input ref={fileInputRef} type="file" accept=".json,application/json" disabled={busy} onChange={event => {
@@ -305,29 +292,30 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
         <div className="panel stack">
           <h3>导出已有计划</h3>
           <label className="field">
-            <span>计划版本</span>
-            <select value={revisionId} disabled={busy || !plans.length} onChange={event => { setExportPreview(null); setRevisionId(event.target.value); }}>
+            <span>选择计划</span>
+            <select value={revisionId} disabled={busy || !plans.length} onChange={event => { setRevisionId(event.target.value); }}>
               {!plans.length && <option value="">暂无计划</option>}
               {plans.map(plan => <option key={plan.revisionId} value={plan.revisionId}>
-                {plan.displayName || '未命名草稿'} · {plan.versionLabel || '待编号'} · {STATUS_LABELS[plan.status]}
+                {plan.displayName || '未命名草稿'} · {STATUS_LABELS[plan.status]}{plan.isBuiltin ? '' : ` · ${formatTimestamp(plan.updatedAt)}`}
               </option>)}
             </select>
           </label>
           <label className="field">
             <span>导出用途</span>
-            <select value={builtin ? 'new' : intent} disabled={busy || builtin} onChange={event => { setExportPreview(null); setIntent(event.target.value as PlanExportIntent); }}>
+            <select value={builtin ? 'new' : intent} disabled={busy || builtin} onChange={event => { setIntent(event.target.value as PlanExportIntent); }}>
               <option value="new">导出为新计划（不含目标编号，可导入为独立草稿）</option>
-              <option value="upgrade">导出为升级提案（绑定当前已启用目标版本）</option>
+              <option value="upgrade">导出为升级提案（绑定当前已启用计划）</option>
             </select>
           </label>
           <button disabled={busy || !revisionId} onClick={() => run(async () => {
             const preview = await previewPlanExport(token, revisionId, builtin ? 'new' : intent);
             if (result?.source === 'plan') setResult(null);
             setExportPreview(preview);
-            setPendingImport(null);
           })}>预览导出范围</button>
         </div>
       </div>
+
+      <TemplateTools token={token} actions={actions} />
 
       {pendingImport && <section className="panel stack" aria-label="导入计划预览">
         <div className="row">
@@ -335,12 +323,12 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
           <span className="badge">{pendingImport.preview.intent === 'upgrade' ? '升级草稿' : '新建草稿'}</span>
           <span className="muted">{pendingImport.fileName}</span>
         </div>
-        {!pendingImport.preview.valid && <p className="danger">该文件存在阻断问题，修正后才能导入。</p>}
-        <IssueList title="阻断问题" issues={pendingImport.preview.issues.filter(issue => issue.severity === 'error')} />
+        {!pendingImport.preview.valid && <p className="danger">该文件存在需要解决的问题，修正后才能导入。</p>}
+        <IssueList title="需要解决的问题" issues={pendingImport.preview.issues.filter(issue => issue.severity === 'error')} />
         <IssueList title="警告与提示" issues={[...pendingImport.preview.warnings, ...pendingImport.preview.issues.filter(issue => issue.severity === 'warning')]} />
-        <strong>与当前启用版本差异（{pendingImport.preview.diff.length} 项）</strong>
+        <strong>与当前已启用计划差异（{pendingImport.preview.diff.length} 项）</strong>
         <DiffList diff={pendingImport.preview.diff} />
-        <strong>展开后的训练位置（{pendingImport.preview.occurrences.length} 个）</strong>
+        <strong>展开后的训练步骤（{pendingImport.preview.occurrences.length} 个）</strong>
         <OccurrenceList occurrences={pendingImport.preview.occurrences} />
         <div className="row">
           <button disabled={busy} onClick={discardImport}>取消导入</button>
@@ -358,7 +346,7 @@ export function PlanExchange({ token, reload, importRequest, plans, builtins }: 
       </section>}
 
       {exportPreview && <PlanExportCard preview={exportPreview} actions={actions} close={closeExport} />}
-    </>}
+    </div>
   </section>;
 }
 
