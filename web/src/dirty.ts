@@ -5,6 +5,12 @@ const edits = new Map<symbol, string>();
 export function hasEdits(scope?: string) {
   return scope ? Array.from(edits.values()).includes(scope) : edits.size !== 0;
 }
+export function hasEditsExcept(excludeScope: string) {
+  for (const scope of edits.values()) {
+    if (scope !== excludeScope) return true;
+  }
+  return false;
+}
 export function useDirty(dirty: boolean) {
   const scope = useContext(EditScope);
   useLayoutEffect(() => {

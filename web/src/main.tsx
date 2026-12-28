@@ -8,7 +8,7 @@ import { isTauri } from '@tauri-apps/api/core';
 import { currentMonitor, getCurrentWindow, type Monitor } from '@tauri-apps/api/window';
 import { PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi';
 import { Library, RootToken } from './Reader';
-import { EditScope, hasEdits } from './dirty';
+import { EditScope, hasEdits, hasEditsExcept } from './dirty';
 import { Plans } from './PlanEditor';
 import type { LibraryChoiceMode, LibrarySelection, LibraryTarget } from './plans';
 import { Training } from './TrainingPage';
@@ -125,7 +125,7 @@ function App() {
   }, []);
   function navigate(target: Page) {
     if (target === page) return;
-    if (busy || (hasEdits('page') && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。'))) return;
+    if (busy || (hasEditsExcept('plan') && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。'))) return;
     setPage(target);
   }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
@@ -218,7 +218,7 @@ function App() {
       {windowError && <p role="alert">{windowError}</p>}
       {(!token || page === '设置') && directory}
       {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus}
-        history={active => active ? null : <History token={token} exporter={ids => <Evidence token={token} ids={ids} />} />} />}
+        history={active => active ? null : <EditScope.Provider value="history"><History token={token} exporter={ids => <Evidence token={token} ids={ids} />} /></EditScope.Provider>} />}
       {token && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
           <Plans token={token} selection={selection} consume={() => { select(null); setLibraryTarget({ kind: 'new' }); }}

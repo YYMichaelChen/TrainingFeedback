@@ -1082,7 +1082,7 @@ pub fn build_actual_sets(
         }
         ExerciseResult::Exceeded | ExerciseResult::Partial => {
             if actual.is_empty() {
-                return Err("部分完成或超额完成需要填写实际完成的剂量。");
+                return Err("部分完成或超额完成需要填写实际完成量。");
             }
             if matches!(occurrence.mode, Mode::Alternating { .. }) {
                 build_alternating_actual(occurrence, actual)
@@ -1138,9 +1138,9 @@ fn build_alternating_actual(
     for dose in actual {
         let order = dose
             .planned_set_order
-            .ok_or("交替实际记录需要选择计划剂量组。")?;
+            .ok_or("交替实际记录需要选择计划组序。")?;
         if !planned_orders.contains(&order) {
-            return Err("所选计划剂量组不属于当前动作。");
+            return Err("所选计划组序不属于当前动作。");
         }
         let scope = dose
             .recording_scope

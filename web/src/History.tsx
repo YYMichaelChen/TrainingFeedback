@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { call, message, type ExerciseDetail } from './desktop';
-import { useDirty } from './dirty';
+import { EditScope, useDirty } from './dirty';
 import { Prescription, Recorded } from './Execution';
 import { Guidance } from './Reader';
 import { label, reasons, statuses, type Reason, type ResultRow, type Status, type Step } from './training';
@@ -275,6 +275,6 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
       </article>)}
     </div>}
     <div className="row history-pagination">{offset>0&&<button onClick={()=>setOffset(Math.max(0,offset-20))}>上一页</button>}{page?.more&&<button onClick={()=>setOffset(offset+20)}>下一页</button>}</div>
-    {showExportMode&&ids.length>0&&exporter&&<div className="history-export-region">{exporter(ids)}</div>}
+    {showExportMode&&ids.length>0&&exporter&&<div className="history-export-region"><EditScope.Provider value="export">{exporter(ids)}</EditScope.Provider></div>}
   </fieldset>;
 }

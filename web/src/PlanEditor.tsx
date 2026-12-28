@@ -66,8 +66,9 @@ function Modal({ title, onClose, children, footer }: {
 }
 
 function Thumb({ image, name }: { image: ExerciseCard['thumbnail'] | null; name: string }) {
-  if (!image || image.kind === 'unavailable') {
-    return <span className="thumb-fallback">{image?.kind === 'unavailable' ? image.reason : '暂无图片'}</span>;
+  if (!image) return null;
+  if (image.kind === 'unavailable') {
+    return <span className="thumb-fallback">{image.reason}</span>;
   }
   return <Picture image={image} alt={name} thumbnail />;
 }

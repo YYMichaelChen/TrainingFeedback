@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Pause, Play } from 'lucide-react';
 import { call, message } from './desktop';
-import { useDirty } from './dirty';
+import { hasEdits, useDirty } from './dirty';
 import { Prescription, Recorded } from './Execution';
 import { Guidance } from './Reader';
 import {
@@ -297,12 +297,14 @@ export function Training({ token, plans, history, focus }: {
   const [round, setRound] = useState<Round | null>(null);
   const [focused, setFocused] = useState(false);
   const [historyEpoch, setHistoryEpoch] = useState(0);
+  const [pendingStart, setPendingStart] = useState<{ revision: string; token: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const focusRef = useRef(focus);
   useEffect(() => { focusRef.current = focus; }, [focus]);
 
   async function send(action: Action) {
+    setPendingStart(null);
     setError('');
     setBusy(true);
     try {
@@ -335,18 +337,46 @@ export function Training({ token, plans, history, focus }: {
   useEffect(() => { focus(active && focused); }, [active, focused, focus]);
   useEffect(() => () => focusRef.current(false), []);
 
+  function requestStart(revision: string, startToken: string) {
+    if (hasEdits('history')) {
+      setError('');
+      setPendingStart({ revision, token: startToken });
+      return;
+    }
+    void send({ kind: 'start', revision, token: startToken });
+  }
+
   return <div className="stack">
     {error && <p role="alert">{error}</p>}
     {active && <div className="row focus-toolbar">
       <button onClick={() => setFocused(value => !value)}>{focused ? '退出专注布局' : '进入专注布局'}</button>
     </div>}
+    {pendingStart && <section className="panel stack start-guard" role="alertdialog" aria-labelledby="start-guard-title" aria-describedby="start-guard-desc">
+      <h3 id="start-guard-title">有未提交的反馈或备注修改</h3>
+      <p id="start-guard-desc">下方历史详情中有尚未提交的次日反馈或备注修正。开始训练后未保存的输入会丢失；系统不会代为提交反馈。请选择如何处理：</p>
+      <div className="row start-guard-actions">
+        <button type="button" autoFocus disabled={busy} onClick={() => {
+          setPendingStart(null);
+          void send({ kind: 'home' }).then(() => {
+            window.requestAnimationFrame(() => document.querySelector('.history-detail')?.scrollIntoView({ block: 'start' }));
+          });
+        }}>返回处理（保留输入）</button>
+        <button type="button" disabled={busy} onClick={() => setPendingStart(null)}>取消开练</button>
+        <span className="spacer" />
+        <button type="button" className="danger" disabled={busy} onClick={() => {
+          const next = pendingStart;
+          setPendingStart(null);
+          void send({ kind: 'start', revision: next.revision, token: next.token });
+        }}>放弃未保存输入并开始训练</button>
+      </div>
+    </section>}
     <fieldset disabled={busy} className="stack">
       {!view && (busy ? <p role="status">正在读取训练…</p> : <button onClick={() => void send({ kind: 'home' })}>重新读取</button>)}
       {view?.kind === 'home' && <Home plans={view.plans} openPlans={plans} preview={revision => void send({ kind: 'preview', revision })} />}
       {view?.kind === 'preview' && <Preview view={view}
         back={() => void send({ kind: 'home' })}
         retry={() => void send({ kind: 'preview', revision: view.revision })}
-        start={() => void send({ kind: 'start', revision: view.revision, token: view.token })} />}
+        start={() => requestStart(view.revision, view.token)} />}
       {view?.kind === 'session' && <Runner key={`${view.id}:${view.version}`} session={view} round={round}
         cancelRound={() => setRound(null)}
         send={change => void send({ kind: 'update', id: view.id, version: view.version, change })} />}

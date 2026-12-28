@@ -106,6 +106,7 @@
   color: var(--accent);
 }
 .session-rule-note { padding-inline: .2rem; }
+.start-guard { border-color: color-mix(in srgb, var(--warning-color) 45%, var(--edge)); background: color-mix(in srgb, var(--warning-color) 8%, var(--paper)); }
 .ended-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .75rem; }
 .ended-fact { display: grid; gap: .15rem; padding: .85rem; border-radius: .75rem; background: var(--subtle); }
 .ended-fact strong { font-size: 1.45rem; color: var(--accent); font-variant-numeric: tabular-nums; }

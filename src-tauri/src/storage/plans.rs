@@ -801,7 +801,7 @@ fn compile_action_parts(
                     format!("{set_path}.note"),
                     Some(item_id.to_owned()),
                     Some("note"),
-                    format!("{set_label}：自由剂量缺少数值时必须填写说明。"),
+                    format!("{set_label}：自由计数方式缺少数值时必须填写说明。"),
                 ));
             }
             None
@@ -1082,7 +1082,7 @@ fn compile_draft(
                                 &format!("{m_path}.restAfterSeconds"),
                                 &member.id,
                                 "restAfterSeconds",
-                                &format!("{m_label} → 成员后休息（秒）"),
+                                &format!("{m_label} → 组内动作间休息（秒）"),
                                 &mut issues,
                             )
                         };
@@ -1989,7 +1989,7 @@ fn diff_members(
                 DiffCategory::Dose,
                 format!("{path}.restAfterSeconds"),
                 Some((*id).to_owned()),
-                format!("{old_label} → 成员后休息"),
+                format!("{old_label} → 组内动作间休息"),
                 json!(old.rest_after_seconds),
                 json!(new.rest_after_seconds),
                 rest_text(old.rest_after_seconds),
@@ -3180,9 +3180,8 @@ impl Store {
             tx.commit()?;
             return Ok(data);
         }
-        let source = load_active_revision(&tx, plan_id)?.ok_or(StoreError::Domain(
-            "该计划还没有已启用版本，无法创建升级草稿。",
-        ))?;
+        let source = load_active_revision(&tx, plan_id)?
+            .ok_or(StoreError::Domain("该计划还没有已启用版本，无法修改计划。"))?;
         let prescription = parse_prescription(&source)?;
         let draft = raw_from_prescription(&prescription);
         let revision_id = Uuid::new_v4().to_string();
