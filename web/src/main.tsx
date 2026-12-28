@@ -102,7 +102,7 @@ function useWindowSize(size: WindowSize | undefined) {
 
 const pageDescriptions: Record<Page, string> = {
   训练: '专注当前动作，按实际完成情况记录。',
-  计划: '编排动作与剂量，核对后再启用。',
+  计划: '编排动作与训练量，核对后再启用。',
   动作库: '查找动作，查看完整图文指导。',
   设置: '管理外观、数据目录与备份。',
 };

@@ -25,7 +25,7 @@ function nextAlternatingOrder(step: Step, rows: Row[]): number {
 }
 
 function validateActual(rows: Row[], step: Step, alternate: boolean): string {
-  if (!rows.length) return '请至少添加一行实际完成的剂量。';
+  if (!rows.length) return '请至少添加一行实际完成记录。';
   const seen = new Set<string>();
   const scopes = new Map<number, RecordingScope>();
   for (const row of rows) {
@@ -33,11 +33,11 @@ function validateActual(rows: Row[], step: Step, alternate: boolean): string {
     if (!text) {
       if (alternate) return '请填写交替动作的实际次数。';
       if (step.unit !== 'free' || !row.note.trim()) {
-        return '请填写实际剂量；自由剂量不填数值时需填写本组说明。';
+        return '请填写实际完成量；自由计数方式不填数值时需填写本组说明。';
       }
     } else {
       const value = Number(text);
-      if (!Number.isFinite(value) || value < 0) return '实做剂量必须是有限且非负的数值。';
+      if (!Number.isFinite(value) || value < 0) return '实际完成量必须是有限且非负的数值。';
       if (alternate && !Number.isInteger(value)) return '交替动作的实际次数必须是非负整数。';
     }
     if (alternate) {
@@ -83,13 +83,13 @@ function Preview({ view, back, start, retry }: {
   retry: () => void;
 }) {
   return <section className="training-preview stack">
-    <div className="panel row preview-summary"><div className="section-heading"><h2>{view.name}</h2><p>训练日期 {view.date} · 共 {view.steps.length} 个位置</p></div><span className="spacer" /><span className="preview-badge">开练前核对</span></div>
+    <div className="panel row preview-summary"><div className="section-heading"><h2>{view.name}</h2><p>训练日期 {view.date} · 共 {view.steps.length} 个训练步骤</p><p className="muted">「按计划完成」只确认完成计划训练量，不判断动作质量、疼痛或疲劳；训练中如有不适，请暂停或中止。</p></div><span className="spacer" /><span className="preview-badge">确认训练内容后开始</span></div>
     <div className="preview-list">{view.steps.map(step => <section className="panel preview-step" key={step.position}><Prescription step={step} /></section>)}</div>
     <div className="row training-actions">
       <button onClick={back}>返回</button>
       <button onClick={retry}>重新核对</button>
       <span className="spacer" />
-      <button className="primary" onClick={start}><Play />确认开始训练</button>
+      <button className="primary" onClick={start}><Play />确认训练内容后开始</button>
     </div>
   </section>;
 }
@@ -126,13 +126,14 @@ function Runner({ session: s, round, cancelRound, send }: {
     setRows(rows.map((row, i) => i === index ? { ...row, ...patch } : row));
   }
 
-  function record() {
-    const problem = manual ? validateActual(rows, step, alternate) : '';
+  function submitOutcome(target: Outcome, sourceRows: Row[] = rows) {
+    const isManual = target === 'partial' || target === 'exceeded';
+    const problem = isManual ? validateActual(sourceRows, step, alternate) : '';
     if (problem) {
       setError(problem);
       return;
     }
-    const actual: Actual[] = manual ? rows.map(row => ({
+    const actual: Actual[] = isManual ? sourceRows.map(row => ({
       unit: step.unit,
       value: row.amount.trim() ? Number(row.amount) : null,
       note: row.note,
@@ -143,7 +144,20 @@ function Runner({ session: s, round, cancelRound, send }: {
       } : {}),
     })) : [];
     setError('');
-    send({ kind: 'record', occurrence: s.occurrence, outcome, actual, note });
+    send({ kind: 'record', occurrence: s.occurrence, outcome: target, actual, note });
+  }
+
+  function completeAsPlanned() {
+    if (rows.length && !confirm('改为「按计划完成」将清空已填写的实际完成量，确定继续？')) return;
+    submitOutcome('completed', []);
+  }
+
+  function chooseOutcome(value: Outcome) {
+    setError('');
+    setOutcome(value);
+    if ((value === 'partial' || value === 'exceeded') && !rows.length) {
+      setRows([{ amount: '', side: '', note: '', order: step.sets[0]?.order ?? 1 }]);
+    }
   }
 
   return <div className="runner stack">
@@ -157,6 +171,7 @@ function Runner({ session: s, round, cancelRound, send }: {
         <button className="danger" onClick={() => setAbort(!abort)}>中止训练</button>
       </div>
     </header>
+    <p className="muted-small session-rule-note">按计划完成仅确认完成计划训练量；如有不适请暂停或中止。</p>
     {s.previous && <p className="muted">凌晨 02:00 后，早于当天的未结束训练会标记为前一天训练；继续执行仍按 {s.date} 记录。</p>}
     {paused && <section className="panel stack state-panel">
       <h3>训练已暂停</h3>
@@ -182,46 +197,51 @@ function Runner({ session: s, round, cancelRound, send }: {
       <section className="panel stack current-step">
         <Prescription step={step} />
         <p className="next-step">{next
-          ? `下一位置：${next.position + 1}. ${next.name}${next.round ? ` · 第 ${next.round} 轮` : ''}${next.side ? ` · ${label(sides, next.side)}` : ''}`
-          : '已到最后一个位置'}</p>
+          ? `下一步：${next.position + 1}. ${next.name}${next.round ? ` · 第 ${next.round} 轮` : ''}${next.side ? ` · ${label(sides, next.side)}` : ''}`
+          : '已是最后一步'}</p>
         {s.result ? <>
           <div className="recorded-result"><Recorded result={s.result} /></div>
           {!paused && !abort && <div className="row">
             <button onClick={() => {
               const batch = s.result?.batchId;
-              if (confirm(batch ? '撤回这一整批结果？对应实做组和备注会归档后清空。' : '撤回该结果和实做剂量？原内容会归档后清空。')) {
+              if (confirm(batch ? '撤回这一整批结果？对应实际完成组和备注会归档后清空。' : '撤回该结果和实际完成量？原内容会归档后清空。')) {
                 send(batch ? { kind: 'retractBatch', batch } : { kind: 'retract', occurrence: s.occurrence });
               }
             }}>{s.result.batchId ? '整批撤回' : '撤回结果'}</button>
           </div>}
         </> : !paused && !abort && <>
-          <label className="outcome-field">执行结果 <select value={outcome} onChange={e => {
-            const value = e.target.value as Outcome;
-            if ((value === 'completed' || value === 'not_completed') && rows.length) {
-              if (!confirm('切换将清空已填的实做剂量。确定继续？')) return;
-              setRows([]);
-            }
-            setOutcome(value);
-            setError('');
-          }}>{Object.entries(outcomes).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>
-          {outcome === 'completed' && <p className="muted">只确认完成处方剂量，不推断动作质量、疼痛或疲劳。</p>}
-          {outcome === 'not_completed' && <p className="muted">未完成不会生成实际剂量，可保留本次原文备注。</p>}
+          <div className="outcome-quick stack">
+            <div className="row outcome-primary-row">
+              <button type="button" className="primary outcome-complete-button" onClick={completeAsPlanned}><Check />按计划完成</button>
+              <span className="muted-small">一键记录并停在当前位置</span>
+            </div>
+            <div className="row outcome-secondary" role="group" aria-label="其他完成情况">
+              {(['exceeded', 'partial', 'not_completed'] as Outcome[]).map(value => <button
+                type="button"
+                key={value}
+                aria-pressed={outcome === value}
+                className={outcome === value ? 'selected-outcome' : undefined}
+                onClick={() => chooseOutcome(value)}
+              >{outcomes[value]}</button>)}
+            </div>
+          </div>
+          {outcome === 'not_completed' && <p className="muted">未完成不会生成实际完成量，可填写本次备注后保存结果。</p>}
           {manual && <>
-            <h3>实做记录（每行一组或一侧）</h3>
+            <h3>实际完成记录（每行一组或一侧）</h3>
             {alternate && <p className="muted">同一计划组只能选择总次数或分别记录左右，不会自动补齐另一侧；未记录的起始侧保持未知。</p>}
             {rows.map((row, index) => <div key={index} className="row actual-row">
               {alternate && <>
-                <select aria-label="计划剂量组" value={row.order} onChange={e => update(index, { order: Number(e.target.value) })}>
+                <select aria-label="计划组序" value={row.order} onChange={e => update(index, { order: Number(e.target.value) })}>
                   {step.sets.map(dose => <option key={dose.order} value={dose.order}>计划第 {dose.order} 组</option>)}
                 </select>
-                <select aria-label="记录口径" value={row.side} onChange={e => update(index, { side: e.target.value as Row['side'] })}>
+                <select aria-label="计数方式" value={row.side} onChange={e => update(index, { side: e.target.value as Row['side'] })}>
                   <option value="">总次数</option>
                   <option value="left">左侧</option>
                   <option value="right">右侧</option>
                 </select>
               </>}
-              <label>实做 {index + 1} <input size={6} inputMode="decimal" value={row.amount} onChange={e => update(index, { amount: e.target.value })} /> {label(units, step.unit)}</label>
-              <input aria-label={`第 ${index + 1} 行说明`} placeholder={step.unit === 'free' && !alternate ? '本组说明（自由剂量必填）' : '本组说明（可选）'} value={row.note} onChange={e => update(index, { note: e.target.value })} />
+              <label>实际完成 {index + 1} <input size={6} inputMode="decimal" value={row.amount} onChange={e => update(index, { amount: e.target.value })} /> {label(units, step.unit)}</label>
+              <input aria-label={`第 ${index + 1} 行说明`} placeholder={step.unit === 'free' && !alternate ? '本组说明（自由计数方式必填）' : '本组说明（可选）'} value={row.note} onChange={e => update(index, { note: e.target.value })} />
               <button onClick={() => setRows(rows.filter((_, i) => i !== index))}>移除</button>
             </div>)}
             <div><button onClick={() => setRows([...rows, {
@@ -229,13 +249,13 @@ function Runner({ session: s, round, cancelRound, send }: {
               side: '',
               note: '',
               order: alternate ? nextAlternatingOrder(step, rows) : step.sets[0]?.order ?? 1,
-            }])}>添加实做记录</button></div>
+            }])}>添加实际完成记录</button></div>
           </>}
           <textarea aria-label="本次动作备注" value={note} onChange={e => setNote(e.target.value)} placeholder="本次动作备注（可选，保留原文）" />
           {error && <p role="alert">{error}</p>}
-          <div className="record-actions"><button className="primary" disabled={manual && rows.length === 0} onClick={record}>
-            <Check />{outcome === 'completed' ? '按计划完成' : '保存结果（停在当前位置）'}
-          </button></div>
+          {outcome !== 'completed' && <div className="record-actions"><button className="primary" disabled={manual && rows.length === 0} onClick={() => submitOutcome(outcome)}>
+            <Check />保存结果（停在当前位置）
+          </button></div>}
         </>}
         {step.group && !paused && !abort && !s.proposed && <div>
           {!round && <button disabled={dirty} onClick={() => send({ kind: 'previewRound' })}>预览整轮确认</button>}
@@ -250,16 +270,16 @@ function Runner({ session: s, round, cancelRound, send }: {
           </section>}
         </div>}
         {!paused && !abort && <div className="row position-nav">
-          <select aria-label="选择训练位置" value={step.position} onChange={e => change({ kind: 'navigate', position: Number(e.target.value) })}>
+          <select aria-label="选择训练步骤" value={step.position} onChange={e => change({ kind: 'navigate', position: Number(e.target.value) })}>
             {s.progress.map(item => <option key={item.position} value={item.position}>
               {item.position + 1}. {item.name} {item.round && `第${item.round}轮`} {item.side && label(sides, item.side)} · {item.outcome ? label(outcomes, item.outcome) : '未记录'}
             </option>)}
           </select>
-          <button disabled={step.position === 0} onClick={() => change({ kind: 'navigate', position: step.position - 1 })}>上一位置</button>
-          <button disabled={step.position + 1 >= s.progress.length} onClick={() => change({ kind: 'navigate', position: step.position + 1 })}>下一位置</button>
+          <button disabled={step.position === 0} onClick={() => change({ kind: 'navigate', position: step.position - 1 })}>上一步</button>
+          <button disabled={step.position + 1 >= s.progress.length} onClick={() => change({ kind: 'navigate', position: step.position + 1 })}>下一步</button>
           {s.proposed
             ? <button className="primary" onClick={() => { if (confirm('确认结束？结束后不能撤回结果。')) send({ kind: 'finish' }); }}>结束训练 · {label(statuses, s.proposed)}</button>
-            : <button onClick={() => change({ kind: 'next' })}>下一未记录位置</button>}
+            : <button onClick={() => change({ kind: 'next' })}>下一个未记录步骤</button>}
         </div>}
       </section>
       <aside className="panel runner-guidance"><Guidance detail={s.guidance} /></aside>
@@ -319,7 +339,6 @@ export function Training({ token, plans, history, focus }: {
     {error && <p role="alert">{error}</p>}
     {active && <div className="row focus-toolbar">
       <button onClick={() => setFocused(value => !value)}>{focused ? '退出专注布局' : '进入专注布局'}</button>
-      <span className="muted">专注布局可收起侧栏，在原页面继续当前训练。</span>
     </div>}
     <fieldset disabled={busy} className="stack">
       {!view && (busy ? <p role="status">正在读取训练…</p> : <button onClick={() => void send({ kind: 'home' })}>重新读取</button>)}
@@ -331,9 +350,22 @@ export function Training({ token, plans, history, focus }: {
       {view?.kind === 'session' && <Runner key={`${view.id}:${view.version}`} session={view} round={round}
         cancelRound={() => setRound(null)}
         send={change => void send({ kind: 'update', id: view.id, version: view.version, change })} />}
-      {view?.kind === 'ended' && <section className="panel stack">
-        <h2>训练已结束 · {label(statuses, view.status)}</h2>
-        <p className="muted">训练结果已冻结保存；可在下方历史中查看详情，并在次日填写反馈。</p>
+      {view?.kind === 'ended' && <section className="panel stack ended-summary">
+        <div className="row ended-heading">
+          <h2>本场结果 · {label(statuses, view.status)}</h2>
+          <span className="preview-badge">{label(statuses, view.status)}</span>
+        </div>
+        {view.status === 'aborted' && <p className="danger">本场训练已中止，不计为完成{view.abortReason ? `（原因：${label(reasons, view.abortReason)}）` : ''}。</p>}
+        <p>{view.name} · 训练日期 {view.date}</p>
+        <div className="ended-facts">
+          <div className="ended-fact"><strong>{view.recordedCount} / {view.totalSteps}</strong><span className="muted-small">已记录 / 总步骤</span></div>
+          <div className="ended-fact"><strong>{view.completedCount}</strong><span className="muted-small">按计划完成</span></div>
+          <div className="ended-fact"><strong>{view.exceededCount}</strong><span className="muted-small">超额完成</span></div>
+          <div className="ended-fact"><strong>{view.partialCount}</strong><span className="muted-small">部分完成</span></div>
+          <div className="ended-fact"><strong>{view.notCompletedCount}</strong><span className="muted-small">未完成</span></div>
+        </div>
+        <p className="muted-small">未记录 {Math.max(0, view.totalSteps - view.recordedCount)} 个步骤（不补零）。开始：{view.startedAt ? new Date(view.startedAt).toLocaleString() : '未记录'} · 结束：{view.endedAt ? new Date(view.endedAt).toLocaleString() : '未记录'}</p>
+        <p className="muted">训练结果已保存；可在下方历史中查看详情，并在次日填写反馈。</p>
         <div><button className="primary" onClick={() => void send({ kind: 'home' })}>返回训练首页</button></div>
       </section>}
     </fieldset>

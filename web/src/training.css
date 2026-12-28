@@ -97,8 +97,18 @@
 .recorded-result { padding: .8rem; border-radius: .75rem; background: color-mix(in srgb, var(--success-color) 8%, var(--paper)); }
 .recorded { display: grid; gap: .4rem; }
 .recorded p { color: var(--muted); font-size: .9rem; }
-.outcome-field { display: grid; gap: .35rem; font-weight: 600; }
-.outcome-field select { width: 100%; }
+.outcome-quick { gap: .6rem; }
+.outcome-primary-row { gap: .8rem; }
+.outcome-complete-button { min-height: 3.2rem; padding-inline: 1.4rem; font-size: 1.08rem; }
+.outcome-secondary button[aria-pressed='true'], .selected-outcome {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.session-rule-note { padding-inline: .2rem; }
+.ended-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .75rem; }
+.ended-fact { display: grid; gap: .15rem; padding: .85rem; border-radius: .75rem; background: var(--subtle); }
+.ended-fact strong { font-size: 1.45rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .actual-row { padding: .65rem; border: 1px solid var(--edge); border-radius: .75rem; }
 .actual-row > input[aria-label] { flex: 1 1 12rem; }
 .record-actions { display: flex; justify-content: flex-end; margin-top: .25rem; }

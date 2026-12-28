@@ -564,7 +564,7 @@ impl SessionController {
     pub fn navigate(&mut self, position: u32, now: DateTime<Utc>) -> Result<(), &'static str> {
         self.require_open()?;
         if position as usize >= self.session.occurrences.len() {
-            return Err("训练位置超出范围，请重新选择。");
+            return Err("训练步骤超出范围，请重新选择。");
         }
         if self.session.position != position {
             self.session.position = position;
@@ -1020,7 +1020,7 @@ pub fn build_actual_sets(
     match outcome {
         ExerciseResult::Completed => {
             if !actual.is_empty() {
-                return Err("按计划完成只需确认处方，不能附带手工填写的实际剂量。");
+                return Err("按计划完成只需确认计划训练量，不能附带手工填写的实际完成量。");
             }
             let mut sets = Vec::new();
             match occurrence.mode {
@@ -1077,7 +1077,7 @@ pub fn build_actual_sets(
             if actual.is_empty() {
                 Ok(Vec::new())
             } else {
-                Err("未完成不能填写实际剂量，请留空或选择部分完成。")
+                Err("未完成不能填写实际完成量，请留空或选择部分完成。")
             }
         }
         ExerciseResult::Exceeded | ExerciseResult::Partial => {
@@ -1103,7 +1103,7 @@ fn build_scoped_actual(
             return Err("非交替动作不能填写交替计划组号或记录口径。");
         }
         if dose.unit != occurrence.unit {
-            return Err("实际剂量的单位必须与该动作的处方单位一致。");
+            return Err("实际完成量的单位必须与该动作的计划训练单位一致。");
         }
         if dose.side != occurrence.side {
             return Err("实际侧别必须与当前动作一致，另一侧请在对应动作中记录。");
@@ -1161,7 +1161,7 @@ fn build_alternating_actual(
             }
         }
         if dose.unit != Unit::Reps {
-            return Err("交替动作的实际剂量只能记录次数。");
+            return Err("交替动作的实际完成量只能记录次数。");
         }
         let value = dose.value.ok_or("交替实际次数不能为空。")?;
         if !value.is_finite() || value < 0.0 || value.fract() != 0.0 {
@@ -1184,9 +1184,9 @@ fn build_alternating_actual(
 fn validate_value_and_note(value: Option<f64>, unit: Unit, note: &str) -> Result<(), &'static str> {
     match value {
         Some(value) if value.is_finite() && value >= 0.0 => Ok(()),
-        Some(_) => Err("实际剂量必须是有限且非负的数值。"),
+        Some(_) => Err("实际完成量必须是有限且非负的数值。"),
         None if unit == Unit::Free && !note.trim().is_empty() => Ok(()),
-        None => Err("实际剂量不能为空；自由剂量需要填写说明。"),
+        None => Err("实际完成量不能为空；自由计数方式需要填写说明。"),
     }
 }
 

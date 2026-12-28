@@ -144,7 +144,21 @@ export type PreviewView = {
   steps: Step[];
 };
 
-export type EndedView = { kind: 'ended'; status: EndedStatus };
+export type EndedView = {
+  kind: 'ended';
+  status: EndedStatus;
+  name: string;
+  date: string;
+  totalSteps: number;
+  recordedCount: number;
+  completedCount: number;
+  exceededCount: number;
+  partialCount: number;
+  notCompletedCount: number;
+  startedAt: string | null;
+  endedAt: string | null;
+  abortReason: Reason | null;
+};
 export type Round = { kind: 'round'; token: string; steps: Step[] };
 export type View = SessionView | HomeView | PreviewView | EndedView;
 

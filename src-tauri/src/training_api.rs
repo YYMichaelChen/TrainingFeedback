@@ -135,7 +135,33 @@ pub(crate) fn step(occurrence: &Occurrence) -> Value {
 
 fn current(session: Session) -> StoreResult<Value> {
     if session.status.is_terminal() {
-        return Ok(json!({"kind":"ended","status":session.status}));
+        let outcome_count = |target: ExerciseResult| {
+            session
+                .occurrences
+                .iter()
+                .filter(|row| row.result.as_ref().is_some_and(|r| r.outcome == target))
+                .count()
+        };
+        let recorded_count = session
+            .occurrences
+            .iter()
+            .filter(|row| row.result.is_some())
+            .count();
+        return Ok(json!({
+            "kind":"ended",
+            "status":session.status,
+            "name":session.plan_name,
+            "date":session.training_date,
+            "totalSteps":session.occurrences.len(),
+            "recordedCount":recorded_count,
+            "completedCount":outcome_count(ExerciseResult::Completed),
+            "exceededCount":outcome_count(ExerciseResult::Exceeded),
+            "partialCount":outcome_count(ExerciseResult::Partial),
+            "notCompletedCount":outcome_count(ExerciseResult::NotCompleted),
+            "startedAt":session.started_at,
+            "endedAt":session.ended_at,
+            "abortReason":session.abort_reason,
+        }));
     }
     let controller = SessionController::from_session(session);
     let proposed = controller.proposed_status().ok();

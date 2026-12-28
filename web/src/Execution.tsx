@@ -22,7 +22,7 @@ export function Recorded({ result }: {result:ResultRow}) {
   return <div className="recorded"><h3>{label(outcomes,result.outcome)} {result.batchId && ' · 整轮确认'}</h3>
     {result.actualSets.map(a => <p key={a.order}>
       {a.plannedSetOrder ? `计划第 ${a.plannedSetOrder} 组` : `第 ${a.order} 组`} {a.side && label(sides,a.side)}
-      {a.recordingScope === 'total' && '总量'} {a.value ?? ''} {label(units,a.unit)} {a.note} · {a.provenance === 'prescription_confirmed' ? '处方确认' : '手动记录'}
+      {a.recordingScope === 'total' && '总量'} {a.value ?? ''} {label(units,a.unit)} {a.note} · {a.provenance === 'prescription_confirmed' ? '按计划确认' : '手动记录'}
     </p>)}
     <p>{result.note}</p>
   </div>;
