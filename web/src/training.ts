@@ -30,7 +30,7 @@ export const units = {
 export const sides = { left: '左侧', right: '右侧', either: '任选' } as const;
 export const phases = { preparation: '准备', main: '主训练', cooldown: '放松' } as const;
 export const boundaries = {
-  member: '成员间',
+  member: '组内动作间',
   side_switch: '换侧',
   round: '轮间',
   action_exit: '动作后',
@@ -129,7 +129,8 @@ export type SessionView = {
 export type HomePlan = {
   revision: string;
   name: string;
-  version: string;
+  stepCount: number;
+  bodyAreas: string[];
 };
 
 export type HomeView = { kind: 'home'; plans: HomePlan[] };

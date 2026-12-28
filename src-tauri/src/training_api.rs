@@ -194,10 +194,10 @@ pub fn training(
             } else {
                 store.ensure_builtin_plans()?;
                 let plans = store
-                    .active_plans()?
+                    .home_plan_summaries()?
                     .into_iter()
-                    .map(|(revision, name, version)| {
-                        json!({"revision":revision,"name":name,"version":version})
+                    .map(|(revision, name, step_count, body_areas)| {
+                        json!({"revision":revision,"name":name,"stepCount":step_count,"bodyAreas":body_areas})
                     })
                     .collect::<Vec<_>>();
                 return Ok(json!({"kind":"home","plans":plans}));

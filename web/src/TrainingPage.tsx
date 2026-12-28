@@ -63,10 +63,10 @@ function Home({ plans, openPlans, preview }: {
     {plans.length > 0 ? <>
       <div className="plan-launch-list">{plans.map(plan => <article className="panel plan-launch" key={plan.revision}>
         <span className="launch-icon"><Play /></span>
-        <div className="launch-meta"><strong>{plan.name}</strong><span className="muted">已启用 · 版本 {plan.version}</span></div>
+        <div className="launch-meta"><strong>{plan.name}</strong><span className="muted">{plan.stepCount} 个训练步骤{plan.bodyAreas.length > 0 ? ` · ${plan.bodyAreas.join('、')}` : ''}</span></div>
         <button className="primary" onClick={() => preview(plan.revision)}><Play />预览并开始</button>
       </article>)}</div>
-      <div><button onClick={openPlans}>管理或启用其他计划</button></div>
+      <div><button onClick={openPlans}>管理计划</button></div>
     </> : <div className="panel stack empty-plan">
       <span className="launch-icon"><Play /></span>
       <h3>还没有已启用的计划</h3>

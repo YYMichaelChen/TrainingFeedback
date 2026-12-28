@@ -238,12 +238,12 @@ export const DIFF_KIND_LABELS: Record<PlanDiffEntry['kind'], string> = {
 
 export const DIFF_CATEGORY_LABELS: Record<PlanDiffEntry['category'], string> = {
   structure: '结构',
-  dose: '剂量',
+  dose: '训练量',
   text: '文字',
 };
 
 export const BOUNDARY_LABELS: Record<PlanOccurrence['restBoundary'], string> = {
-  member: '成员间休息',
+  member: '组内动作间休息',
   side_switch: '换侧休息',
   round: '轮间休息',
   action_exit: '动作后休息',
@@ -353,9 +353,9 @@ export function asGroup(item: RawPlanItem): Required<Pick<RawPlanItem, 'name' | 
 
 export function alternatingExplanation(value: string, perSide: boolean, start: StartSide | '' | null | undefined): string {
   const unitHint = value.trim() && !/^\d+$/.test(value.trim()) ? '（当前输入不是非负整数，启用前需修正）' : '';
-  if (perSide) return `每侧口径：按所填次数分别完成左右两侧，换口径不改动原数值；到达一侧计一次，回中不计。${unitHint}`;
+  if (perSide) return `按每侧计数：按所填次数分别完成左右两侧，换计数方式不改动原数值；到达一侧计一次，回中不计。${unitHint}`;
   const order = start === 'left' ? '每组先左' : start === 'right' ? '每组先右' : '每组可任选起始侧';
-  return `总量口径：左右合计为所填次数，${order}；到达一侧计一次，回中不计。${unitHint}`;
+  return `按总量计数：左右合计为所填次数，${order}；到达一侧计一次，回中不计。${unitHint}`;
 }
 
 export function formatTimestamp(value: string | null): string {

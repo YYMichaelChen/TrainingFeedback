@@ -481,7 +481,7 @@ impl PlanGroup {
     }
 
     fn occurrence_count(&self) -> Result<usize, &'static str> {
-        const OVERFLOW: &str = "展开后的训练位置过多，请减少轮次或成员数量。";
+        const OVERFLOW: &str = "展开后的训练步骤过多，请减少轮次或成员数量。";
         let per_round = match self.side_sequence {
             SideSequence::MemberEachSide => {
                 self.members.iter().try_fold(0usize, |total, member| {
@@ -798,7 +798,7 @@ impl Prescription {
             total_occurrences = total_occurrences
                 .checked_add(item.occurrence_count()?)
                 .filter(|&count| count <= MAX_OCCURRENCES)
-                .ok_or("展开后的训练位置过多，请减少轮次或成员数量。")?;
+                .ok_or("展开后的训练步骤过多，请减少轮次或成员数量。")?;
             match item {
                 PlanItem::Action(action) => validate_standalone(action)?,
                 PlanItem::Group(group) => validate_group(group, &mut item_ids)?,
@@ -986,7 +986,7 @@ fn validate_action_parts(
     }
     if let Mode::Alternating { .. } = mode {
         if unit != Unit::Reps {
-            return Err("左右交替仅支持“次”作为剂量单位。");
+            return Err("左右交替仅支持“次”作为训练单位。");
         }
     }
     let mut orders = HashSet::new();
@@ -1008,9 +1008,9 @@ fn validate_action_parts(
             Some(_) => return Err("剂量数值必须是有限且非负的数字。"),
             None if unit == Unit::Free && !dose.note.trim().is_empty() => {}
             None if unit == Unit::Free => {
-                return Err("自由剂量的数值留空时必须填写说明。");
+                return Err("自由计数方式的数值留空时必须填写说明。");
             }
-            None => return Err("该剂量单位需要填写数值。"),
+            None => return Err("该训练单位需要填写数值。"),
         }
     }
     if sets
@@ -1043,7 +1043,7 @@ fn validate_exercise_pin(pin: &ExercisePin) -> Result<(), &'static str> {
     match classification.variant_role {
         VariantRole::Standalone => {
             if classification.family_key.is_some() || classification.parent_exercise.is_some() {
-                return Err("独立动作不能关联动作族或上级动作。");
+                return Err("独立动作不能关联动作系列或上级动作。");
             }
         }
         VariantRole::Base | VariantRole::Variant => {
@@ -1052,11 +1052,11 @@ fn validate_exercise_pin(pin: &ExercisePin) -> Result<(), &'static str> {
                 .as_deref()
                 .is_some_and(is_stable_key)
             {
-                return Err("动作族标识无效，请检查动作分类。");
+                return Err("动作系列标识无效，请检查动作分类。");
             }
             if let Some(parent) = &classification.parent_exercise {
                 if classification.variant_role == VariantRole::Base || parent == &pin.exercise_ref {
-                    return Err("动作族基础动作不能设置上级，且动作不能以自身为上级。");
+                    return Err("动作系列的基础动作不能设置上级，且动作不能以自身为上级。");
                 }
             }
         }

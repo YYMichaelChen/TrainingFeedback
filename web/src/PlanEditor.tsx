@@ -243,7 +243,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         <Thumb image={thumb} name={value.exerciseName ?? ''} />
         <span className="meta">
           <strong>{value.exerciseRef ? (value.exerciseName || '已选动作') : '尚未选择动作'}</strong>
-          <span className="muted">{value.exerciseRef ? '已关联动作指导' : '请选择动作库中的动作，或稍后再补。'}</span>
+          {!value.exerciseRef && <span className="muted">请选择动作库中的动作，或稍后再补。</span>}
         </span>
       </div>
       <button type="button" onClick={onPick}><Search />{value.exerciseRef ? '更换动作' : '选择动作'}</button>
@@ -255,7 +255,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
 
     <div className="fields">
       <label className="field">
-        <span>执行方式</span>
+        <span>执行方式（启用前必填）</span>
         <select
           value={mode ?? ''}
           data-field="executionMode"
@@ -273,7 +273,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         </select>
       </label>
       <label className="field">
-        <span>剂量单位</span>
+        <span>训练单位（启用前必填）</span>
         <select
           value={value.unit ?? ''}
           data-field="unit"
@@ -285,7 +285,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         </select>
       </label>
       <label className="field">
-        <span>计量口径</span>
+        <span>计数方式</span>
         {mode === 'alternating'
           ? <select
               value={perSide ? 'side' : 'total'}
@@ -334,7 +334,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         />
       </label>}
       <label className="field">
-        <span>{standalone ? '动作后休息（秒）' : '成员后休息（秒）'}</span>
+        <span>{standalone ? '动作后休息（秒）' : '组内动作间休息（秒）'}</span>
         <input
           inputMode="decimal"
           placeholder="未填"
@@ -346,7 +346,10 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
       </label>
     </div>
 
-    {mode === 'alternating' && <p className="alt-hint">{alternatingExplanation(value.sets[0]?.value ?? '', perSide, value.start)}</p>}
+    {mode === 'alternating' && <>
+      {value.sets[0]?.value.trim() && !/^\d+$/.test(value.sets[0].value.trim()) && <p className="danger">交替次数需为非负整数，请修正当前输入。</p>}
+      <details className="rule-details"><summary>交替计数规则说明</summary><p className="alt-hint">{alternatingExplanation(value.sets[0]?.value ?? '', perSide, value.start)}</p></details>
+    </>}
     {mode === 'separate_sides' && !standalone && <p className="muted-small">分侧先做侧与换侧休息由所在动作组统一设置。</p>}
 
     <DoseTable sets={value.sets} unit={value.unit} onChange={onSets} invalidFields={invalidFields} prefix="action" />
@@ -403,7 +406,6 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
           <option value="">未选阶段</option>
           {(Object.keys(PHASE_LABELS) as PlanPhase[]).map(key => <option key={key} value={key}>{PHASE_LABELS[key]}</option>)}
         </select>
-        <span className="phase-tag" data-phase={action.phase ?? ''}>{action.phase ? PHASE_LABELS[action.phase] : '未选阶段'}</span>
         <span className="spacer" />
         <OrderButtons index={index} count={count} onMove={onMove} label="动作" />
         <button type="button" onClick={onRemove}><Trash />移除</button>
@@ -466,7 +468,6 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
         <option value="">未选阶段</option>
         {(Object.keys(PHASE_LABELS) as PlanPhase[]).map(key => <option key={key} value={key}>{PHASE_LABELS[key]}</option>)}
       </select>
-      <span className="phase-tag" data-phase={group.phase ?? ''}>{group.phase ? PHASE_LABELS[group.phase] : '未选阶段'}</span>
       <span className="spacer" />
       <OrderButtons index={index} count={count} onMove={onMove} label="动作组" />
       <button type="button" onClick={onRemove}><Trash />解散组</button>
@@ -487,7 +488,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
         </select>
       </label>
       <label className="field">
-        <span>轮数</span>
+        <span>轮数（启用前必填）</span>
         <input
           inputMode="numeric"
           placeholder="正整数"
@@ -545,7 +546,8 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
       </label>
     </div>
     <label className="field">
-      <span>体位过渡说明（成员起始体位不同或为混合、未知体位时，启用前必填）</span>
+      <span>体位过渡说明</span>
+      <small className="muted-small">成员起始体位不同、为混合或未知体位时启用前必填；请说明组内体位如何过渡。</small>
       <textarea
         rows={2}
         placeholder="说明组内体位如何过渡"
@@ -590,6 +592,90 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
   </section>;
 }
 
+function positiveSeconds(text?: string) {
+  if (text === undefined || text.trim() === '') return false;
+  const value = Number(text);
+  return Number.isFinite(value) && value > 0;
+}
+
+function ReadOnlySets({ sets, unit }: { sets: RawDose[]; unit?: PlanUnit | null | undefined }) {
+  return <div className="sets-wrap">
+    <table className="sets-table read-only-sets">
+      <thead><tr><th>组序</th><th>计划训练量</th><th>组间休息</th><th>本组备注</th></tr></thead>
+      <tbody>{sets.map((dose, index) => <tr key={doseKey(dose)}>
+        <td>第 {index + 1} 组</td>
+        <td>{dose.value.trim() !== '' ? `${dose.value} ${unit ? UNIT_LABELS[unit] : ''}` : '未填'}</td>
+        <td>{index === sets.length - 1 ? '末组不加' : dose.restAfterSeconds.trim() !== '' ? `${dose.restAfterSeconds} 秒` : '未填'}</td>
+        <td className="read-only-note">{dose.note || '—'}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+function ReadOnlyOwner({ value, standalone, onInspect }: {
+  value: RawMember | RawPlanItem;
+  standalone: boolean;
+  onInspect: (exerciseRef: string) => void;
+}) {
+  const mode = value.mode ?? null;
+  const perSide = value.perSide ?? false;
+  const rest = value.restAfterSeconds ?? '';
+  return <div className="stack read-only-body">
+    <p className="muted-small">
+      {mode ? MODE_LABELS[mode] : '未设执行方式'}
+      {value.unit ? ` · ${UNIT_LABELS[value.unit]}` : ''}
+      {mode === 'alternating' ? ` · ${perSide ? '按每侧计数' : '按总量计数'} · 起始侧：${value.start ? START_LABELS[value.start] : '未设'}` : ''}
+      {standalone && 'firstSide' in value && value.firstSide ? ` · 先做${SIDE_LABELS[value.firstSide]}` : ''}
+    </p>
+    <ReadOnlySets sets={value.sets ?? []} unit={value.unit} />
+    {positiveSeconds(rest) && <p className="muted-small">{standalone ? '动作后休息' : '组内动作间休息'} {rest} 秒</p>}
+    {standalone && 'restBetweenSidesSeconds' in value && positiveSeconds(value.restBetweenSidesSeconds) && <p className="muted-small">换侧休息 {value.restBetweenSidesSeconds} 秒</p>}
+    {value.note?.trim() && <p className="prescription-note">备注：{value.note}</p>}
+    {value.exerciseRef && <div><button type="button" onClick={() => onInspect(value.exerciseRef!)}><Eye />查看动作指导</button></div>}
+  </div>;
+}
+
+function ReadOnlyItem({ item, index, onInspect }: {
+  item: RawPlanItem; index: number; onInspect: (exerciseRef: string) => void;
+}) {
+  const phaseText = item.phase ? PHASE_LABELS[item.phase] : '未标阶段';
+  if (item.kind === 'action') {
+    return <section className="panel item-card read-only-card">
+      <div className="item-head">
+        <span className="badge">{index + 1}</span>
+        <span className="badge">{phaseText}</span>
+        <h3>{item.exerciseName || '未命名动作'}</h3>
+      </div>
+      <ReadOnlyOwner value={item} standalone onInspect={onInspect} />
+    </section>;
+  }
+  const group = asGroup(item);
+  return <section className="panel item-card read-only-card">
+    <div className="item-head">
+      <span className="badge">{index + 1}</span>
+      <span className="badge">{phaseText}</span>
+      <h3>{group.name.trim() || '未命名动作组'}</h3>
+    </div>
+    <p className="muted-small">
+      {SEQUENCE_LABELS[group.sideSequence ?? 'member_each_side']} · {group.roundCount || '未填'} 轮
+      {group.firstSide ? ` · 先做${SIDE_LABELS[group.firstSide]}` : ''}
+    </p>
+    <div className="stack">
+      {group.members.map((member, memberIndex) => <section className="member-card stack read-only-member" key={member.id}>
+        <div className="item-head">
+          <strong className="member-heading">成员 {memberIndex + 1}：{member.exerciseName || '未命名成员'}</strong>
+        </div>
+        <ReadOnlyOwner value={member} standalone={false} onInspect={onInspect} />
+      </section>)}
+    </div>
+    {positiveSeconds(group.restBetweenSidesSeconds) && <p className="muted-small">换侧休息 {group.restBetweenSidesSeconds} 秒</p>}
+    {positiveSeconds(group.restBetweenRoundsSeconds) && <p className="muted-small">轮间休息 {group.restBetweenRoundsSeconds} 秒（末轮不加）</p>}
+    {positiveSeconds(group.restAfterSeconds) && <p className="muted-small">动作组后休息 {group.restAfterSeconds} 秒</p>}
+    {group.transition.trim() && <p className="prescription-note">过渡：{group.transition}</p>}
+    {group.note.trim() && <p className="prescription-note">动作组备注：{group.note}</p>}
+  </section>;
+}
+
 export function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
   if (!diff.length) return <p className="muted">与启用版本相比没有差异；仅修改理由不会形成新版本。</p>;
   return <div className="diff-list">
@@ -605,9 +691,9 @@ export function DiffList({ diff }: { diff: PlanDiffEntry[] }) {
 }
 
 export function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] }) {
-  if (!occurrences.length) return <p className="muted">完善处方后可查看展开的训练位置。</p>;
+  if (!occurrences.length) return <p className="muted">完善训练内容后可查看展开的训练步骤。</p>;
   return <div className="stack">
-    <p className="muted">按当前处方展开为 {occurrences.length} 个训练位置；实际执行仍由训练页确认。</p>
+    <p className="muted">按当前处方展开为 {occurrences.length} 个训练步骤（按轮次与左右侧计）；实际执行仍由训练页确认。</p>
     {occurrences.map(step => {
       const alternating = typeof step.mode === 'object' ? step.mode.alternating : null;
       return <article className="occurrence" key={`${step.position}-${step.actionId}`}>
@@ -623,7 +709,9 @@ export function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] 
           第 {dose.order} 组：{dose.value ?? '未填'} {UNIT_LABELS[step.unit]}{dose.note ? ` · ${dose.note}` : ''}
           {dose.restAfterSeconds > 0 ? ` · 组间休息 ${dose.restAfterSeconds} 秒` : ''}
         </p>)}
-        <p className="muted-small">{BOUNDARY_LABELS[step.restBoundary]} {step.restAfterSeconds} 秒{step.note ? ` · 备注：${step.note}` : ''}</p>
+        {(step.restAfterSeconds > 0 || step.note) && <p className="muted-small">
+          {step.restAfterSeconds > 0 ? `${BOUNDARY_LABELS[step.restBoundary]} ${step.restAfterSeconds} 秒` : ''}{step.restAfterSeconds > 0 && step.note ? ' · ' : ''}{step.note ? `备注：${step.note}` : ''}
+        </p>}
         {step.transition && <p className="muted-small">过渡：{step.transition}</p>}
       </article>;
     })}
@@ -652,6 +740,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   const historyRef = useRef(new PlanHistory());
   const handledSelection = useRef<ExerciseCard | null>(null);
   const thumbsRef = useRef(new Map<string, ExerciseCard['thumbnail']>());
+  const savedDraftJsonRef = useRef<string>('');
   useDirty(dirty || busy || builtinBusy);
 
   const refreshList = useCallback(async () => {
@@ -670,6 +759,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       }
     }
     setDraft(restored);
+    savedDraftJsonRef.current = JSON.stringify(restored);
     setDirty(false);
     historyRef.current.clear();
     bumpHistory(tick => tick + 1);
@@ -849,9 +939,10 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         historyRef.current.record(current, next);
         bumpHistory(tick => tick + 1);
       }
+      setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
       return next;
     });
-    setDirty(true);
+    setPreview(null);
   }
 
   function patchItem(itemId: string, patch: Partial<RawPlanItem>, structural = false) {
@@ -862,20 +953,22 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   }
 
   function undo() {
+    setPreview(null);
     setDraft(current => {
       const previous = historyRef.current.undo(current);
       if (!previous) return current;
-      setDirty(true);
+      setDirty(JSON.stringify(previous) !== savedDraftJsonRef.current);
       bumpHistory(tick => tick + 1);
       return previous;
     });
   }
 
   function redo() {
+    setPreview(null);
     setDraft(current => {
       const next = historyRef.current.redo(current);
       if (!next) return current;
-      setDirty(true);
+      setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
       bumpHistory(tick => tick + 1);
       return next;
     });
@@ -890,11 +983,11 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       const data = revisionId ? await savePlan(token, revisionId, editVersion, draft) : await createPlan(token, draft);
       applyEditor(data);
       const pending = data.issues.filter(issue => issue.severity === 'error').length;
-      setNotice(pending ? `草稿已保存，还有 ${pending} 处待完善。` : '草稿已保存，可预览并启用。');
+      setNotice(pending ? `草稿已保存，还有 ${pending} 处需要解决的问题。` : '草稿已保存，可预览并启用。');
       await refreshList();
       return data;
     } catch (reason) {
-      setError(message(reason));
+      setError(`保存失败（当前检查与差异仍是上次保存的内容）：${message(reason)}`);
       return null;
     } finally {
       setBusy(false);
@@ -938,8 +1031,9 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   }
 
   async function confirmActivate() {
-    if (!preview || !active || preview.editVersion !== active.summary.editVersion) {
-      setError('草稿已发生变化，请重新预览后再启用。');
+    if (dirty || !preview || !active || active.summary.status !== 'draft'
+        || preview.revisionId !== active.summary.revisionId || preview.editVersion !== active.summary.editVersion) {
+      setError('草稿有未保存修改或已发生变化，请先保存并重新预览后再启用。');
       setPreview(null);
       return;
     }
@@ -1003,7 +1097,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         members: (group?.members ?? []).map(member => member.id === target.memberId ? { ...member, ...picked } : member),
       });
     }
-    setNotice(`已选择「${card.name}」，请完善剂量后保存草稿。`);
+    setNotice(`已选择「${card.name}」，请完善训练量后保存草稿。`);
   }
 
   async function inspectExercise(exerciseRef: string) {
@@ -1129,127 +1223,142 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       </div>
     </section>
 
-    <div className="editor-layout">
-      <div className="editor-main" inert={busy}>
-        <section className="panel stack">
-          <div className="fields">
-            <label className="field span-all">
-              <span>计划名称</span>
-              <input
-                value={draft.name}
-                disabled={!isDraft}
-                placeholder="未命名草稿"
-                data-field="name"
-                data-invalid={planIssues.length > 0 || undefined}
-                onChange={event => updateDraft(current => ({ ...current, name: event.target.value }))}
-              />
-            </label>
-            <label className="field">
-              <span>训练目标</span>
-              <textarea rows={2} value={draft.purpose} disabled={!isDraft} onChange={event => updateDraft(current => ({ ...current, purpose: event.target.value }))} />
-            </label>
-            <label className="field">
-              <span>编排或升级理由</span>
-              <textarea rows={2} value={draft.rationale} disabled={!isDraft} onChange={event => updateDraft(current => ({ ...current, rationale: event.target.value }))} />
-            </label>
-          </div>
-          {active.issues.filter(issue => !issue.itemId).map(issue => <p key={issue.code + issue.path} className={issue.severity === 'error' ? 'danger' : 'muted'}>{issue.message}</p>)}
-        </section>
+    {isDraft ? <>
+      <div className="editor-layout">
+        <div className="editor-main" inert={busy}>
+          <section className="panel stack">
+            <div className="fields">
+              <label className="field span-all">
+                <span>计划名称（启用前必填）</span>
+                <input
+                  value={draft.name}
+                  placeholder="未命名草稿"
+                  data-field="name"
+                  data-invalid={planIssues.length > 0 || undefined}
+                  onChange={event => updateDraft(current => ({ ...current, name: event.target.value }))}
+                />
+              </label>
+              <label className="field">
+                <span>训练目标</span>
+                <textarea rows={2} value={draft.purpose} onChange={event => updateDraft(current => ({ ...current, purpose: event.target.value }))} />
+              </label>
+              <label className="field">
+                <span>编排或修改理由</span>
+                <textarea rows={2} value={draft.rationale} onChange={event => updateDraft(current => ({ ...current, rationale: event.target.value }))} />
+              </label>
+            </div>
+            {active.issues.filter(issue => !issue.itemId).map(issue => <p key={issue.code + issue.path} className={issue.severity === 'error' ? 'danger' : 'muted'}>{issue.message}</p>)}
+          </section>
 
-        <fieldset disabled={!isDraft || busy} className="stack">
-        {draft.items.map((item, index) => <ItemCard
-          key={item.id}
-          item={item}
-          index={index}
-          count={draft.items.length}
-          issues={active.issues}
-          onPatch={(patch, structural) => patchItem(item.id, patch, structural)}
-          onRemove={() => updateDraft(current => ({ ...current, items: current.items.filter(entry => entry.id !== item.id) }), true)}
-          onMove={delta => updateDraft(current => ({ ...current, items: move(current.items, index, delta) }), true)}
-          onDissolve={remaining => updateDraft(current => ({
-            ...current,
-            items: current.items.map(entry => entry.id === item.id
-              ? { ...newAction(remaining.exerciseRef ? { exerciseRef: remaining.exerciseRef, exerciseName: remaining.exerciseName ?? '' } : undefined), ...remaining, kind: 'action' as const, phase: entry.kind === 'group' ? entry.phase ?? null : null }
-              : entry),
-          }), true)}
-          onPick={setPicker}
-          onInspect={ref => void inspectExercise(ref)}
-          getThumb={ref => ref ? thumbsRef.current.get(ref) ?? null : null}
-        />)}
+          <fieldset disabled={busy} className="stack">
+          {draft.items.map((item, index) => <ItemCard
+            key={item.id}
+            item={item}
+            index={index}
+            count={draft.items.length}
+            issues={active.issues}
+            onPatch={(patch, structural) => patchItem(item.id, patch, structural)}
+            onRemove={() => updateDraft(current => ({ ...current, items: current.items.filter(entry => entry.id !== item.id) }), true)}
+            onMove={delta => updateDraft(current => ({ ...current, items: move(current.items, index, delta) }), true)}
+            onDissolve={remaining => updateDraft(current => ({
+              ...current,
+              items: current.items.map(entry => entry.id === item.id
+                ? { ...newAction(remaining.exerciseRef ? { exerciseRef: remaining.exerciseRef, exerciseName: remaining.exerciseName ?? '' } : undefined), ...remaining, kind: 'action' as const, phase: entry.kind === 'group' ? entry.phase ?? null : null }
+                : entry),
+            }), true)}
+            onPick={setPicker}
+            onInspect={ref => void inspectExercise(ref)}
+            getThumb={ref => ref ? thumbsRef.current.get(ref) ?? null : null}
+          />)}
+          </fieldset>
+          <section className="panel row">
+            <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newAction()] }), true)}><Plus />添加独立动作</button>
+            <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newGroup()] }), true)}><Layers />添加动作组</button>
+            <button type="button" onClick={library}><BookOpen />从动作库选择</button>
+          </section>
+        </div>
 
-        </fieldset>
-        {isDraft && <section className="panel row">
-          <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newAction()] }), true)}><Plus />添加独立动作</button>
-          <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newGroup()] }), true)}><Layers />添加动作组</button>
-          <button type="button" onClick={library}><BookOpen />从动作库选择</button>
-        </section>}
+        <aside className="editor-aside">
+          <details className="panel inspector-disclosure">
+            <summary>草稿核对（检查、差异与预览）{blockingCount > 0 && !dirty ? ` · ${blockingCount} 处需解决` : ''}</summary>
+            <div className="stack inspector-panel">
+              {dirty
+                ? <p className="inspector-stale-note" role="status">以下检查、差异和预览基于上次保存（{formatTimestamp(active.summary.updatedAt)}），不包含未保存修改；保存草稿后更新。</p>
+                : <p className="muted-small">以下检查、差异和预览基于已保存草稿（{formatTimestamp(active.summary.updatedAt)}）。</p>}
+              <div className="inspector-tabs" role="tablist" aria-label="草稿检查、当前变更差异与执行预览">
+                {INSPECTOR_TABS.map((tab, index) => {
+                  const count = tab.id === 'check' ? blockingCount : tab.id === 'diff' ? active.diff.length : active.occurrences.length;
+                  const selected = inspectorTab === tab.id;
+                  return <button
+                    key={tab.id}
+                    ref={node => { inspectorTabRefs.current[index] = node; }}
+                    type="button"
+                    role="tab"
+                    id={`inspector-tab-${tab.id}`}
+                    aria-controls={`inspector-panel-${tab.id}`}
+                    aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setInspectorTab(tab.id)}
+                    onKeyDown={event => onInspectorTabKeyDown(event, index)}
+                  >
+                    {tab.label}
+                    {tab.id === 'check' && blockingCount > 0
+                      ? <span className="tab-count" data-severity="error">{blockingCount}</span>
+                      : count > 0 && <span className="tab-count">{count}</span>}
+                  </button>;
+                })}
+              </div>
+
+              <div className="stack inspector-body" role="tabpanel" id="inspector-panel-check" aria-labelledby="inspector-tab-check" tabIndex={0} hidden={inspectorTab !== 'check'}>
+                {blockingCount > 0
+                  ? <p className="inspector-status" data-severity="error">{blockingCount} 处需要解决的问题，点击问题可定位到对应字段。</p>
+                  : active.summary.isComplete && !dirty && <p className="inspector-status"><Info />已保存草稿结构完整。</p>}
+                {active.issues.length ? <div className="issue-list">
+                  {active.issues.map((issue, index) => <button type="button" className="issue-button" data-severity={issue.severity} key={`${issue.code}-${index}`} onClick={() => focusIssue(issue)}>
+                    <strong>{issue.severity === 'error' ? '需解决' : '提示'}</strong>
+                    <span>{issue.message}</span>
+                  </button>)}
+                </div> : <p className="muted">上次保存暂无待完善项。</p>}
+              </div>
+
+              <div className="stack inspector-body" role="tabpanel" id="inspector-panel-diff" aria-labelledby="inspector-tab-diff" tabIndex={0} hidden={inspectorTab !== 'diff'}>
+                <DiffList diff={active.diff} />
+              </div>
+
+              <div className="stack inspector-body" role="tabpanel" id="inspector-panel-preview" aria-labelledby="inspector-tab-preview" tabIndex={0} hidden={inspectorTab !== 'preview'}>
+                <OccurrenceList occurrences={active.occurrences} />
+              </div>
+            </div>
+          </details>
+          {revisionsPanel()}
+        </aside>
       </div>
 
-      <aside className="editor-aside">
-        <section className="panel inspector-panel">
-          <div className="inspector-tabs" role="tablist" aria-label="草稿检查、当前变更差异与执行预览">
-            {INSPECTOR_TABS.map((tab, index) => {
-              const count = tab.id === 'check' ? blockingCount : tab.id === 'diff' ? active.diff.length : active.occurrences.length;
-              const selected = inspectorTab === tab.id;
-              return <button
-                key={tab.id}
-                ref={node => { inspectorTabRefs.current[index] = node; }}
-                type="button"
-                role="tab"
-                id={`inspector-tab-${tab.id}`}
-                aria-controls={`inspector-panel-${tab.id}`}
-                aria-selected={selected}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setInspectorTab(tab.id)}
-                onKeyDown={event => onInspectorTabKeyDown(event, index)}
-              >
-                {tab.label}
-                {tab.id === 'check' && blockingCount > 0
-                  ? <span className="tab-count" data-severity="error">{blockingCount}</span>
-                  : count > 0 && <span className="tab-count">{count}</span>}
-              </button>;
-            })}
-          </div>
-
-          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-check" aria-labelledby="inspector-tab-check" tabIndex={0} hidden={inspectorTab !== 'check'}>
-            {blockingCount > 0
-              ? <p className="inspector-status" data-severity="error">{blockingCount} 处阻断项，点击问题可定位到对应字段。</p>
-              : active.summary.isComplete && <p className="inspector-status"><Info />当前草稿结构完整。</p>}
-            {active.issues.length ? <div className="issue-list">
-              {active.issues.map((issue, index) => <button type="button" className="issue-button" data-severity={issue.severity} key={`${issue.code}-${index}`} onClick={() => focusIssue(issue)}>
-                <strong>{issue.severity === 'error' ? '待完善' : '提示'}</strong>
-                <span>{issue.message}</span>
-              </button>)}
-            </div> : <p className="muted">暂无待完善项。保存后可预览并启用。</p>}
-          </div>
-
-          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-diff" aria-labelledby="inspector-tab-diff" tabIndex={0} hidden={inspectorTab !== 'diff'}>
-            <DiffList diff={active.diff} />
-          </div>
-
-          <div className="stack inspector-body" role="tabpanel" id="inspector-panel-preview" aria-labelledby="inspector-tab-preview" tabIndex={0} hidden={inspectorTab !== 'preview'}>
-            <OccurrenceList occurrences={active.occurrences} />
-          </div>
-        </section>
-        {revisionsPanel()}
-        {detail && <section className="panel stack">
-          <div className="item-head"><h3>动作指导</h3><span className="spacer" /><button type="button" onClick={() => setDetail(null)}>收起</button></div>
-          <Guidance detail={detail} />
-        </section>}
-      </aside>
-    </div>
-
-    <div className="action-bar">
-      {isDraft ? <>
+      <div className="action-bar">
         <button type="button" className="primary" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
         <button type="button" disabled={busy || !historyRef.current.canUndo} onClick={undo}><Undo2 />撤销</button>
         <button type="button" disabled={busy || !historyRef.current.canRedo} onClick={redo}><Redo2 />重做</button>
         <button type="button" disabled={busy} onClick={discardEdits}>{active.summary.revisionId ? '放弃修改' : '放弃草稿'}</button>
         <span className="spacer" />
-        {dirty && <span className="muted-small">有未保存修改，预览前需先保存</span>}
+        {dirty && <span className="muted-small">有未保存修改，预览与启用前需先保存</span>}
         <button type="button" disabled={busy} onClick={() => void openPreview()}><Check />预览并启用</button>
-      </> : <p className="muted">{removableBuiltin(active.summary.revisionId) ? '内置启用版本不可直接改写；可复制为独立计划后编辑。' : '已启用版本不可直接改写；请创建升级草稿或复制为新计划。'}</p>}
-    </div>
+      </div>
+    </> : <div className="read-only-plan stack" inert={busy}>
+      <section className="panel stack read-only-basics">
+        <div><h3>训练目标</h3><p className="read-only-text">{draft.purpose.trim() || '未填写'}</p></div>
+        {draft.rationale.trim() && <div><h3>编排说明</h3><p className="read-only-text">{draft.rationale}</p></div>}
+        <p className="muted-small">共 {draft.items.length} 个计划项目；按下方顺序与展开后的轮次、侧别执行。</p>
+      </section>
+      <div className="stack">
+        {draft.items.map((item, index) => <ReadOnlyItem key={item.id} item={item} index={index} onInspect={ref => void inspectExercise(ref)} />)}
+      </div>
+      {!draft.items.length && <p className="panel muted">此计划没有训练项目。</p>}
+      {revisionsPanel()}
+    </div>}
+
+    {detail && <Modal title={`动作指导：${detail.name}`} onClose={() => setDetail(null)}>
+      <Guidance detail={detail} showName={false} />
+    </Modal>}
 
     {picker && <ExercisePicker
       token={token}
@@ -1274,7 +1383,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         <h3>问题清单</h3>
         <div className="issue-list">
           {preview.issues.map((issue, index) => <button type="button" className="issue-button" data-severity={issue.severity} key={`${issue.code}-${index}`} onClick={() => focusIssue(issue)}>
-            <strong>{issue.severity === 'error' ? '阻断' : '提示'}</strong><span>{issue.message}</span>
+            <strong>{issue.severity === 'error' ? '需解决' : '提示'}</strong><span>{issue.message}</span>
           </button>)}
         </div>
       </section>}
@@ -1284,7 +1393,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       </section>
       <section className="stack">
         <h3>展开预览</h3>
-        <details><summary>查看全部 {preview.occurrences.length} 个训练位置</summary><OccurrenceList occurrences={preview.occurrences} /></details>
+        <details><summary>查看全部 {preview.occurrences.length} 个训练步骤</summary><OccurrenceList occurrences={preview.occurrences} /></details>
       </section>
     </Modal>}
     </> : listContent}

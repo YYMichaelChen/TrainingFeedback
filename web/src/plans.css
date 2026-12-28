@@ -856,3 +856,58 @@
 .plans .version-details p {
   margin-top: .35rem;
 }
+
+.plans .inspector-disclosure {
+  display: block;
+}
+
+.plans .inspector-disclosure > summary {
+  padding: .2rem .3rem;
+  font-size: .95rem;
+}
+
+.plans .inspector-disclosure .inspector-panel {
+  margin-top: .8rem;
+}
+
+.plans .inspector-stale-note {
+  padding: .6rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--warning-color) 35%, var(--edge));
+  border-radius: .6rem;
+  background: color-mix(in srgb, var(--warning-color) 10%, var(--paper));
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.plans .rule-details summary {
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.plans .rule-details p {
+  margin-top: .35rem;
+}
+
+.plans .read-only-plan .item-head h3 {
+  font-size: 1.12rem;
+}
+
+.plans .read-only-text {
+  margin-top: .3rem;
+  white-space: pre-wrap;
+}
+
+.plans .read-only-member {
+  padding: .85rem;
+  border: 1px solid var(--edge);
+  border-radius: .75rem;
+  background: var(--subtle);
+}
+
+.plans .member-heading {
+  font-size: 1rem;
+}
+
+.plans .read-only-sets .read-only-note {
+  white-space: pre-wrap;
+}

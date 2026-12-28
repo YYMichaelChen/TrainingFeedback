@@ -694,7 +694,7 @@ fn compile_action_parts(
                 format!("{path}.unit"),
                 Some(item_id.to_owned()),
                 Some("unit"),
-                format!("{label} → 剂量单位：尚未选择。"),
+                format!("{label} → 训练单位：尚未选择。"),
             ));
             Unit::Reps
         }
@@ -744,7 +744,7 @@ fn compile_action_parts(
                     format!("{path}.unit"),
                     Some(item_id.to_owned()),
                     Some("unit"),
-                    format!("{label} → 左右交替仅支持“次”作为剂量单位。"),
+                    format!("{label} → 左右交替仅支持“次”作为训练单位。"),
                 ));
             }
             let chosen = match start {
@@ -1459,7 +1459,7 @@ fn diff_mode_and_unit(
             DiffCategory::Dose,
             format!("{path}.unit"),
             Some(item_id.to_owned()),
-            format!("{label} → 剂量单位"),
+            format!("{label} → 训练单位"),
             json!(unit_label(before_unit)),
             json!(unit_label(after_unit)),
             unit_label(before_unit),
@@ -2744,6 +2744,46 @@ fn evaluate_draft(
 }
 
 impl Store {
+    /// Lightweight home cards: expanded step count and body areas from stored occurrences,
+    /// without loading guidance or image payloads.
+    pub fn home_plan_summaries(&self) -> StoreResult<Vec<(String, String, usize, Vec<String>)>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT r.id, r.name, r.occurrences_json \
+             FROM training_plan_revision r \
+             WHERE r.status = 'active' \
+             ORDER BY r.activated_at DESC, r.name",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+            ))
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            let (id, name, occurrences_json) = row?;
+            let occurrences: Vec<Value> = serde_json::from_str(&occurrences_json)?;
+            let mut areas: Vec<String> = Vec::new();
+            for occurrence in &occurrences {
+                if let Some(list) = occurrence
+                    .get("exercise")
+                    .and_then(|ex| ex.get("bodyAreas"))
+                    .and_then(Value::as_array)
+                {
+                    for area in list.iter().filter_map(Value::as_str) {
+                        if !area.is_empty() && !areas.iter().any(|a| a == area) {
+                            areas.push(area.to_owned());
+                        }
+                    }
+                }
+            }
+            let step_count = occurrences.len();
+            out.push((id, name, step_count, areas));
+        }
+        Ok(out)
+    }
+
     /// Active revisions for the training home selector: (revision_id, name, public_version).
     pub fn active_plans(&self) -> StoreResult<Vec<(String, String, String)>> {
         let mut stmt = self.conn.prepare(

@@ -14,7 +14,7 @@ export function Prescription({ step: s }: {step:Step}) {
     </div>)}</div>
     {s.note && <p className="prescription-note">{s.note}</p>}
     {s.transition && <p className="prescription-note">过渡：{s.transition}</p>}
-    <p className="rest-summary">{label(boundaries,s.boundary)}休息 <strong>{s.rest} 秒</strong></p>
+    {s.rest > 0 && <p className="rest-summary">{label(boundaries,s.boundary)}休息 <strong>{s.rest} 秒</strong></p>}
   </article>;
 }
 
