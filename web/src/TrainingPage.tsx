@@ -63,7 +63,7 @@ function Home({ plans, openPlans, preview }: {
   preview: (revision: string) => void;
 }) {
   return <section className="training-home stack">
-    <div className="section-heading"><h2>今天练什么？</h2><p>先核对训练内容，确认训练内容后开始。</p></div>
+    <div className="section-heading"><h2>今天练什么？</h2><p>确认训练内容后开始。</p></div>
     {plans.length > 0 ? <>
       <div className="plan-launch-list">{plans.map(plan => <article className="panel plan-launch" key={plan.revision}>
         <span className="launch-icon"><Play /></span>
@@ -130,17 +130,17 @@ function Runner({ session: s, round, cancelRound, send }: {
     setRows(rows.map((row, i) => i === index ? { ...row, ...patch } : row));
   }
 
-  function submitOutcome(target: Outcome, sourceRows: Row[] = rows) {
+  function submitOutcome(target: Outcome) {
     const isManual = target === 'partial' || target === 'exceeded';
-    const problem = isManual ? validateActual(sourceRows, step, alternate) : '';
+    const problem = isManual ? validateActual(rows, step, alternate) : '';
     if (problem) {
       setError(problem);
       return;
     }
-    if (!isManual && hasEnteredRows(sourceRows) && !confirm(`保存为「${outcomes[target]}」将丢弃已填写的实际完成输入。确定继续？取消可返回并保留这些输入。`)) {
+    if (!isManual && hasEnteredRows(rows) && !confirm(`保存为「${outcomes[target]}」将丢弃已填写的实际完成输入。确定继续？取消可返回并保留这些输入。`)) {
       return;
     }
-    const actual: Actual[] = isManual ? sourceRows.map(row => ({
+    const actual: Actual[] = isManual ? rows.map(row => ({
       unit: step.unit,
       value: row.amount.trim() ? Number(row.amount) : null,
       note: row.note,
@@ -155,7 +155,7 @@ function Runner({ session: s, round, cancelRound, send }: {
   }
 
   function completeAsPlanned() {
-    submitOutcome('completed', []);
+    submitOutcome('completed');
   }
 
   function chooseOutcome(value: Outcome) {
