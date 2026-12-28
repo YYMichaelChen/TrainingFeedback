@@ -7,9 +7,11 @@
 
 [臀腹普拉提](../content/plans/glute-core.json)和[臀腿普拉提](../content/plans/glute-legs.json)可从计划页预览并确认保存为草稿。新增 14 个动作，侧卧内侧抬腿的基础、短停和前移共用一份指导；每侧依次 10、8、8 次。宽窄距徒手深蹲共用动作，保持按秒计，小幅脉冲按往返计。后撤与交叉弓步都完成并回站才算一次，按后撤腿换侧。
 
+更新内置图文时，保留动作键，递增该动作的图文版本号，并按动作键同步两套模板中的内容指纹。构建时核对独立动作和组内成员的引用及名称，不改写用户已保存的计划或训练记录。
+
 ## 动作与计量
 
-共 26 个主动作、10 个辅助动作、4 个动作族及 18 个独立动作。保留原内容键、版本、指纹、别名、部位和分类。原图复用同一套受跟踪的 PNG；构建时核对内容与图片指纹并生成缩略图，随程序嵌入，不读取旧库或复制到个人根。文字未改写，计数提示指向原步骤或节奏段落。所有内容仍未经外部审核，未预设启用、处方或个人事实。
+共 26 个主动作、10 个辅助动作、4 个动作族及 18 个独立动作。保留原内容键、别名、部位和分类。原图复用同一套受跟踪的 PNG；构建时核对内容与图片指纹并生成缩略图，随程序嵌入，不读取旧库或复制到个人根。文字未改写，计数提示指向原步骤或节奏段落。所有内容仍未经外部审核，未预设启用、处方或个人事实。
 
 基线来源：[名称与原图映射](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/src/training_feedback/data/seed/images.py) · [指导原文](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/src/training_feedback/data/seed/catalog.py) · [动作族及体位](https://github.com/YYMichaelChen/TrainingFeedback/blob/v0.8.25/src/training_feedback/data/seed/families.py)。
 

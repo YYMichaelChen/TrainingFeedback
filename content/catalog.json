@@ -21,7 +21,7 @@
   "entries": [
     {
       "id": "training-feedback.launch.glute-bridge.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "4d5fc477289abe15a07077311b19a3f31152ec9ead2d70b1c2a42cca24d18eb7",
       "content": {
         "exercise": {
@@ -132,7 +132,7 @@
     },
     {
       "id": "training-feedback.launch.clamshell.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "58755f7fd80d624174efc69c043f17b2bb268d781019171bfd6b83cffd479bff",
       "content": {
         "exercise": {
@@ -240,7 +240,7 @@
     },
     {
       "id": "training-feedback.launch.chair-squat.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "b852b237fd6065121ad4bdf1012778bff19cb5ac2df33d1e395e069bd1fcc3f7",
       "content": {
         "exercise": {
@@ -347,7 +347,7 @@
     },
     {
       "id": "training-feedback.launch.dead-bug.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "a2aca2ccf5eca1eb7e1910523d73f1bc741926de43520eeb6da83f487a5c94cb",
       "content": {
         "exercise": {
@@ -453,7 +453,7 @@
     },
     {
       "id": "training-feedback.launch.butterfly-glute-bridge.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "d766ca1be5b65a3d9a63a5564de8f26ee5ecc42b766cd40226f045131b8a0d1d",
       "content": {
         "exercise": {
@@ -562,7 +562,7 @@
     },
     {
       "id": "training-feedback.launch.kneeling-hip-thrust.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "75c97384d0f6d90911f04042f37df61b22f43ba69cc61af8690b4af34c7f0ab6",
       "content": {
         "exercise": {
@@ -671,7 +671,7 @@
     },
     {
       "id": "training-feedback.launch.static-glute-bridge.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "61da0cfb9d01f0320501c7f6a9693ee57e3e7a044010aecd138a313f8f92e697",
       "content": {
         "exercise": {
@@ -780,7 +780,7 @@
     },
     {
       "id": "training-feedback.launch.supine-360-diaphragmatic-breathing.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "49d2e520e987181a1f285f650a613f95c8741811b9be67086f0a6d9854994c08",
       "content": {
         "exercise": {
@@ -883,7 +883,7 @@
     },
     {
       "id": "training-feedback.launch.small-cat-cow.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "e0539135d86a12a59e3dd9ebf78032b40bb653231769cc5501adb385b282fca6",
       "content": {
         "exercise": {
@@ -991,7 +991,7 @@
     },
     {
       "id": "training-feedback.launch.seated-90-90-hip-switch.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "c806d8a1406753c71b085f1b1d0b6f01f88a3aa2101af9d2f1283f1f60147a08",
       "content": {
         "exercise": {
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "training-feedback.launch.butterfly-stretch.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "a2cefbccf1973e273816bac67a991b60e07bd3db93be1f897e5743d96eb24b73",
       "content": {
         "exercise": {
@@ -1195,7 +1195,7 @@
     },
     {
       "id": "training-feedback.launch.supine-figure-four-stretch.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "6811ca1fe2260d1bd2bf2742f76067af5af45164b6529f676c17bed0a7d2c24c",
       "content": {
         "exercise": {
@@ -1297,7 +1297,7 @@
     },
     {
       "id": "training-feedback.launch.half-kneeling-hip-flexor-stretch.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "5d5daf2fe031e47dae475d9fb586c7df7cc7bb0c7111cd902d6ecf7a734eeea2",
       "content": {
         "exercise": {
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "training-feedback.launch.standing-forward-fold.zh-CN",
-      "version": 5,
+      "version": 6,
       "sha256": "e1fe0128be3078e2d8957abc80b04436802a7699615b7b0cffca532e75c6776e",
       "content": {
         "exercise": {
@@ -1518,7 +1518,7 @@
     },
     {
       "id": "training-feedback.support.wall-calf-stretch.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "8d324c26df9b0065a7996764a14355b926cbf3b6f191a9cc1438fde9d885a4c1",
       "content": {
         "exercise": {
@@ -1621,7 +1621,7 @@
     },
     {
       "id": "training-feedback.support.supine-single-knee-to-chest.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "3835c8eedb82d859ee1af72e4d9798e6d2c819a059832345660d376c75e87e0c",
       "content": {
         "exercise": {
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "training-feedback.main.wall-supported-calf-raise.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "a70406fe269edea79bc0de7f933ec79b830dad153f7d915c3983c86be4acc2d8",
       "content": {
         "exercise": {
@@ -1837,7 +1837,7 @@
     },
     {
       "id": "training-feedback.main.bird-dog.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "3a0048fa22474e6d33c6b209e7f3122b1c04b6bd87ff969ea0a5a1c5bf366df9",
       "content": {
         "exercise": {
@@ -1957,7 +1957,7 @@
     },
     {
       "id": "training-feedback.main.kneeling-straight-arm-lean.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "ee7fa6824aa8471129dd61ebcc295bd77d4630cc00199f84533ede166c1a27e2",
       "content": {
         "exercise": {
@@ -2075,7 +2075,7 @@
     },
     {
       "id": "training-feedback.support.seated-upper-back-stretch.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "f7581a022e645fcce1fc1ab55984734d212b9c0d15eb150f7ed43798a45e805b",
       "content": {
         "exercise": {
@@ -2182,7 +2182,7 @@
     },
     {
       "id": "training-feedback.main.supine-straight-leg-open-close.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "a7dfc573352782c7b7cfc568eed342dd6f17dda9b0e79a3a436d273eccedfd4a",
       "content": {
         "exercise": {
@@ -2294,7 +2294,7 @@
     },
     {
       "id": "training-feedback.main.crunch-leg-extension.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "90d6082c1ca142aa262f123681ebc12dba681e45cb93b3d0ae9644adc0b2874d",
       "content": {
         "exercise": {
@@ -2399,7 +2399,7 @@
     },
     {
       "id": "training-feedback.main.crunch-leg-extension-bicycle.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "bfe07069cb59c7074825cddd3851222a2c4f155613215f1096c6e1ae84ecb0cc",
       "content": {
         "exercise": {
@@ -2506,7 +2506,7 @@
     },
     {
       "id": "training-feedback.main.crunch-leg-extension-lateral.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "d6e9da9d6f41a06291e8cecfb70ca402c83e5d01bab593d97110e8781fa2844f",
       "content": {
         "exercise": {
@@ -2613,7 +2613,7 @@
     },
     {
       "id": "training-feedback.main.crunch-leg-extension-combination.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "90caa86a760e86032da941a183a2004b12d9f70e5179601608d5309be02009e4",
       "content": {
         "exercise": {
@@ -2725,7 +2725,7 @@
     },
     {
       "id": "training-feedback.main.glute-bridge-leg-open-close.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "f5e7ebeac27095c19c6619617f6baeb00896301d1b653ee973ac4b6dc97b041f",
       "content": {
         "exercise": {
@@ -2834,7 +2834,7 @@
     },
     {
       "id": "training-feedback.main.glute-bridge-single-leg-kick.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "32ade207767c86f939633771b5aa55ecf3939446de238d8c3d8381b20fa59911",
       "content": {
         "exercise": {
@@ -2947,7 +2947,7 @@
     },
     {
       "id": "training-feedback.main.single-leg-glute-bridge.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "8c6bd013990cbec939fcf0d8e485e0595a810b8719e946560206399ee957f9be",
       "content": {
         "exercise": {
@@ -3055,7 +3055,7 @@
     },
     {
       "id": "training-feedback.main.quadruped-straight-leg-kickback.zh-CN",
-      "version": 4,
+      "version": 5,
       "sha256": "ece4d19a7ffd48e3c334ebe034d2c4ee6715fd9e1bdfd81ced72093da94d98f1",
       "content": {
         "exercise": {
@@ -3169,7 +3169,7 @@
     },
     {
       "id": "training-feedback.main.donkey-kick.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "cb80595bcfc8bb4fb2a0f0ceefc10e00ceba6adc5d2b7cdf31136b3ea78918d4",
       "content": {
         "exercise": {
@@ -3283,7 +3283,7 @@
     },
     {
       "id": "training-feedback.main.donkey-kick-pulse.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "13174a58b3cff562b6ba03a345bd6d1fc917b8b69ffc363a878d7db0be5fb5b1",
       "content": {
         "exercise": {
@@ -3397,7 +3397,7 @@
     },
     {
       "id": "training-feedback.main.diagonal-donkey-kick.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "da784ad9239d936926332f3a7a0ed3181174a6cadbee80789b5e9ce6a996a8d9",
       "content": {
         "exercise": {
@@ -3511,7 +3511,7 @@
     },
     {
       "id": "training-feedback.main.fire-hydrant.zh-CN",
-      "version": 2,
+      "version": 3,
       "sha256": "d6d07aa262f7fb89dbe0129e6710fb6b31ce2c47ed7bfe7f60e58d020266eba5",
       "content": {
         "exercise": {
@@ -3625,7 +3625,7 @@
     },
     {
       "id": "training-feedback.main.prone-straight-leg-raise.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "0ad47f4f47b7f6d8b76ee0089a1de8c0d62efd89dd873dacfe25e9bb4608f929",
       "content": {
         "exercise": {
@@ -3734,7 +3734,7 @@
     },
     {
       "id": "training-feedback.main.prone-bent-knee-leg-raise.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "642c3544ebafdcdea1704cb0a8acffd367931bb3ad8c4e47a8bccd8c80dfe63b",
       "content": {
         "exercise": {
@@ -3843,7 +3843,7 @@
     },
     {
       "id": "training-feedback.main.prone-double-bent-knee-leg-raise.zh-CN",
-      "version": 3,
+      "version": 4,
       "sha256": "253d6170d7f44f7ca6b284f431bc5f71be301d0cbe788258c684d978d727417f",
       "content": {
         "exercise": {
@@ -3952,7 +3952,7 @@
     },
     {
       "id": "training-feedback.pilates.glute-bridge-crunch.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "018bce67877ad02bd93ffbd9f5f80f3ec9d23c5860c37dc1d3e1e82eeeac1b1b",
       "content": {
         "exercise": {
@@ -4035,7 +4035,7 @@
     },
     {
       "id": "training-feedback.pilates.bear-crunch-kickback.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "e61bbe544f954295252036a6f6d96ac3e0cd75c84687747acae0bfe7576949f6",
       "content": {
         "exercise": {
@@ -4118,7 +4118,7 @@
     },
     {
       "id": "training-feedback.pilates.low-boat-arm-pulses.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "ad4fcac07b0987e5bd707d6349d9e022eb7d0a66d42b00187b8bcbda6b86f754",
       "content": {
         "exercise": {
@@ -4196,7 +4196,7 @@
     },
     {
       "id": "training-feedback.pilates.prayer-crunch.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "09055c5fb44f8211b8b46674483c6bcf04858c0610beeda1426107ec0200cd83",
       "content": {
         "exercise": {
@@ -4274,7 +4274,7 @@
     },
     {
       "id": "training-feedback.pilates.kneeling-side-plank-abduction.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "74c1740f0ee88e80695ddba3faf57add2e4d53da09f5e2c3115728c07c369310",
       "content": {
         "exercise": {
@@ -4357,7 +4357,7 @@
     },
     {
       "id": "training-feedback.pilates.inner-thigh.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "135fe3e63d670a709b88e43ec0b953bd7dcbe377f9a8f44d6a4b39d762dbab7c",
       "content": {
         "exercise": {
@@ -4435,7 +4435,7 @@
     },
     {
       "id": "training-feedback.pilates.sumo-squat-calf-raise.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "ba40ed36b4bdf0d413649b50ca7a9167d61c244358d58975f87e65c0af4209d1",
       "content": {
         "exercise": {
@@ -4516,7 +4516,7 @@
     },
     {
       "id": "training-feedback.pilates.wide-squat-twist.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "247b636d168d740930260c4e982b3bbbe5428499eadc86a334aafff452d9b3d9",
       "content": {
         "exercise": {
@@ -4597,7 +4597,7 @@
     },
     {
       "id": "training-feedback.pilates.reverse-lunge-curtsy-lunge.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "255028bc2ea57416029c372abb33201e82f41b09be92ff5050cbf8988661f37c",
       "content": {
         "exercise": {
@@ -4678,7 +4678,7 @@
     },
     {
       "id": "training-feedback.pilates.lunge-calf-raise.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "42156ab436df77473424896e2e03fccdf1e4b484b051b29246fc6b7763481bee",
       "content": {
         "exercise": {
@@ -4759,7 +4759,7 @@
     },
     {
       "id": "training-feedback.pilates.bodyweight-squat.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "bb967c684ad5480a53e66421bfdb95d7f4a7b3fe09e86f52d7f1bfc8ff35d1ab",
       "content": {
         "exercise": {
@@ -4840,7 +4840,7 @@
     },
     {
       "id": "training-feedback.pilates.squat-hold.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "7fd6ba807783f2616433abad5118842ff19e7cd131de4f1459c7dfa7932cf305",
       "content": {
         "exercise": {
@@ -4921,7 +4921,7 @@
     },
     {
       "id": "training-feedback.pilates.squat-pulse.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "0baba50d43c601cc80565dfb167172f0add52d528376c0f7ad7843a2c3bb7d26",
       "content": {
         "exercise": {
@@ -5002,7 +5002,7 @@
     },
     {
       "id": "training-feedback.pilates.squat-hold-abduction.zh-CN",
-      "version": 1,
+      "version": 2,
       "sha256": "7863d6f585875124a16a730194f9b100b78f26b850a48ff00a2370683ac4e0ad",
       "content": {
         "exercise": {

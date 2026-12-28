@@ -12,7 +12,7 @@
       {
         "kind": "action",
         "id": "action-prep-cat",
-        "exerciseRef": "a9f1a32d5dd98c6f41706004013f66f8133f9d5fcebf744d65e7e5575f08ffef",
+        "exerciseRef": "e0539135d86a12a59e3dd9ebf78032b40bb653231769cc5501adb385b282fca6",
         "exerciseName": "小幅猫牛式",
         "phase": "preparation",
         "mode": "whole",
@@ -36,7 +36,7 @@
       {
         "kind": "action",
         "id": "action-1",
-        "exerciseRef": "daeca71750650f41d4dc3e8278d171b29d7ecd872641072ad7b75d35aef2cdc0",
+        "exerciseRef": "c806d8a1406753c71b085f1b1d0b6f01f88a3aa2101af9d2f1283f1f60147a08",
         "exerciseName": "坐姿90/90髋转换",
         "phase": "preparation",
         "mode": "alternating",
@@ -60,7 +60,7 @@
       {
         "kind": "action",
         "id": "action-prep-butterfly",
-        "exerciseRef": "a899415518426a6869fa5162f26009f337f4e5dd64da88c099e37474a2e8722c",
+        "exerciseRef": "a2cefbccf1973e273816bac67a991b60e07bd3db93be1f897e5743d96eb24b73",
         "exerciseName": "蝴蝶式",
         "phase": "preparation",
         "mode": "whole",
@@ -84,7 +84,7 @@
       {
         "kind": "action",
         "id": "action-2",
-        "exerciseRef": "670008a55794b9a6c6324623994da845f06c3edc9eab3713c1af81d4b39ed640",
+        "exerciseRef": "642c3544ebafdcdea1704cb0a8acffd367931bb3ad8c4e47a8bccd8c80dfe63b",
         "exerciseName": "俯卧屈腿抬腿",
         "phase": "main",
         "mode": "separate_sides",
@@ -108,7 +108,7 @@
       {
         "kind": "action",
         "id": "action-3",
-        "exerciseRef": "e845397de8e577a5f693c6977487a8ea83a25bcf3de753e2a845f9bb3bc7b5e3",
+        "exerciseRef": "0ad47f4f47b7f6d8b76ee0089a1de8c0d62efd89dd873dacfe25e9bb4608f929",
         "exerciseName": "俯卧直腿抬腿",
         "phase": "main",
         "mode": "alternating",
@@ -145,7 +145,7 @@
         "members": [
           {
             "id": "member-4-1",
-            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
+            "exerciseRef": "135fe3e63d670a709b88e43ec0b953bd7dcbe377f9a8f44d6a4b39d762dbab7c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -165,7 +165,7 @@
           },
           {
             "id": "member-4-2",
-            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
+            "exerciseRef": "135fe3e63d670a709b88e43ec0b953bd7dcbe377f9a8f44d6a4b39d762dbab7c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -185,7 +185,7 @@
           },
           {
             "id": "member-4-3",
-            "exerciseRef": "5f78c08041fcd888f39bb214c863f816dee561f472a1132b4253b92269afa76c",
+            "exerciseRef": "135fe3e63d670a709b88e43ec0b953bd7dcbe377f9a8f44d6a4b39d762dbab7c",
             "exerciseName": "侧卧内侧抬腿",
             "mode": "separate_sides",
             "perSide": false,
@@ -208,7 +208,7 @@
       {
         "kind": "action",
         "id": "action-5",
-        "exerciseRef": "93e75191886da45e85b945047faf73c24ee4fbbacea8ed1ce46805a2d5cdb3e7",
+        "exerciseRef": "4d5fc477289abe15a07077311b19a3f31152ec9ead2d70b1c2a42cca24d18eb7",
         "exerciseName": "臀桥",
         "phase": "main",
         "mode": "whole",
@@ -232,7 +232,7 @@
       {
         "kind": "action",
         "id": "action-6",
-        "exerciseRef": "0a2b09a5ecf0a928b4cb5c550dbb5ff0a4c80adb727cbc02a0e54d5563dfdd40",
+        "exerciseRef": "f5e7ebeac27095c19c6619617f6baeb00896301d1b653ee973ac4b6dc97b041f",
         "exerciseName": "臀桥腿开合",
         "phase": "main",
         "mode": "whole",
@@ -256,7 +256,7 @@
       {
         "kind": "action",
         "id": "action-7",
-        "exerciseRef": "f084433686aeae4d51455e729c8b06967563518e709e1dbe5b2c2fd290184c4f",
+        "exerciseRef": "ba40ed36b4bdf0d413649b50ca7a9167d61c244358d58975f87e65c0af4209d1",
         "exerciseName": "相扑深蹲提踵",
         "phase": "main",
         "mode": "whole",
@@ -280,7 +280,7 @@
       {
         "kind": "action",
         "id": "action-8",
-        "exerciseRef": "0466da14393fa30a7605089551e9e037bbaa73d35123a0b27e51b17b3ab0605f",
+        "exerciseRef": "247b636d168d740930260c4e982b3bbbe5428499eadc86a334aafff452d9b3d9",
         "exerciseName": "宽距深蹲扭转",
         "phase": "main",
         "mode": "alternating",
@@ -304,7 +304,7 @@
       {
         "kind": "action",
         "id": "action-9",
-        "exerciseRef": "c722464b3e79d2d75d5460c6e9574219978a7a36da2698e3dda01297695610b3",
+        "exerciseRef": "255028bc2ea57416029c372abb33201e82f41b09be92ff5050cbf8988661f37c",
         "exerciseName": "后撤弓步＋交叉弓步",
         "phase": "main",
         "mode": "separate_sides",
@@ -328,7 +328,7 @@
       {
         "kind": "action",
         "id": "action-10",
-        "exerciseRef": "c3eba94a4bffb015e348838c4434eb016ac9d40e3694b57ec06f54e74d93b25d",
+        "exerciseRef": "42156ab436df77473424896e2e03fccdf1e4b484b051b29246fc6b7763481bee",
         "exerciseName": "固定弓步前脚提踵",
         "phase": "main",
         "mode": "separate_sides",
@@ -352,7 +352,7 @@
       {
         "kind": "action",
         "id": "action-11",
-        "exerciseRef": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
+        "exerciseRef": "bb967c684ad5480a53e66421bfdb95d7f4a7b3fe09e86f52d7f1bfc8ff35d1ab",
         "exerciseName": "徒手深蹲",
         "phase": "main",
         "mode": "whole",
@@ -376,7 +376,7 @@
       {
         "kind": "action",
         "id": "action-12",
-        "exerciseRef": "4af352def8e2e600ec22f5aa2e7fc4217d28c617f2e09b37cda46b1e5a033075",
+        "exerciseRef": "7fd6ba807783f2616433abad5118842ff19e7cd131de4f1459c7dfa7932cf305",
         "exerciseName": "深蹲保持",
         "phase": "main",
         "mode": "whole",
@@ -400,7 +400,7 @@
       {
         "kind": "action",
         "id": "action-13",
-        "exerciseRef": "ea9f08748734cb1139d955c4c77b2e5891e5edd668199cdb4a4b79fbdb41bd31",
+        "exerciseRef": "0baba50d43c601cc80565dfb167172f0add52d528376c0f7ad7843a2c3bb7d26",
         "exerciseName": "深蹲小幅脉冲",
         "phase": "main",
         "mode": "whole",
@@ -424,7 +424,7 @@
       {
         "kind": "action",
         "id": "action-14",
-        "exerciseRef": "7f8c08935e963b14d8a92e514b755c7c863e7e8074e738da790a60ff9c795042",
+        "exerciseRef": "bb967c684ad5480a53e66421bfdb95d7f4a7b3fe09e86f52d7f1bfc8ff35d1ab",
         "exerciseName": "徒手深蹲",
         "phase": "main",
         "mode": "whole",
@@ -448,7 +448,7 @@
       {
         "kind": "action",
         "id": "action-15",
-        "exerciseRef": "ffb7f244270bcbc2b38175edb1e6db1a89a8197c70fe6c9e888814c0f8988d62",
+        "exerciseRef": "7863d6f585875124a16a730194f9b100b78f26b850a48ff00a2370683ac4e0ad",
         "exerciseName": "深蹲保持＋外展",
         "phase": "main",
         "mode": "whole",
@@ -472,7 +472,7 @@
       {
         "kind": "action",
         "id": "action-cool-calf",
-        "exerciseRef": "7a4b5a1a6ab73e673708c9d74537e7528f9ee19e65a51b490614ad595169554b",
+        "exerciseRef": "8d324c26df9b0065a7996764a14355b926cbf3b6f191a9cc1438fde9d885a4c1",
         "exerciseName": "扶墙小腿拉伸",
         "phase": "cooldown",
         "mode": "separate_sides",
@@ -496,7 +496,7 @@
       {
         "kind": "action",
         "id": "action-cool-hip",
-        "exerciseRef": "31a133089fddd32da8fa7160e2791c7c80ba530c523015e64bc5cfbb596dc65e",
+        "exerciseRef": "5d5daf2fe031e47dae475d9fb586c7df7cc7bb0c7111cd902d6ecf7a734eeea2",
         "exerciseName": "半跪髋屈肌拉伸",
         "phase": "cooldown",
         "mode": "separate_sides",
@@ -520,7 +520,7 @@
       {
         "kind": "action",
         "id": "action-cool-butterfly",
-        "exerciseRef": "a899415518426a6869fa5162f26009f337f4e5dd64da88c099e37474a2e8722c",
+        "exerciseRef": "a2cefbccf1973e273816bac67a991b60e07bd3db93be1f897e5743d96eb24b73",
         "exerciseName": "蝴蝶式",
         "phase": "cooldown",
         "mode": "whole",
@@ -544,7 +544,7 @@
       {
         "kind": "action",
         "id": "action-cool-four",
-        "exerciseRef": "048e2af2178a160155be7dab35c3d1118ef60c7a7558ae38865b63ef4f85f18a",
+        "exerciseRef": "6811ca1fe2260d1bd2bf2742f76067af5af45164b6529f676c17bed0a7d2c24c",
         "exerciseName": "仰卧4字臀部拉伸",
         "phase": "cooldown",
         "mode": "separate_sides",
@@ -568,7 +568,7 @@
       {
         "kind": "action",
         "id": "action-cool-breathe",
-        "exerciseRef": "00acf462cacf7a2fe541c9a6080291dff92749ea0792ca7d55b1da14359f1caf",
+        "exerciseRef": "49d2e520e987181a1f285f650a613f95c8741811b9be67086f0a6d9854994c08",
         "exerciseName": "仰卧360°膈肌呼吸",
         "phase": "cooldown",
         "mode": "whole",

@@ -12,7 +12,7 @@
       {
         "kind": "action",
         "id": "action-prep-breathe",
-        "exerciseRef": "00acf462cacf7a2fe541c9a6080291dff92749ea0792ca7d55b1da14359f1caf",
+        "exerciseRef": "49d2e520e987181a1f285f650a613f95c8741811b9be67086f0a6d9854994c08",
         "exerciseName": "仰卧360°膈肌呼吸",
         "phase": "preparation",
         "mode": "whole",
@@ -36,7 +36,7 @@
       {
         "kind": "action",
         "id": "action-prep-cat",
-        "exerciseRef": "a9f1a32d5dd98c6f41706004013f66f8133f9d5fcebf744d65e7e5575f08ffef",
+        "exerciseRef": "e0539135d86a12a59e3dd9ebf78032b40bb653231769cc5501adb385b282fca6",
         "exerciseName": "小幅猫牛式",
         "phase": "preparation",
         "mode": "whole",
@@ -60,7 +60,7 @@
       {
         "kind": "action",
         "id": "action-prep-bridge",
-        "exerciseRef": "93e75191886da45e85b945047faf73c24ee4fbbacea8ed1ce46805a2d5cdb3e7",
+        "exerciseRef": "4d5fc477289abe15a07077311b19a3f31152ec9ead2d70b1c2a42cca24d18eb7",
         "exerciseName": "臀桥",
         "phase": "preparation",
         "mode": "whole",
@@ -84,7 +84,7 @@
       {
         "kind": "action",
         "id": "action-1",
-        "exerciseRef": "efff568a1a6a457b4c45ae300e99f42dc3b81a74f1dfc9e8e646c4d3c70fd192",
+        "exerciseRef": "018bce67877ad02bd93ffbd9f5f80f3ec9d23c5860c37dc1d3e1e82eeeac1b1b",
         "exerciseName": "臀桥卷腹",
         "phase": "main",
         "mode": "whole",
@@ -108,7 +108,7 @@
       {
         "kind": "action",
         "id": "action-2",
-        "exerciseRef": "95d5e6db61b66ff76053a66cf7a597d81fbe725ce77b705fcf21f8e9fd765934",
+        "exerciseRef": "8c6bd013990cbec939fcf0d8e485e0595a810b8719e946560206399ee957f9be",
         "exerciseName": "单腿臀桥",
         "phase": "main",
         "mode": "separate_sides",
@@ -132,7 +132,7 @@
       {
         "kind": "action",
         "id": "action-3",
-        "exerciseRef": "50c98634cf3eb2c1829d92c6fcbfafcbb66a21dc993b5244dd7e3895dcd5d05e",
+        "exerciseRef": "32ade207767c86f939633771b5aa55ecf3939446de238d8c3d8381b20fa59911",
         "exerciseName": "臀桥单侧踢腿",
         "phase": "main",
         "mode": "separate_sides",
@@ -156,7 +156,7 @@
       {
         "kind": "action",
         "id": "action-4",
-        "exerciseRef": "24d6b7d8b184ff5e610b17ea0b6ccfb016635917a4143a150c61807f6732fd57",
+        "exerciseRef": "d6d07aa262f7fb89dbe0129e6710fb6b31ce2c47ed7bfe7f60e58d020266eba5",
         "exerciseName": "消防栓",
         "phase": "main",
         "mode": "separate_sides",
@@ -180,7 +180,7 @@
       {
         "kind": "action",
         "id": "action-5",
-        "exerciseRef": "9bf58a0bbeef3029ea51a4ed5d3a7fb06a3d6695b1df9de91e212b4ceaff2116",
+        "exerciseRef": "da784ad9239d936926332f3a7a0ed3181174a6cadbee80789b5e9ce6a996a8d9",
         "exerciseName": "斜向驴踢",
         "phase": "main",
         "mode": "separate_sides",
@@ -204,7 +204,7 @@
       {
         "kind": "action",
         "id": "action-6",
-        "exerciseRef": "5fe4ef721d9e5b544627f33501a732f1e8331610719dfca80930e3ea69b5eb84",
+        "exerciseRef": "13174a58b3cff562b6ba03a345bd6d1fc917b8b69ffc363a878d7db0be5fb5b1",
         "exerciseName": "驴踢脉冲",
         "phase": "main",
         "mode": "separate_sides",
@@ -228,7 +228,7 @@
       {
         "kind": "action",
         "id": "action-7",
-        "exerciseRef": "1f7e54bdc99efe7dc06d3f6d3e7c14df06a9d337a8b98ada2ff36344c5b86232",
+        "exerciseRef": "e61bbe544f954295252036a6f6d96ac3e0cd75c84687747acae0bfe7576949f6",
         "exerciseName": "熊式收膝卷腹＋后踢",
         "phase": "main",
         "mode": "separate_sides",
@@ -252,7 +252,7 @@
       {
         "kind": "action",
         "id": "action-8",
-        "exerciseRef": "cd07579a3127072ebabb8d1cbb895f31260b282728ecb482d92a98ba5784e36b",
+        "exerciseRef": "ad4fcac07b0987e5bd707d6349d9e022eb7d0a66d42b00187b8bcbda6b86f754",
         "exerciseName": "低船式拍臂",
         "phase": "main",
         "mode": "whole",
@@ -276,7 +276,7 @@
       {
         "kind": "action",
         "id": "action-9",
-        "exerciseRef": "ead6f3fe5492ae39e82b9843a6d27883dd9bf49d1b28c2ad3224f387511a8d4d",
+        "exerciseRef": "09055c5fb44f8211b8b46674483c6bcf04858c0610beeda1426107ec0200cd83",
         "exerciseName": "祈祷式卷腹",
         "phase": "main",
         "mode": "whole",
@@ -300,7 +300,7 @@
       {
         "kind": "action",
         "id": "action-10",
-        "exerciseRef": "e232ae8e5a17acc249443e8a439ddf92b09c02c31c3c52bf10c17fb48553fe74",
+        "exerciseRef": "74c1740f0ee88e80695ddba3faf57add2e4d53da09f5e2c3115728c07c369310",
         "exerciseName": "跪撑侧平板腿外展",
         "phase": "main",
         "mode": "separate_sides",
@@ -324,7 +324,7 @@
       {
         "kind": "action",
         "id": "action-cool-reach",
-        "exerciseRef": "17b83074db05765051dcbdcfea343c39e8cfc84da0ec7e71e346433d70450e79",
+        "exerciseRef": "f7581a022e645fcce1fc1ab55984734d212b9c0d15eb150f7ed43798a45e805b",
         "exerciseName": "跪姿双臂前伸拉伸",
         "phase": "cooldown",
         "mode": "whole",
@@ -348,7 +348,7 @@
       {
         "kind": "action",
         "id": "action-cool-four",
-        "exerciseRef": "048e2af2178a160155be7dab35c3d1118ef60c7a7558ae38865b63ef4f85f18a",
+        "exerciseRef": "6811ca1fe2260d1bd2bf2742f76067af5af45164b6529f676c17bed0a7d2c24c",
         "exerciseName": "仰卧4字臀部拉伸",
         "phase": "cooldown",
         "mode": "separate_sides",
@@ -372,7 +372,7 @@
       {
         "kind": "action",
         "id": "action-cool-knee",
-        "exerciseRef": "691dc8ab0a44f4dbfdba2605d5fa558a3d038d0adf8c5eef756b8fbf73fdf717",
+        "exerciseRef": "3835c8eedb82d859ee1af72e4d9798e6d2c819a059832345660d376c75e87e0c",
         "exerciseName": "仰卧单膝抱胸",
         "phase": "cooldown",
         "mode": "separate_sides",
@@ -396,7 +396,7 @@
       {
         "kind": "action",
         "id": "action-cool-breathe",
-        "exerciseRef": "00acf462cacf7a2fe541c9a6080291dff92749ea0792ca7d55b1da14359f1caf",
+        "exerciseRef": "49d2e520e987181a1f285f650a613f95c8741811b9be67086f0a6d9854994c08",
         "exerciseName": "仰卧360°膈肌呼吸",
         "phase": "cooldown",
         "mode": "whole",

@@ -1,4 +1,8 @@
-use std::{collections::HashSet, env, fs, path::PathBuf};
+use std::{
+    collections::{HashMap, HashSet},
+    env, fs,
+    path::PathBuf,
+};
 
 use heck::ToLowerCamelCase;
 use image::ImageFormat;
@@ -11,6 +15,7 @@ mod prescription;
 
 const SOURCE: &str = "../content/catalog.json";
 const IMAGES: &str = "../content/images";
+const PLANS: &str = "../content/plans";
 
 fn digest(data: &[u8]) -> String {
     Sha256::digest(data)
@@ -19,15 +24,45 @@ fn digest(data: &[u8]) -> String {
         .collect()
 }
 
+fn check_plan_refs(exercises: &HashMap<&str, &str>) {
+    for file in fs::read_dir(PLANS).expect(PLANS) {
+        let path = file.unwrap().path();
+        if path.extension().is_none_or(|ext| ext != "json") {
+            continue;
+        }
+        let file = path.to_str().unwrap();
+        let plan: Value = serde_json::from_slice(&fs::read(file).expect(file)).expect(file);
+        for item in plan["plan"]["items"].as_array().expect(file) {
+            let actions = match item["kind"].as_str() {
+                Some("action") => std::slice::from_ref(item),
+                Some("group") => item["members"].as_array().expect(file).as_slice(),
+                _ => panic!("{file}：未知计划项 {}", item["id"]),
+            };
+            for action in actions {
+                let name = action["exerciseName"].as_str().expect(file);
+                let reference = action["exerciseRef"].as_str().expect(file);
+                assert_eq!(
+                    exercises.get(reference).copied(),
+                    Some(name),
+                    "{file}：{} 的动作引用已失效或与「{name}」不符，请同步内置计划",
+                    action["id"]
+                );
+            }
+        }
+    }
+}
+
 fn main() {
     println!("cargo:rerun-if-changed=src/prescription.rs");
     println!("cargo:rerun-if-changed={SOURCE}");
     println!("cargo:rerun-if-changed={IMAGES}");
+    println!("cargo:rerun-if-changed={PLANS}");
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let mut source: Value = serde_json::from_slice(&fs::read(SOURCE).expect(SOURCE)).expect(SOURCE);
     source.sort_all_objects();
     let mut seen = HashSet::new();
     let mut names = HashSet::new();
+    let mut exercises = HashMap::new();
     let mut entries = Vec::new();
     let mut images = String::from("&[\n");
     let mut inventory: HashSet<_> = fs::read_dir(IMAGES)
@@ -75,6 +110,7 @@ fn main() {
             entry["sha256"],
             "{name}：指导内容指纹不符"
         );
+        exercises.insert(entry["sha256"].as_str().expect(name), name);
         let file = asset["path"]
             .as_str()
             .unwrap()
@@ -168,6 +204,7 @@ fn main() {
     }
     assert!(inventory.is_empty(), "未关联原图：{inventory:?}");
     assert_eq!(entries.len(), 50, "内置图文清单不完整");
+    check_plan_refs(&exercises);
     images.push(']');
     fs::write(out.join("images.rs"), images).unwrap();
     let catalog =
