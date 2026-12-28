@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Activity, BookOpen, CalendarDays, Dumbbell, FolderOpen, Settings } from 'lucide-react';
 import { call, getAppInfo, getRootState, message, selectRoot, type Preferences, type RootMode, type RootState } from './desktop';
@@ -10,10 +10,11 @@ import { PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi';
 import { Library, RootToken } from './Reader';
 import { EditScope, hasEdits } from './dirty';
 import { Plans } from './PlanEditor';
+import type { LibraryChoiceMode, LibrarySelection, LibraryTarget } from './plans';
 import { Training } from './TrainingPage';
 import { History } from './History';
 import { PlanExchange, Evidence } from './ExchangePanel';
-import { hasPendingCommands, type ExerciseCard } from './desktop';
+import { hasPendingCommands } from './desktop';
 import './style.css';
 
 const pages = { 训练: Dumbbell, 计划: CalendarDays, 动作库: BookOpen, 设置: Settings };
@@ -115,7 +116,13 @@ function App() {
     window.scrollTo(0, 0);
   }, [page]);
   const [focused, focus] = useState(false);
-  const [selection, select] = useState<ExerciseCard | null>(null);
+  const [selection, select] = useState<LibrarySelection | null>(null);
+  const [libraryTarget, setLibraryTarget] = useState<LibraryTarget>({ kind: 'new' });
+  const [openDraft, setOpenDraft] = useState<{ key: string; label: string } | null>(null);
+  const handleEditorDraftChange = useCallback((info: { key: string; label: string } | null) => {
+    setOpenDraft(info);
+    setLibraryTarget(prev => prev.kind !== 'new' && prev.draftKey !== info?.key ? { kind: 'new' } : prev);
+  }, []);
   function navigate(target: Page) {
     if (target === page) return;
     if (busy || (hasEdits('page') && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。'))) return;
@@ -201,7 +208,7 @@ function App() {
       <div className="brand"><span className="brand-mark"><Activity /></span>训练反馈</div>
       <nav aria-label="主导航">{(Object.keys(pages) as Page[]).map(name => {
         const Icon = pages[name];
-        return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => navigate(name)}><Icon />{name}</Button>;
+        return <Button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => { if (name === '动作库') setLibraryTarget({ kind: 'new' }); navigate(name); }}><Icon />{name}</Button>;
       })}</nav>
     </aside>
     <RootToken.Provider value={token ?? ''}>
@@ -214,13 +221,18 @@ function App() {
         history={active => active ? null : <History token={token} exporter={ids => <Evidence token={token} ids={ids} />} />} />}
       {token && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
-          <Plans token={token} selection={selection} consume={() => select(null)} library={() => navigate('动作库')}
+          <Plans token={token} selection={selection} consume={() => { select(null); setLibraryTarget({ kind: 'new' }); }}
+            openLibraryTarget={target => { setLibraryTarget(target); navigate('动作库'); }}
+            onEditorDraftChange={handleEditorDraftChange}
             exchange={props => <PlanExchange token={token} {...props} />} />
         </EditScope.Provider>
       </div>}
-      {token && page === '动作库' && <Library token={token} choose={card => {
-        select(card); setPage('计划');
-      }} />}
+      {token && page === '动作库' && <Library token={token} target={libraryTarget} currentDraftLabel={openDraft?.label ?? null}
+        onCancelTarget={() => setLibraryTarget({ kind: 'new' })}
+        choose={(card, mode: LibraryChoiceMode) => {
+          select({ card, mode, target: mode === 'target' ? libraryTarget : { kind: 'new' } });
+          setPage('计划');
+        }} />}
       {page === '设置' && <section className="panel stack settings-section">
         <div className="section-heading"><h2>外观</h2><p>主题、窗口大小和缩放只影响界面显示，不改变训练数据。</p></div>
         <div className="settings-rows">

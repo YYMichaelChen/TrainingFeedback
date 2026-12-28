@@ -44,7 +44,7 @@
 
 .library-toolbar {
   display: grid;
-  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  grid-template-columns: auto repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
   gap: .6rem .75rem;
   padding: .7rem .85rem;
@@ -194,6 +194,11 @@
 .exerciseSummary-action {
   flex: none;
 }
+
+.library-reset { min-height: 2.4rem; font-size: .88rem; padding-inline: .75rem; }
+.library-target-banner { display: grid; gap: .35rem; border-color: var(--accent); }
+.library-plan-actions { flex: 0 1 20rem; justify-items: stretch; gap: .45rem; }
+.library-plan-actions small { font-size: .8rem; }
 
 .custom-actions-bar {
   display: flex;

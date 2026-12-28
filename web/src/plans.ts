@@ -266,6 +266,21 @@ export interface ExerciseSelection {
   exerciseName: string;
 }
 
+export type LibraryTarget =
+  | { kind: 'replace-action'; draftKey: string; itemId: string; label: string }
+  | { kind: 'replace-member'; draftKey: string; groupId: string; memberId: string; label: string }
+  | { kind: 'group-add'; draftKey: string; groupId: string; label: string }
+  | { kind: 'append'; draftKey: string; label: string }
+  | { kind: 'new' };
+
+export type LibraryChoiceMode = 'target' | 'append-draft' | 'new-plan';
+
+export interface LibrarySelection {
+  card: ExerciseCard;
+  mode: LibraryChoiceMode;
+  target: LibraryTarget;
+}
+
 function selectionName(selection: ExerciseSelection | ExerciseCard): string {
   return 'exerciseName' in selection ? selection.exerciseName : selection.name;
 }

@@ -18,6 +18,7 @@ import {
   type PlanListItem, type PlanOccurrence, type PlanPhase, type PlanPreview,
   type PlanSide, type PlanUnit, type RawDose, type RawMember, type RawPlanDraft,
   type RawPlanItem, type SideSequence, type StartSide, type BuiltinPlan,
+  type LibrarySelection, type LibraryTarget,
 } from './plans';
 import './plans.css';
 
@@ -32,9 +33,10 @@ const INSPECTOR_TABS: Array<{ id: InspectorTab; label: string }> = [
 
 interface PlansProps {
   token: string;
-  selection: ExerciseCard | null;
+  selection: LibrarySelection | null;
   consume: () => void;
-  library: () => void;
+  openLibraryTarget: (target: LibraryTarget) => void;
+  onEditorDraftChange?: (info: { key: string; label: string } | null) => void;
   exchange?: (props: {
     reload: () => Promise<void>;
     plans: PlanListItem[];
@@ -108,7 +110,7 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
 
   return <Modal title={title} onClose={onClose} footer={<>
     <button type="button" onClick={onLibrary}><BookOpen />去动作库浏览或导入</button>
-    <span className="muted">选择动作只会加入当前草稿，不会自动保存或启用计划。</span>
+    <span className="muted">选择动作只会写入草稿的指定目标位置，不会自动保存或启用计划。</span>
   </>}>
     <div className="toolbar">
       <label className="grow">
@@ -718,7 +720,7 @@ export function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] 
   </div>;
 }
 
-export function Plans({ token, selection, consume, library, exchange }: PlansProps) {
+export function Plans({ token, selection, consume, openLibraryTarget, onEditorDraftChange, exchange }: PlansProps) {
   const [plans, setPlans] = useState<PlanListItem[]>([]);
   const [builtins, setBuiltins] = useState<BuiltinPlan[]>([]);
   const [createOpen, setCreateOpen] = useState(false);
@@ -738,8 +740,10 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   const inspectorTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [, bumpHistory] = useState(0);
   const historyRef = useRef(new PlanHistory());
-  const handledSelection = useRef<ExerciseCard | null>(null);
+  const handledSelection = useRef<LibrarySelection | null>(null);
   const thumbsRef = useRef(new Map<string, ExerciseCard['thumbnail']>());
+  const draftSessionRef = useRef(0);
+  const [draftSession, setDraftSession] = useState(0);
   const savedDraftJsonRef = useRef<string>('');
   useDirty(dirty || busy || builtinBusy);
 
@@ -750,6 +754,8 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   }, [token]);
 
   const applyEditor = useCallback((data: PlanEditorData) => {
+    draftSessionRef.current += 1;
+    setDraftSession(draftSessionRef.current);
     setActive(data);
     setInspectorTab(data.issues.some(issue => issue.severity === 'error') ? 'check' : 'preview');
     const restored = structuredClone(data.draft);
@@ -811,6 +817,8 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
     let live = true;
     setBusy(true);
     setError('');
+    draftSessionRef.current += 1;
+    setDraftSession(draftSessionRef.current);
     setActive(null);
     setDraft(emptyDraft());
     setDirty(false);
@@ -907,25 +915,84 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
     return builtins.find(item => item.revisionId === revisionId);
   }
 
+  const activeDraftKey = active && active.summary.status === 'draft' ? `${active.summary.revisionId || 'local'}:${draftSession}` : null;
+
+  useEffect(() => {
+    onEditorDraftChange?.(activeDraftKey ? {
+      key: activeDraftKey,
+      label: draft.name.trim() || active?.summary.displayName || '未命名草稿',
+    } : null);
+  }, [activeDraftKey, draft.name, active?.summary.displayName, onEditorDraftChange]);
+
   useEffect(() => {
     if (!selection || handledSelection.current === selection) return;
     handledSelection.current = selection;
-    consume();
-    const picked = { exerciseRef: selection.exerciseRef, exerciseName: selection.name };
-    thumbsRef.current.set(selection.exerciseRef, selection.thumbnail);
-    if (active?.summary.status === 'draft') {
-      setDraft(current => {
-        const next = { ...current, items: [...current.items, newAction(picked)] };
-        historyRef.current.record(current, next);
-        bumpHistory(tick => tick + 1);
-        return next;
-      });
-      setDirty(true);
-      setNotice(`已将「${selection.name}」加入当前草稿，请完善后保存。`);
-    } else {
-      openLocalDraft([newAction(picked)], `已新建本地草稿并加入「${selection.name}」，保存后才会写入数据目录。`);
+    const { card, mode, target } = selection;
+    const picked = { exerciseRef: card.exerciseRef, exerciseName: card.name };
+    thumbsRef.current.set(card.exerciseRef, card.thumbnail);
+
+    if (mode === 'new-plan') {
+      consume();
+      if (dirty && active?.summary.status === 'draft'
+          && !confirm('新建计划并加入会离开当前有未保存修改的草稿，未保存输入不会写入。确定继续？')) {
+        setNotice('已取消新建计划，原草稿保持不变。');
+        return;
+      }
+      openLocalDraft([newAction(picked)], `已新建本地草稿并加入「${card.name}」，尚未保存或启用计划。`);
+      return;
     }
-  }, [selection, active, consume, openLocalDraft]);
+
+    if (!active || active.summary.status !== 'draft' || !activeDraftKey) {
+      consume();
+      setError('目标草稿已关闭或已切换为只读计划，未追加或覆盖任何内容。');
+      return;
+    }
+    if (mode === 'append-draft') {
+      consume();
+      updateDraft(current => ({ ...current, items: [...current.items, newAction(picked)] }), true);
+      setNotice(`已将「${card.name}」追加到当前草稿末尾（尚未保存或启用）。`);
+      return;
+    }
+
+    if ('draftKey' in target && target.draftKey !== activeDraftKey) {
+      consume();
+      setError('原目标草稿已切换，未自动追加或覆盖当前输入；请在动作库重新选择目标。');
+      return;
+    }
+    if (target.kind === 'replace-action') {
+      const item = draft.items.find(entry => entry.id === target.itemId);
+      consume();
+      if (!item || item.kind !== 'action') {
+        setError('原目标动作已不存在，未替换或追加内容；请重新发起选择。');
+        return;
+      }
+      patchItem(target.itemId, picked);
+      setNotice(`已将「${card.name}」设置到原目标动作位置，其他输入保持不变（草稿尚未保存或启用）。`);
+    } else if (target.kind === 'replace-member') {
+      const group = draft.items.find(entry => entry.id === target.groupId);
+      const member = group?.kind === 'group' ? (group.members ?? []).find(m => m.id === target.memberId) : undefined;
+      consume();
+      if (group?.kind !== 'group' || !member) {
+        setError('原目标成员或动作组已不存在，未替换或追加内容。');
+        return;
+      }
+      patchItem(target.groupId, { members: (group.members ?? []).map(m => m.id === target.memberId ? { ...m, ...picked } : m) });
+      setNotice(`已将组成员替换为「${card.name}」（未保存，其他输入保持不变）。`);
+    } else if (target.kind === 'group-add') {
+      const group = draft.items.find(entry => entry.id === target.groupId);
+      consume();
+      if (group?.kind !== 'group') {
+        setError('原动作组已不存在，未添加成员。');
+        return;
+      }
+      patchItem(target.groupId, { members: [...(group.members ?? []), newMember(picked)] }, true);
+      setNotice(`已将「${card.name}」加入目标动作组末尾（尚未保存或启用）。`);
+    } else {
+      consume();
+      updateDraft(current => ({ ...current, items: [...current.items, newAction(picked)] }), true);
+      setNotice(`已将「${card.name}」追加到草稿末尾（尚未保存或启用）。`);
+    }
+  }, [selection, active, activeDraftKey, draft, dirty, consume, openLocalDraft]);
 
   function guardDirty(action: () => void) {
     if (dirty && !confirm('当前计划有未保存的修改。确定放弃这些修改并继续？取消可返回先保存草稿。')) return;
@@ -1274,7 +1341,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
           <section className="panel row">
             <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newAction()] }), true)}><Plus />添加独立动作</button>
             <button type="button" onClick={() => updateDraft(current => ({ ...current, items: [...current.items, newGroup()] }), true)}><Layers />添加动作组</button>
-            <button type="button" onClick={library}><BookOpen />从动作库选择</button>
+            <button type="button" onClick={() => { if (activeDraftKey) openLibraryTarget({ kind: 'append', draftKey: activeDraftKey, label: `追加到草稿「${draft.name.trim() || active.summary.displayName || '未命名草稿'}」末尾` }); }}><BookOpen />从动作库选择（追加到末尾）</button>
           </section>
         </div>
 
@@ -1365,7 +1432,24 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
       title={picker.kind === 'member' ? '为动作组选择成员动作' : '为独立动作选择动作'}
       onPick={pickExercise}
       onClose={() => setPicker(null)}
-      onLibrary={() => { setPicker(null); library(); }}
+      onLibrary={() => {
+        const current = picker;
+        setPicker(null);
+        if (!current || !activeDraftKey) return;
+        if (current.kind === 'action') {
+          const item = draft.items.find(entry => entry.id === current.id);
+          const name = item && item.kind === 'action' && item.exerciseName ? `「${item.exerciseName}」` : '所选独立动作';
+          openLibraryTarget({ kind: 'replace-action', draftKey: activeDraftKey, itemId: current.id, label: `设置动作 ${name} 的图文` });
+        } else if (current.memberId) {
+          const group = draft.items.find(entry => entry.id === current.groupId);
+          const member = group?.kind === 'group' ? (group.members ?? []).find(m => m.id === current.memberId) : undefined;
+          openLibraryTarget({ kind: 'replace-member', draftKey: activeDraftKey, groupId: current.groupId, memberId: current.memberId, label: `替换组成员${member?.exerciseName ? `「${member.exerciseName}」` : ''}的动作` });
+        } else {
+          const group = draft.items.find(entry => entry.id === current.groupId);
+          const groupName = group && group.kind === 'group' && group.name?.trim() ? group.name : '目标动作组';
+          openLibraryTarget({ kind: 'group-add', draftKey: activeDraftKey, groupId: current.groupId, label: `加入动作组「${groupName}」末尾` });
+        }
+      }}
     />}
 
     {preview && <Modal

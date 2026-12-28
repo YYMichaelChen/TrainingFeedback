@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { call, getExercise, listExercises, message, resolveImage, type Commands, type ExerciseCard, type ExerciseDetail, type ExerciseSearch, type ImageRef, type PositionKey } from './desktop';
 import { AlertTriangle, ArrowLeft, Search, SlidersHorizontal } from 'lucide-react';
 import { CustomActions, ImportExercise } from './Manage';
+import type { LibraryChoiceMode, LibraryTarget } from './plans';
 import { Zoom } from './Zoom';
 import './reader.css';
 
@@ -117,6 +118,13 @@ function Browse({ token, hidden, select, imported, filters, update }: {
     setCards([]);
     update({ ...filters, ...patch });
   }
+  function resetFilters() {
+    origin.current = null;
+    setCursor(null);
+    setCards([]);
+    update({ rootToken: token, query: '', area: null, position: null, familyKey: null, origin: null, cursor: null, limit: filters.limit || 16 });
+  }
+  const canReset = Boolean(filters.query || filters.area || filters.position || filters.familyKey || filters.origin || cursor);
   return <section className="library-browse stack" aria-label="浏览动作库" hidden={hidden}>
     <div className="library-tools">
       <div className="library-search">
@@ -137,9 +145,9 @@ function Browse({ token, hidden, select, imported, filters, update }: {
           <option value="">全部体位</option>{facets?.positions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
         </select>
       </label>
-      <label className="library-filter"><span>动作族</span>
-        <select aria-label="动作族" value={filters.familyKey ?? ''} onChange={e => filter({ familyKey: e.target.value || null })}>
-          <option value="">全部动作族</option>{facets?.families.map(f => <option key={f.key} value={f.key}>{f.name}</option>)}
+      <label className="library-filter"><span>动作系列</span>
+        <select aria-label="动作系列" value={filters.familyKey ?? ''} onChange={e => filter({ familyKey: e.target.value || null })}>
+          <option value="">全部动作系列</option>{facets?.families.map(f => <option key={f.key} value={f.key}>{f.name}</option>)}
         </select>
       </label>
       <label className="library-filter"><span>动作来源</span>
@@ -147,6 +155,7 @@ function Browse({ token, hidden, select, imported, filters, update }: {
           <option value="">全部来源</option><option value="bundled">内置</option><option value="custom">自定义</option>
         </select>
       </label>
+      <button type="button" className="library-reset" disabled={!canReset} title="清空搜索词与全部筛选并回到第一批动作" onClick={resetFilters}>重置搜索与筛选</button>
     </div>
     {error && <p role="alert">{error}</p>}
     {!cards.length && !busy && !error && <p className="library-empty">未找到匹配动作，请调整搜索条件。</p>}
@@ -163,7 +172,23 @@ function Browse({ token, hidden, select, imported, filters, update }: {
   </section>;
 }
 
-export function Library({ token, choose }: { token: string; choose: (card: ExerciseCard) => void }) {
+function targetButtonText(target: LibraryTarget): string {
+  switch (target.kind) {
+    case 'replace-action': return '替换到指定动作位置';
+    case 'replace-member': return '替换到指定成员';
+    case 'group-add': return '加入该动作组';
+    case 'append': return '追加到当前草稿末尾';
+    default: return '用于计划';
+  }
+}
+
+export function Library({ token, target, currentDraftLabel, onCancelTarget, choose }: {
+  token: string;
+  target: LibraryTarget;
+  currentDraftLabel: string | null;
+  onCancelTarget: () => void;
+  choose: (card: ExerciseCard, mode: LibraryChoiceMode) => void;
+}) {
   const [filters, update] = useState<ExerciseSearch>({ rootToken: token, query: '', area: null, cursor: null, limit: 16 });
   const [revision, setRevision] = useState(0);
   const [selected, select] = useState('');
@@ -219,13 +244,31 @@ export function Library({ token, choose }: { token: string; choose: (card: Exerc
             {detail.secondaryAreas.length > 0 && ` · 次要部位：${detail.secondaryAreas.join('、')}`}</p>
           {detail.unavailableReason && <p role="alert">{detail.unavailableReason}</p>}
         </div>
-        <button className="primary exerciseSummary-action" disabled={!detail.eligible} onClick={() => choose(detail)}>用于计划</button>
+        <div className="stack library-plan-actions">
+          {target.kind !== 'new' ? <>
+            <button className="primary exerciseSummary-action" disabled={!detail.eligible} onClick={() => choose(detail, 'target')}>{targetButtonText(target)}</button>
+            <small className="muted-small">目标：{target.label}（不自动保存或启用）</small>
+          </> : <>
+            <button className="primary exerciseSummary-action" disabled={!detail.eligible} onClick={() => choose(detail, 'new-plan')}>新建计划并加入</button>
+            <button className="exerciseSummary-action" disabled={!detail.eligible || !currentDraftLabel} onClick={() => choose(detail, 'append-draft')}>加入当前草稿</button>
+            <small className="muted-small">{currentDraftLabel ? `当前草稿：${currentDraftLabel}` : '当前未打开草稿，可新建计划并加入'}</small>
+          </>}
+          <small className="muted-small">只改草稿，不自动保存或启用。</small>
+        </div>
       </header>
       {detail.origin === 'custom' && <CustomActions token={token} detail={detail} done={libraryChanged} />}
       <Guidance detail={detail} showName={false} />
     </>}
   </div>;
   return <>
+    {target.kind !== 'new' && <div className="panel library-target-banner" role="status">
+      <div className="row">
+        <strong>当前选动作目标：{target.label}</strong>
+        <span className="spacer" />
+        <button type="button" onClick={onCancelTarget}>取消此目标</button>
+      </div>
+      <p className="muted-small">只会写入草稿指定位置并返回计划页，不会自动保存或启用计划。</p>
+    </div>}
     <Browse key={revision} token={token} hidden={!!selected} filters={filters} update={update}
       select={open} imported={libraryChanged} />
     {detailView}
