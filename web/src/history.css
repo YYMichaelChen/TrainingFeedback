@@ -85,6 +85,16 @@
   white-space: nowrap;
 }
 
+.history-toolbar-actions { gap: .5rem; }
+.history-compact-empty { gap: .6rem; padding-block: .55rem; }
+.history-compact-empty .spacer { min-width: .5rem; }
+.history-record-times { display: grid; gap: .15rem; }
+.history-duration { font-size: .8rem; line-height: 1.35; }
+.export-select-bar { padding-block: .65rem; }
+.note-correction-menu { justify-self: start; font-size: .85rem; }
+.note-correction-menu summary { font-weight: 500; font-size: .85rem; }
+.note-correction-menu button { margin-top: .45rem; min-height: 2.2rem; padding: .3rem .7rem; font-size: .85rem; }
+
 .history-date {
   color: var(--muted);
   font-variant-numeric: tabular-nums;

@@ -403,9 +403,9 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
     }
   }
 
-  return <section className="panel stack" aria-label="训练证据导出" style={{ marginTop: '1rem' }}>
+  return <section className="panel stack" aria-label="训练记录导出" style={{ marginTop: '1rem' }}>
     <div className="row">
-      <h3>导出所选训练证据</h3>
+      <h3>导出所选训练记录</h3>
       <span className="muted">已选择 {ids.length} 场已结束训练</span>
       <span className="spacer" style={{ flex: 1 }} />
       <button disabled={busy} onClick={() => void load()}>重新核对范围</button>
@@ -414,7 +414,7 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
     {busy && !preview && <p role="status">正在汇总导出范围…</p>}
     {preview && <>
       <p>
-        共 {preview.totalOccurrences} 个执行位置 · {preview.totalImages} 张去重图片（{formatBytes(preview.imageBytes)}）
+        共 {preview.totalOccurrences} 个训练步骤 · {preview.totalImages} 张去重图片（{formatBytes(preview.imageBytes)}）
         {preview.missingImages > 0 ? ` · ${preview.missingImages} 张图片缺失` : ''}
         {preview.attachmentCount > 0 ? ` · ${preview.attachmentCount} 份外部审核附件` : ''}
       </p>
@@ -423,13 +423,14 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
         {preview.summaries.map(session => <div className="occurrence" key={session.sessionId}>
           <strong>{session.trainingDate} · {session.planName} · {SESSION_STATUS_LABELS[session.status]}</strong>
           <p className="muted-small">
-            计划版本 {session.sourceVersion ?? '未记录'} · 已记录 {session.recordedCount}/{session.occurrenceCount} 个位置
+            已记录 {session.recordedCount}/{session.occurrenceCount} 个步骤
             {' · '}{session.feedbackSubmitted ? '已提交次日反馈' : '未提交次日反馈'}
             {session.retractionCount > 0 ? ` · ${session.retractionCount} 次撤回` : ''}
             {session.correctionCount > 0 ? ` · ${session.correctionCount} 次备注修正` : ''}
             {` · ${session.reviewCount} 条外部审核 · ${session.imageCount} 张图片`}
             {session.missingImageCount > 0 ? `（缺 ${session.missingImageCount} 张）` : ''}
           </p>
+          <details className="version-details"><summary>版本详情</summary><p className="muted-small">来源版本：{session.sourceVersion ?? '未记录'}</p></details>
           {session.unreviewedExercises.length > 0 && <p className="muted-small">开练时未审核：{session.unreviewedExercises.join('、')}</p>}
         </div>)}
       </div>
@@ -442,8 +443,8 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
         <button disabled={busy} onClick={() => downloadText(preview.bundleFileName.replace(/\.zip$/, '.json'), preview.jsonText, 'application/json')}>下载 JSON</button>
         <button disabled={busy} onClick={() => downloadText(preview.bundleFileName.replace(/\.zip$/, '.md'), preview.markdownText, 'text/markdown')}>下载 Markdown</button>
         <button className="primary" disabled={busy} onClick={() => {
-          if (confirm(`确认导出 ${preview.summaries.length} 场训练的证据包（含可用图片与审核附件）？`)) void confirmExport();
-        }}>确认并下载可移植证据包 (.zip)</button>
+          if (confirm(`确认导出 ${preview.summaries.length} 场训练的记录包（含可用图片与审核附件）？`)) void confirmExport();
+        }}>确认并下载可移植记录包 (.zip)</button>
       </div>
     </>}
   </section>;
