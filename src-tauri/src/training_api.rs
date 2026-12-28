@@ -192,6 +192,7 @@ pub fn training(
                     .get_session(&summary.id)?
                     .ok_or(StoreError::StaleTarget)?
             } else {
+                store.ensure_builtin_plans()?;
                 let plans = store
                     .active_plans()?
                     .into_iter()

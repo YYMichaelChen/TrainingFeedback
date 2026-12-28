@@ -246,14 +246,7 @@ fn ensure_version_row(conn: &Connection, record: &VersionRecord, now: &str) -> S
 // Asset verification & eligibility / freezing
 // ---------------------------------------------------------------------------
 
-struct VerifiedImage {
-    sha256: String,
-    width: u32,
-    height: u32,
-    thumbnail: Vec<u8>,
-}
-
-fn decode_png(bytes: &[u8]) -> StoreResult<VerifiedImage> {
+fn frozen_thumbnail(bytes: &[u8]) -> StoreResult<Vec<u8>> {
     if bytes.is_empty() || bytes.len() > MAX_IMAGE_BYTES {
         return Err(StoreError::Domain(
             "每张示意图不能超过 16 MiB，请压缩后再上传。",
@@ -265,12 +258,7 @@ fn decode_png(bytes: &[u8]) -> StoreResult<VerifiedImage> {
         ));
     }
     let image = decode_image(bytes, ImageFormat::Png)?;
-    Ok(VerifiedImage {
-        sha256: sha256_hex(bytes),
-        width: image.width(),
-        height: image.height(),
-        thumbnail: png_bytes(&image.thumbnail(320, 320))?,
-    })
+    png_bytes(&image.thumbnail(320, 320)).map_err(Into::into)
 }
 
 fn verify_custom_asset(conn: &Connection, asset: &AssetPin) -> StoreResult<()> {
@@ -367,24 +355,36 @@ pub fn eligible_pin(conn: &Connection, reference: &str, freeze: bool) -> StoreRe
             ensure_version_row(conn, &record, &now)?;
             let catalog = bundled().ok_or(StoreError::Domain("内置动作资源加载失败。"))?;
             for asset in pin.assets.iter().filter(|asset| asset.is_usable()) {
-                let original = catalog
-                    .image(&asset.sha256, Size::Original)
-                    .map_err(|_| StoreError::Domain("内置示意图资源不可用，无法冻结。"))?;
-                let verified = decode_png(original)?;
-                if verified.sha256 != asset.sha256 {
-                    return Err(StoreError::Domain("内置示意图指纹校验失败，无法冻结。"));
+                if conn.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM library_asset WHERE sha256 = ?1)",
+                    [&asset.sha256],
+                    |row| row.get::<_, bool>(0),
+                )? {
+                    continue;
                 }
+                // The build already decoded the embedded PNG and generated its thumbnail.
+                let image = |size| {
+                    catalog
+                        .image(&asset.sha256, size)
+                        .map_err(|_| StoreError::Domain("内置示意图资源不可用，无法冻结。"))
+                };
+                let original = image(Size::Original)?;
+                if original.len() > MAX_IMAGE_BYTES || sha256_hex(original) != asset.sha256 {
+                    return Err(StoreError::Domain(
+                        "内置示意图大小或指纹校验失败，无法冻结。",
+                    ));
+                }
+                let (width, height) = image::ImageReader::with_format(
+                    std::io::Cursor::new(original),
+                    ImageFormat::Png,
+                )
+                .into_dimensions()
+                .map_err(|_| StoreError::Domain("内置示意图尺寸无效，无法冻结。"))?;
+                let thumb = image(Size::Thumbnail)?;
                 conn.execute(
-                    "INSERT OR IGNORE INTO library_asset (sha256, bytes, thumbnail, width, height, created_at) \
+                    "INSERT INTO library_asset (sha256, bytes, thumbnail, width, height, created_at) \
                      VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-                    params![
-                        verified.sha256,
-                        original,
-                        verified.thumbnail,
-                        verified.width,
-                        verified.height,
-                        now,
-                    ],
+                    params![asset.sha256, original, thumb, width, height, now],
                 )?;
             }
         }
@@ -430,7 +430,7 @@ pub fn library_image(store: &Store, kind: &str, handle: &str, size: Size) -> Sto
         "frozen" if size == Size::Original => frozen_image(&store.conn, handle),
         "frozen" => {
             let bytes = frozen_image(&store.conn, handle)?;
-            decode_png(&bytes).map(|image| image.thumbnail)
+            frozen_thumbnail(&bytes)
         }
         "custom" => {
             if !is_sha256(handle) {

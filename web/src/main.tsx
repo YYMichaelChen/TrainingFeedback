@@ -213,7 +213,7 @@ function App() {
       {token && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
           <Plans token={token} selection={selection} consume={() => select(null)} library={() => navigate('动作库')}
-            exchange={reload => <PlanExchange token={token} reload={reload} />} />
+            exchange={props => <PlanExchange token={token} {...props} />} />
         </EditScope.Provider>
       </div>}
       {token && page === '动作库' && <Library token={token} choose={card => {

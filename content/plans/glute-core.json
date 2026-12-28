@@ -2,7 +2,7 @@
   "schema": "training_feedback.plan",
   "schema_version": 1,
   "intent": "new",
-  "change_description": "参考 Getfitbyivana 臀腹训练视频重新编排。内置计划，确认后保存为草稿。",
+  "change_description": "参考 Getfitbyivana 臀腹训练视频重新编排的内置计划。",
   "plan": {
     "formatVersion": 1,
     "name": "臀腹普拉提｜臀部塑形与核心稳定",

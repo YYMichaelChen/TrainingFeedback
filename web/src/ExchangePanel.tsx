@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Copy, Download, FolderOpen } from 'lucide-react';
 import { Button } from './Button';
 import { message } from './desktop';
 import { useDirty } from './dirty';
 import { fileBytes } from './library';
-import { listPlans, STATUS_LABELS, type PlanListItem } from './plans';
+import { STATUS_LABELS, type BuiltinPlan, type PlanListItem } from './plans';
 import { DiffList, OccurrenceList } from './PlanEditor';
 import {
   SESSION_STATUS_LABELS,
@@ -26,8 +26,6 @@ import {
   type PlanImportPreview,
   type PlanTemplate,
 } from './exchange';
-import corePlan from '../../content/plans/glute-core.json';
-import legPlan from '../../content/plans/glute-legs.json';
 
 import './plans.css';
 
@@ -181,10 +179,17 @@ function PlanExportCard({ preview, actions, close }: {
   </section>;
 }
 
-export function PlanExchange({ token, reload }: { token: string; reload: () => void }) {
+export function PlanExchange({ token, reload, importRequest, plans, builtins }: {
+  token: string;
+  reload: () => Promise<void>;
+  importRequest: number;
+  plans: PlanListItem[];
+  builtins: BuiltinPlan[];
+}) {
   const [open, setOpen] = useState(false);
-  const [plans, setPlans] = useState<PlanListItem[]>([]);
-  const [revisionId, setRevisionId] = useState('');
+  const [selected, setRevisionId] = useState('');
+  const revisionId = plans.some(plan => plan.revisionId === selected) ? selected : plans[0]?.revisionId ?? '';
+  const builtin = builtins.some(item => item.revisionId === revisionId);
   const [intent, setIntent] = useState<PlanExportIntent>('new');
   const [pendingImport, setPendingImport] = useState<PendingImport | null>(null);
   const [exportPreview, setExportPreview] = useState<PlanExportPreview | null>(null);
@@ -194,18 +199,15 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
   const [result, setResult] = useState<PlanSave['result']>(null);
   useDirty(busy || Boolean(pendingImport) || Boolean(exportPreview));
 
-  const refreshPlans = useCallback(async () => {
-    const rows = await listPlans(token);
-    setPlans(rows);
-    setRevisionId(current => current || rows[0]?.revisionId || '');
-  }, [token]);
-
+  const fileInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!open) return;
-    let active = true;
-    refreshPlans().catch(reason => { if (active) setError(message(reason)); });
-    return () => { active = false; };
-  }, [open, refreshPlans]);
+    if (!importRequest) return;
+    setOpen(true);
+    const frame = requestAnimationFrame(() => fileInputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [importRequest]);
+
+  useEffect(() => { setExportPreview(null); }, [revisionId]);
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -283,24 +285,18 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
         setOpen(!open);
         setPendingImport(null);
         setExportPreview(null);
-      }}>{open ? '收起交接面板' : '内置计划 / 导入 / 导出计划文件'}</button>
+      }}>{open ? '收起交接面板' : '导入 / 导出计划文件'}</button>
     </div>
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
     {open && <>
       <div className="split">
         <div className="panel stack">
-          <h3>内置计划</h3>
-          <p className="muted">选择计划预览，确认后保存为草稿，不会自动启用。</p>
-          {[corePlan, legPlan].map(template => <Button key={template.plan.name} disabled={busy}
-            onClick={() => chooseFile(new File([JSON.stringify(template)], `${template.plan.name}.json`, { type: 'application/json' }))}>
-            {template.plan.name}
-          </Button>)}
           <h3>导入外部计划</h3>
           <p className="muted">读取一次原件并校验格式、重复键、嵌套和取值上限；确认前会展示完整差异和执行顺序。</p>
           <label className="field">
             <span>选择计划 JSON 文件</span>
-            <input type="file" accept=".json,application/json" disabled={busy} onChange={event => {
+            <input ref={fileInputRef} type="file" accept=".json,application/json" disabled={busy} onChange={event => {
               chooseFile(event.target.files?.[0]);
               event.target.value = '';
             }} />
@@ -319,13 +315,13 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
           </label>
           <label className="field">
             <span>导出用途</span>
-            <select value={intent} disabled={busy} onChange={event => { setExportPreview(null); setIntent(event.target.value as PlanExportIntent); }}>
+            <select value={builtin ? 'new' : intent} disabled={busy || builtin} onChange={event => { setExportPreview(null); setIntent(event.target.value as PlanExportIntent); }}>
               <option value="new">导出为新计划（不含目标编号，可导入为独立草稿）</option>
               <option value="upgrade">导出为升级提案（绑定当前已启用目标版本）</option>
             </select>
           </label>
           <button disabled={busy || !revisionId} onClick={() => run(async () => {
-            const preview = await previewPlanExport(token, revisionId, intent);
+            const preview = await previewPlanExport(token, revisionId, builtin ? 'new' : intent);
             if (result?.source === 'plan') setResult(null);
             setExportPreview(preview);
             setPendingImport(null);
@@ -354,8 +350,7 @@ export function PlanExchange({ token, reload }: { token: string; reload: () => v
             void run(async () => {
               await confirmPlanImport(token, item.fileName, item.bytes, item.sha256);
               setPendingImport(null);
-              await refreshPlans();
-              reload();
+              await reload();
               setNotice('计划已作为草稿导入，原始文件已一并保留；尚未启用。');
             });
           }}>确认保存为草稿</button>

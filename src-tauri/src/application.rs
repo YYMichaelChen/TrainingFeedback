@@ -243,6 +243,19 @@ mod tests {
             panic!("未从定位文件恢复数据目录");
         };
         assert_eq!(display_name, "训练 #1");
-        assert!(restarted.store(&root_token).is_ok());
+        let store = restarted.store(&root_token).unwrap();
+        store.ensure_builtin_plans().unwrap();
+        let plans = store.active_plans().unwrap();
+        assert_eq!(plans.len(), 2);
+        assert!(
+            plans
+                .iter()
+                .any(|(_, name, _)| name.starts_with("臀腹普拉提"))
+        );
+        assert!(
+            plans
+                .iter()
+                .any(|(_, name, _)| name.starts_with("臀腿普拉提"))
+        );
     }
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowUp, BookOpen, Check, Copy, Eye, History, Info, Layers, Plus,
+  ArrowDown, ArrowLeft, ArrowUp, BookOpen, Check, ChevronDown, Copy, Eye, History, Info, Layers, Plus,
   Redo2, Save, Search, Trash, Undo2, X,
 } from 'lucide-react';
 import { getExercise, listExercises, message, type ExerciseCard, type ExerciseDetail } from './desktop';
@@ -10,13 +10,14 @@ import {
   BOUNDARY_LABELS, DIFF_CATEGORY_LABELS, DIFF_KIND_LABELS, MODE_LABELS, PHASE_LABELS,
   SEQUENCE_LABELS, SIDE_LABELS, START_LABELS, STATUS_LABELS, UNIT_LABELS,
   PlanHistory, activatePlan, alternatingExplanation, asAction, asGroup, copyPlan,
-  createPlan, discardPlan, doseKey, emptyDraft, formatTimestamp, getPlan, listPlans,
+  createPlan, discardPlan, doseKey, emptyDraft, formatTimestamp, getPlan, listBuiltinPlans, listPlans,
+  setBuiltinPlan,
   move, newAction, newDose, newGroup, newMember, previewPlan,
   savePlan, upgradePlan, listPlanRevisions,
   type ExecutionMode, type PlanDiffEntry, type PlanEditorData, type PlanIssue,
   type PlanListItem, type PlanOccurrence, type PlanPhase, type PlanPreview,
   type PlanSide, type PlanUnit, type RawDose, type RawMember, type RawPlanDraft,
-  type RawPlanItem, type SideSequence, type StartSide,
+  type RawPlanItem, type SideSequence, type StartSide, type BuiltinPlan,
 } from './plans';
 import './plans.css';
 
@@ -34,7 +35,12 @@ interface PlansProps {
   selection: ExerciseCard | null;
   consume: () => void;
   library: () => void;
-  exchange?: (reload: () => void) => ReactNode;
+  exchange?: (props: {
+    reload: () => Promise<void>;
+    importRequest: number;
+    plans: PlanListItem[];
+    builtins: BuiltinPlan[];
+  }) => ReactNode;
 }
 
 function Modal({ title, onClose, children, footer }: {
@@ -627,6 +633,11 @@ export function OccurrenceList({ occurrences }: { occurrences: PlanOccurrence[] 
 
 export function Plans({ token, selection, consume, library, exchange }: PlansProps) {
   const [plans, setPlans] = useState<PlanListItem[]>([]);
+  const [builtins, setBuiltins] = useState<BuiltinPlan[]>([]);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [importRequest, setImportRequest] = useState(0);
+  const [builtinBusy, setBuiltinBusy] = useState(false);
+  const createMenuRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<PlanEditorData | null>(null);
   const [draft, setDraft] = useState<RawPlanDraft>(emptyDraft);
   const [dirty, setDirty] = useState(false);
@@ -643,14 +654,16 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
   const historyRef = useRef(new PlanHistory());
   const handledSelection = useRef<ExerciseCard | null>(null);
   const thumbsRef = useRef(new Map<string, ExerciseCard['thumbnail']>());
-  useDirty(dirty || busy);
+  useDirty(dirty || busy || builtinBusy);
 
   const refreshList = useCallback(async () => {
-    const rows = await listPlans(token);
+    const [rows, defaults] = await Promise.all([listPlans(token), listBuiltinPlans(token)]);
     setPlans(rows);
+    setBuiltins(defaults);
   }, [token]);
 
   const applyEditor = useCallback((data: PlanEditorData) => {
+    setImportRequest(0);
     setActive(data);
     setInspectorTab(data.issues.some(issue => issue.severity === 'error') ? 'check' : 'preview');
     const restored = structuredClone(data.draft);
@@ -715,12 +728,69 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
     setDirty(false);
     setDetail(null);
     setPreview(null);
+    setCreateOpen(false);
     historyRef.current.clear();
-    listPlans(token).then(rows => { if (live) setPlans(rows); })
+    listBuiltinPlans(token)
+      .then(rows => { if (live) setBuiltins(rows); return listPlans(token); })
+      .then(rows => { if (live) setPlans(rows); })
       .catch(reason => { if (live) setError(message(reason)); })
       .finally(() => { if (live) setBusy(false); });
     return () => { live = false; };
   }, [token]);
+
+  useEffect(() => {
+    if (!createOpen) return;
+    function onPointerDown(event: PointerEvent) {
+      if (createMenuRef.current && !createMenuRef.current.contains(event.target as Node)) setCreateOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setCreateOpen(false);
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [createOpen]);
+
+  function addBuiltin(item: BuiltinPlan) {
+    if (item.added || builtinBusy) return;
+    setBuiltinBusy(true);
+    setError('');
+    setNotice('');
+    setCreateOpen(false);
+    void setBuiltinPlan(token, item.key, null)
+      .then(refreshList)
+      .then(() => setNotice(`已添加内置计划「${item.name}」。`))
+      .catch(reason => setError(message(reason)))
+      .finally(() => setBuiltinBusy(false));
+  }
+
+  function removeBuiltin(item: BuiltinPlan) {
+    if (!item.revisionId || builtinBusy) return;
+    if (!confirm(`确定移除内置计划「${item.name}」？移除后不再出现在计划列表和训练中，但已有训练记录与历史版本会保留；之后可随时通过「新增计划」重新添加。`)) return;
+    const revisionId = item.revisionId;
+    setBuiltinBusy(true);
+    setError('');
+    setNotice('');
+    void setBuiltinPlan(token, item.key, revisionId)
+      .then(refreshList)
+      .then(() => {
+        if (active?.summary.revisionId === revisionId && !dirty) {
+          setActive(null);
+          setDetail(null);
+          setPreview(null);
+        }
+        setNotice(`已移除内置计划「${item.name}」，历史记录已保留。`);
+      })
+      .catch(reason => setError(message(reason)))
+      .finally(() => setBuiltinBusy(false));
+  }
+
+  function removableBuiltin(revisionId: string): BuiltinPlan | undefined {
+    return builtins.find(item => item.revisionId === revisionId);
+  }
 
   useEffect(() => {
     if (!selection || handledSelection.current === selection) return;
@@ -932,19 +1002,44 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         <div className="toolbar">
           <div className="grow">
             <h2>训练计划</h2>
-            <p className="muted">计划保存为草稿后仍需预览确认才会启用；未完成输入可原样保存。</p>
+            <p className="muted">内置计划可直接开练，复制后可修改。自编或导入的草稿需要预览确认后启用。</p>
           </div>
-          <button type="button" className="primary" disabled={busy} onClick={() => guardDirty(() => openLocalDraft())}>
-            <Plus />新建空白计划
-          </button>
+          <div className="plan-create" ref={createMenuRef}>
+            <button type="button" className="primary" aria-expanded={createOpen} aria-haspopup="menu" disabled={busy || builtinBusy} onClick={() => setCreateOpen(open => !open)}>
+              <Plus />新增计划<ChevronDown />
+            </button>
+            {createOpen && <div className="plan-create-menu" role="menu" aria-label="新增计划">
+              <button type="button" role="menuitem" onClick={() => { setCreateOpen(false); guardDirty(() => openLocalDraft()); }}>
+                <Plus />新建空白计划
+              </button>
+              <div className="plan-create-divider" role="separator" />
+              <p className="plan-create-label muted-small">内置普拉提计划</p>
+              {builtins.map(item => <button
+                type="button"
+                role="menuitem"
+                key={item.key}
+                disabled={item.added || builtinBusy}
+                onClick={() => addBuiltin(item)}
+              >
+                <span className="plan-create-name">{item.name}</span>
+                <span className={item.added ? 'muted' : ''}>{item.added ? '已添加' : '添加'}</span>
+              </button>)}
+              {!builtins.length && <p className="muted-small">内置计划信息读取中或暂不可用。</p>}
+              <div className="plan-create-divider" role="separator" />
+              <button type="button" role="menuitem" onClick={() => { setCreateOpen(false); guardDirty(() => setImportRequest(count => count + 1)); }}>
+                外部导入
+              </button>
+            </div>}
+          </div>
         </div>
-        {exchange?.(() => { void refreshList(); })}
+        {exchange?.({ reload: refreshList, importRequest, plans, builtins })}
         {busy && <p role="status">正在读取计划…</p>}
         <div className="plan-grid">
           {plans.map(plan => <article className="panel plan-card" key={plan.revisionId}>
             <div className="plan-card-head">
               <div className="row">
                 <span className="badge" data-status={plan.status}>{STATUS_LABELS[plan.status]}</span>
+                {removableBuiltin(plan.revisionId) && <span className="badge">内置</span>}
                 {plan.draftKind === 'upgrade' && <span className="badge" data-status="draft">升级草稿</span>}
                 {plan.issueCount > 0 && <span className="badge" data-issue>{plan.issueCount} 处待完善</span>}
               </div>
@@ -959,13 +1054,14 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
               <button type="button" className="primary" disabled={busy} onClick={() => void loadPlan(plan.revisionId).catch(reason => setError(message(reason)))}>
                 {plan.status === 'draft' ? '继续编辑' : '查看启用版'}
               </button>
-              {plan.status === 'active' && <button type="button" disabled={busy} onClick={() => void upgradePlan(token, plan.planId).then(applyEditor).catch(reason => setError(message(reason)))}>
+              {plan.status === 'active' && !removableBuiltin(plan.revisionId) && <button type="button" disabled={busy} onClick={() => void upgradePlan(token, plan.planId).then(applyEditor).catch(reason => setError(message(reason)))}>
                 创建升级草稿
               </button>}
               {plan.status === 'draft' && plan.activeRevisionId && <button type="button" disabled={busy} onClick={() => void loadPlan(plan.activeRevisionId!).catch(reason => setError(message(reason)))}>查看启用版</button>}
               <button type="button" disabled={busy} onClick={() => void copyPlan(token, plan.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿。'); }).catch(reason => setError(message(reason)))}>
                 <Copy />复制
               </button>
+              {removableBuiltin(plan.revisionId) && <button type="button" className="danger" disabled={busy || builtinBusy} onClick={() => removeBuiltin(removableBuiltin(plan.revisionId)!)}><Trash />移除内置</button>}
               {plan.status === 'draft' && <button type="button" className="danger" disabled={busy} onClick={() => {
                 if (!confirm(`确定删除草稿「${plan.displayName}」？此操作不可撤销。`)) return;
                 void discardPlan(token, plan.revisionId, plan.editVersion).then(() => { setNotice('草稿已删除。'); return refreshList(); }).catch(reason => setError(message(reason)));
@@ -973,7 +1069,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
             </div>
           </article>)}
         </div>
-        {!busy && !plans.length && <p className="muted">还没有计划。点击“新建空白计划”开始编排，或导入计划文件。</p>}
+        {!busy && !plans.length && <p className="muted">还没有计划。点击「新增计划」添加内置计划、新建空白计划，或导入外部计划文件。</p>}
       </section>
     </div>;
   }
@@ -991,8 +1087,9 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         </div>
         <span className="spacer" />
         {active.summary.status === 'active' && <div className="row editor-summary-actions">
-          <button type="button" disabled={busy} onClick={() => void upgradePlan(token, active.summary.planId).then(data => { applyEditor(data); setNotice('已进入升级草稿，原启用版不受影响。'); }).catch(reason => setError(message(reason)))}>创建升级草稿</button>
+          {!removableBuiltin(active.summary.revisionId) && <button type="button" disabled={busy} onClick={() => void upgradePlan(token, active.summary.planId).then(data => { applyEditor(data); setNotice('已进入升级草稿，原启用版不受影响。'); }).catch(reason => setError(message(reason)))}>创建升级草稿</button>}
           <button type="button" disabled={busy} onClick={() => void copyPlan(token, active.summary.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿。'); }).catch(reason => setError(message(reason)))}><Copy />复制计划</button>
+          {removableBuiltin(active.summary.revisionId) && <button type="button" className="danger" disabled={busy || dirty || builtinBusy} onClick={() => removeBuiltin(removableBuiltin(active.summary.revisionId)!)}><Trash />移除内置计划</button>}
           <button type="button" disabled={busy} onClick={() => void listPlanRevisions(token, active.summary.planId).then(setRevisions).catch(reason => setError(message(reason)))}><History />版本记录</button>
         </div>}
       </div>
@@ -1128,7 +1225,7 @@ export function Plans({ token, selection, consume, library, exchange }: PlansPro
         <span className="spacer" />
         {dirty && <span className="muted-small">有未保存修改，预览前需先保存</span>}
         <button type="button" disabled={busy} onClick={() => void openPreview()}><Check />预览并启用</button>
-      </> : <p className="muted">已启用版本不可直接改写；请创建升级草稿或复制为新计划。</p>}
+      </> : <p className="muted">{removableBuiltin(active.summary.revisionId) ? '内置启用版本不可直接改写；可复制为独立计划后编辑。' : '已启用版本不可直接改写；请创建升级草稿或复制为新计划。'}</p>}
     </div>
 
     {picker && <ExercisePicker

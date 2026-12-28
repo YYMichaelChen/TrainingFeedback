@@ -70,8 +70,8 @@ function Home({ plans, openPlans, preview }: {
     </> : <div className="panel stack empty-plan">
       <span className="launch-icon"><Play /></span>
       <h3>还没有已启用的计划</h3>
-      <p className="muted">在计划页新建并启用计划，或导入外部计划文件保存为草稿后再启用。</p>
-      <div><button className="primary" onClick={openPlans}>前往计划页创建或导入</button></div>
+      <p className="muted">在计划页点击「新增计划」，重新添加内置计划即可开练。自己编排或从外部导入的计划需先确认启用。</p>
+      <div><button className="primary" onClick={openPlans}>前往计划页新增计划</button></div>
     </div>}
   </section>;
 }

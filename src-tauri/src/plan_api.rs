@@ -7,7 +7,7 @@ use training_feedback_desktop::{
     application::Desktop,
     storage::{
         RootError,
-        plans::{PlanEditorData, PlanListItem, PlanPreview, RawPlanDraft},
+        plans::{BuiltinPlan, PlanEditorData, PlanListItem, PlanPreview, RawPlanDraft},
     },
 };
 
@@ -77,7 +77,39 @@ pub fn list_plans(
     let target = decode::<RootOnly>(&request)?;
     let mut desktop = state.lock().map_err(|_| RootError::Io)?;
     let store = desktop.store(&target.root_token)?;
+    store.ensure_builtin_plans()?;
     Ok(store.list_plans()?)
+}
+
+#[tauri::command]
+pub fn list_builtin_plans(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<Vec<BuiltinPlan>, CommandError> {
+    let target = decode::<RootOnly>(&request)?;
+    let mut desktop = state.lock().map_err(|_| RootError::Io)?;
+    let store = desktop.store(&target.root_token)?;
+    store.ensure_builtin_plans()?;
+    Ok(store.builtin_plans()?)
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct BuiltinTarget {
+    root_token: String,
+    key: String,
+    revision_id: Option<String>,
+}
+
+#[tauri::command]
+pub fn set_builtin_plan(
+    state: State<'_, Mutex<Desktop>>,
+    request: Request<'_>,
+) -> Result<(), CommandError> {
+    let target = decode::<BuiltinTarget>(&request)?;
+    let mut desktop = state.lock().map_err(|_| RootError::Io)?;
+    let store = desktop.store(&target.root_token)?;
+    Ok(store.set_builtin_plan(&target.key, target.revision_id.as_deref())?)
 }
 
 #[tauri::command]
