@@ -4,6 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 后 · 桌面正式版 · 更新 50 张动作指导图、默认启用两套普拉提计划、精简训练与计划界面并保护未保存输入 | `0.9.7` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 按计划完成统一按真实输入判断丢弃确认，训练首页提示精简为确认训练内容后开始 | `0.9.7-dev.54` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 首轮验收返修（导出预览绑定与导入失败保护、未完成切换保护、开练请求锁定历史输入、首页摘要轻量提取、历史列表状态与返回定位修复及术语收尾） | `0.9.7-dev.53` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 开练前拦截未提交反馈与备注修改以防卸载丢失，支持返回处理、取消或明确放弃，共用术语收尾统一 | `0.9.7-dev.52` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
@@ -69,7 +70,7 @@
 
 `0.9.0-dev.2` 至 `0.9.5-dev.3` 均为重构开发候选，不是兼容基线；逐阶段身份由 Git 历史追溯。
 
-[0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 为当前桌面正式版，沿用前序正式版 [0.9.5](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.5) 建立的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
+[0.9.7](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7) 为当前桌面正式版，沿用前序正式版 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
 ### 0.9.7-dev.45 Windows x64 构建记录
 
