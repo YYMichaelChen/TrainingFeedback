@@ -879,6 +879,10 @@
   line-height: 1.55;
 }
 
+.plans .rejected-import-panel {
+  border-color: color-mix(in srgb, var(--danger-color, #b42318) 40%, var(--edge));
+}
+
 .plans .rule-details summary {
   font-size: .85rem;
   font-weight: 500;

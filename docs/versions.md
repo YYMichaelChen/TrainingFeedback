@@ -4,6 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 后 · 开发版 · 首轮验收返修（导出预览绑定与导入失败保护、未完成切换保护、开练请求锁定历史输入、首页摘要轻量提取、历史列表状态与返回定位修复及术语收尾） | `0.9.7-dev.53` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 开练前拦截未提交反馈与备注修改以防卸载丢失，支持返回处理、取消或明确放弃，共用术语收尾统一 | `0.9.7-dev.52` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 动作库按真实目标提示加入或替换指定位置，支持一键重置筛选，选择器跨页返回不误改草稿 | `0.9.7-dev.51` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 历史列表增加含暂停总用时，导出改为按需多选，修正备注收进次级操作，详情返回保留位置并回退有效记录 | `0.9.7-dev.50` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |

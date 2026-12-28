@@ -94,6 +94,8 @@
 .note-correction-menu { justify-self: start; font-size: .85rem; }
 .note-correction-menu summary { font-weight: 500; font-size: .85rem; }
 .note-correction-menu button { margin-top: .45rem; min-height: 2.2rem; padding: .3rem .7rem; font-size: .85rem; }
+.history-list-error { border-color: color-mix(in srgb, var(--danger-color, #b42318) 35%, var(--edge)); }
+.history-list-error p { margin: 0; }
 
 .history-date {
   color: var(--muted);

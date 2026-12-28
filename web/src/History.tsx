@@ -38,7 +38,7 @@ function durationText(startedAt:string|null,endedAt:string|null) {
   return hours>0?`${hours} 小时${rest?` ${rest} 分`:''}`:`${rest} 分钟`;
 }
 
-function SessionRecord({token,detail:d,close,reload}:{token:string;detail:Detail;close:()=>void;reload:(d:Detail)=>void}) {
+function SessionRecord({token,detail:d,close,reload,listError}:{token:string;detail:Detail;close:()=>void;reload:(d:Detail)=>void;listError?:string}) {
   const [answers,setAnswers]=useState<Map<string,Value|null>>(new Map());
   const [note,setNote]=useState('');
   const [edit,setEdit]=useState<{occurrence:string|null;expected:string;note:string}>();
@@ -79,10 +79,10 @@ function SessionRecord({token,detail:d,close,reload}:{token:string;detail:Detail
       <p className="muted">总用时（含暂停）：{durationText(d.startedAt,d.endedAt)}</p>
     </header>
     {d.abortReason && <p className="history-abort">中止：{label(reasons,d.abortReason)} {d.abortNote}</p>}
-    {error && <p role="alert">{error}</p>}
+    {(error || listError) && <p role="alert">{error || listError}</p>}
     {d.areas && !edit && <section className="panel stack history-feedback-form" aria-labelledby="history-feedback-form-title">
       <div className="section-heading"><h3 id="history-feedback-form-title">次日反馈 · 针对整场训练</h3>
-        <p>各部位默认未选择，请逐一确认；无法确定感受时可选择“暂无法判断”（主动提交未知，不等于暂不填写），全部选择后即可提交。</p></div>
+        <p>各部位默认未选择，请逐一选择；无法确定感受时主动选择“暂无法判断”（与“暂不填写”不同，后者本次不提交），全部选择后即可提交。</p></div>
       <div className="history-area-grid">{d.areas.map(area=><label className="history-area-field" key={area}>
         <span>{area}</span>
         <select data-unselected={!answers.has(area) || undefined} value={answers.has(area) ? answers.get(area) ?? 'unknown' : ''} onChange={e=>{
@@ -127,79 +127,123 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
   const [ids,setIds]=useState<string[]>([]);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
+  const [listLoading,setListLoading]=useState(false);
   const [listEpoch,setListEpoch]=useState(0);
   const rootRef=useRef<HTMLFieldSetElement>(null);
   const returnRef=useRef<{id:string;index:number;top:number}|null>(null);
-  const restoreRef=useRef<{id:string;top:number|null}|null>(null);
+  const restoreRef=useRef<{id:string;index:number;top:number|null}|null>(null);
   const latestRequest=useRef<symbol>(Symbol());
+  const skipQueryRef=useRef('');
+  const actionInFlightRef=useRef(false);
   const inDetail=detail!==undefined;
+  const listControlsDisabled=busy||listLoading;
 
   useEffect(()=>{
-    setPending(true);setOffset(0);setIds([]);setSelecting(false);
-    returnRef.current=null;restoreRef.current=null;
+    setPending(true);setOffset(0);setIds([]);setSelecting(false);setPage(undefined);
+    returnRef.current=null;restoreRef.current=null;setError('');
   },[token]);
 
   useEffect(()=>{
     if(inDetail)return;
-    let active=true;
+    const queryKey=`${token}|${pending}|${offset}`;
+    if(skipQueryRef.current===queryKey){skipQueryRef.current='';return;}
+    let cancelled=false;
     const seq=Symbol();
     latestRequest.current=seq;
+    const restore=restoreRef.current;
+    setListLoading(true);
+    setPage(undefined);
     setError('');
-    history(token,{kind:'list',pending,offset}).then(result=>{if(active&&latestRequest.current===seq)setPage(result);}).catch(e=>{if(active&&latestRequest.current===seq)setError(message(e));});
-    return ()=>{active=false;};
+    void (async()=>{
+      try{
+        let targetOffset=offset;
+        let result=await history(token,{kind:'list',pending,offset:targetOffset});
+        if(restore){
+          while(!result.items.length&&targetOffset>0){
+            targetOffset=Math.max(0,targetOffset-20);
+            result=await history(token,{kind:'list',pending,offset:targetOffset});
+          }
+        }
+        if(cancelled||latestRequest.current!==seq)return;
+        if(targetOffset!==offset){
+          skipQueryRef.current=`${token}|${pending}|${targetOffset}`;
+          setOffset(targetOffset);
+        }
+        setPage(result);
+      }catch(e){
+        if(cancelled||latestRequest.current!==seq)return;
+        setPage(undefined);
+        setError(message(e));
+      }finally{
+        if(!cancelled&&latestRequest.current===seq)setListLoading(false);
+      }
+    })();
+    return ()=>{cancelled=true;};
   },[token,pending,offset,listEpoch,inDetail]);
 
   useLayoutEffect(()=>{
     if(detail||!page||!restoreRef.current)return;
-    const {id,top}=restoreRef.current;
-    restoreRef.current=null;
+    const {id,index,top}=restoreRef.current;
     const container=rootRef.current;
-    const target=(id&&container?.querySelector<HTMLButtonElement>(`[data-session-id="${CSS.escape(id)}"] .history-open-detail`))
-      || container?.querySelector<HTMLButtonElement>('.history-open-detail')
-      || container?.querySelector<HTMLButtonElement>('button');
+    if(!container)return;
+    const cards=Array.from(container.querySelectorAll<HTMLElement>('.history-record'));
+    const byId=id?container.querySelector<HTMLButtonElement>(`[data-session-id="${CSS.escape(id)}"] .history-open-detail`):null;
+    const fallbackCard=cards.length?cards[Math.min(Math.max(index,0),cards.length-1)]:undefined;
+    const target=byId
+      || fallbackCard?.querySelector<HTMLButtonElement>('.history-open-detail')
+      || container.querySelector<HTMLButtonElement>('.history-compact-empty button, .history-pagination button, button');
     if(!target)return;
+    restoreRef.current=null;
     target.focus({preventScroll:true});
     if(top===null)return;
-    const card=target.closest<HTMLElement>('.history-record')??target;
-    const main=card.closest('main');
+    const card=target.closest<HTMLElement>('.history-record');
+    if(!card)return;
     const delta=card.getBoundingClientRect().top-top;
     if(Math.abs(delta)<2)return;
+    const main=card.closest<HTMLElement>('main.app-main')??card.closest('main');
     if(main&&main.scrollHeight>main.clientHeight)main.scrollBy(0,delta);else window.scrollBy(0,delta);
   },[page,detail]);
 
   function switchScope(nextPending:boolean){
-    if(pending===nextPending)return;
-    setPending(nextPending);setOffset(0);setIds([]);setSelecting(false);
+    if(pending===nextPending||listControlsDisabled)return;
+    skipQueryRef.current='';
+    setPending(nextPending);setOffset(0);setIds([]);setSelecting(false);setPage(undefined);
+    setListLoading(true);setError('');
     returnRef.current=null;restoreRef.current=null;
   }
 
-  function openDetail(id:string,index:number,button:HTMLButtonElement){
-    returnRef.current={id,index,top:button.getBoundingClientRect().top};
-    setBusy(true);setError('');
-    void history(token,{kind:'detail',id}).then(setDetail).catch(e=>setError(message(e))).finally(()=>setBusy(false));
+  function changePage(nextOffset:number){
+    if(listControlsDisabled||nextOffset===offset)return;
+    setPage(undefined);setListLoading(true);setError('');
+    setOffset(Math.max(0,nextOffset));
   }
 
-  async function closeDetail(){
-    const anchor=returnRef.current;
+  function openDetail(id:string,index:number,button:HTMLButtonElement){
+    if(actionInFlightRef.current||listControlsDisabled)return;
+    actionInFlightRef.current=true;
+    const card=button.closest<HTMLElement>('.history-record');
+    returnRef.current={id,index,top:card?card.getBoundingClientRect().top:button.getBoundingClientRect().top};
     setBusy(true);setError('');
+    void history(token,{kind:'detail',id})
+      .then(d=>{setDetail(d);})
+      .catch(e=>{returnRef.current=null;setError(message(e));})
+      .finally(()=>{setBusy(false);actionInFlightRef.current=false;});
+  }
+
+  function closeDetail(){
+    if(actionInFlightRef.current)return;
+    actionInFlightRef.current=true;
     try{
-      let targetOffset=offset;
-      let result=await history(token,{kind:'list',pending,offset:targetOffset});
-      while(targetOffset>0&&!result.items.length){
-        targetOffset=Math.max(0,targetOffset-20);
-        result=await history(token,{kind:'list',pending,offset:targetOffset});
-      }
-      const items=result.items;
-      const found=anchor?items.find(item=>item.id===anchor.id):undefined;
-      const fallback=items.length?items[Math.min(Math.max(anchor?.index??0,0),items.length-1)]:undefined;
-      restoreRef.current={id:(found??fallback)?.id??'',top:anchor?.top??null};
-      latestRequest.current=Symbol();
-      setPage(result);
-      setOffset(targetOffset);
-      setDetail(undefined);
+      const anchor=returnRef.current;
       returnRef.current=null;
-    }catch(e){setError(message(e));}
-    finally{setBusy(false);}
+      restoreRef.current=anchor?{...anchor}:null;
+      setError('');
+      setPage(undefined);
+      setListLoading(true);
+      setDetail(undefined);
+    }finally{
+      actionInFlightRef.current=false;
+    }
   }
 
   function exitSelection(){
@@ -221,17 +265,17 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
     setError('');setIds(next);
   }
 
-  if(detail)return <SessionRecord token={token} key={`${detail.id}:${detail.version}`} detail={detail} close={()=>void closeDetail()} reload={setDetail}/>;
+  if(detail)return <SessionRecord token={token} key={`${detail.id}:${detail.version}`} detail={detail} listError={error} close={closeDetail} reload={d=>{setError('');setDetail(d);}}/>;
 
   const compactEmpty=pending&&!!page&&!page.items.length;
   const showExportMode=selecting&&!pending&&!!exporter;
 
-  return <fieldset ref={rootRef} disabled={busy} className="stack history">
+  return <fieldset ref={rootRef} disabled={listControlsDisabled} className="stack history">
     {compactEmpty ? <div className="panel row history-compact-empty">
       <span className="muted">没有待填写的次日反馈。</span>
       <span className="spacer" />
       <button onClick={()=>switchScope(false)}>查看训练历史</button>
-      <button onClick={()=>setListEpoch(value=>value+1)} aria-label="刷新待反馈">刷新</button>
+      <button onClick={()=>setListEpoch(value=>value+1)} aria-label="刷新待反馈" disabled={listControlsDisabled}>刷新</button>
     </div> : <>
     <div className="history-toolbar">
       <div className="section-heading"><h2>{pending?'待反馈':'训练历史'}</h2>
@@ -241,7 +285,7 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
           <button aria-pressed={pending} onClick={()=>switchScope(true)}>待反馈</button>
           <button aria-pressed={!pending} onClick={()=>switchScope(false)}>训练历史</button>
         </div>
-        {!pending&&exporter&&!selecting&&<button onClick={()=>{setIds([]);setError('');setSelecting(true);}}>导出记录</button>}
+        {!pending&&exporter&&!selecting&&<button onClick={()=>{setIds([]);setError('');setSelecting(true);}} disabled={listControlsDisabled}>导出记录</button>}
       </div>
     </div>
     {showExportMode && <div className="panel export-select-bar" role="region" aria-label="导出记录范围选择">
@@ -255,9 +299,9 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
       </div>
     </div>}
     </>}
-    {error && <p role="alert">{error}</p>}
+    {error && <div className="panel stack history-list-error"><p role="alert">{error}</p><div><button onClick={()=>setListEpoch(value=>value+1)} disabled={listControlsDisabled}>重新读取列表</button></div></div>}
     {page && !page.items.length && !pending && <p className="panel history-empty">没有已结束的训练。</p>}
-    {!page && <p className="muted" role="status">正在读取列表…</p>}
+    {listLoading && <p className="muted" role="status">正在读取列表…</p>}
     {!!page?.items.length && <div className="history-list" role="list" aria-label={pending?'待反馈记录':'训练历史记录'}>
       {page.items.map((row,index)=><article className="panel history-record" data-exportable={showExportMode || undefined} data-session-id={row.id} key={row.id} role="listitem">
         {showExportMode && <label className="history-export-check">
@@ -274,7 +318,7 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
           {pending?'填写反馈':'查看详情'}</button>
       </article>)}
     </div>}
-    <div className="row history-pagination">{offset>0&&<button onClick={()=>setOffset(Math.max(0,offset-20))}>上一页</button>}{page?.more&&<button onClick={()=>setOffset(offset+20)}>下一页</button>}</div>
+    <div className="row history-pagination">{offset>0&&<button disabled={listControlsDisabled} onClick={()=>changePage(offset-20)}>上一页</button>}{page?.more&&<button disabled={listControlsDisabled} onClick={()=>changePage(offset+20)}>下一页</button>}</div>
     {showExportMode&&ids.length>0&&exporter&&<div className="history-export-region"><EditScope.Provider value="export">{exporter(ids)}</EditScope.Provider></div>}
   </fieldset>;
 }

@@ -53,13 +53,17 @@ function validateActual(rows: Row[], step: Step, alternate: boolean): string {
   return '';
 }
 
+function hasEnteredRows(rows: Row[]): boolean {
+  return rows.some(row => row.amount.trim() !== '' || row.note.trim() !== '');
+}
+
 function Home({ plans, openPlans, preview }: {
   plans: HomePlan[];
   openPlans: () => void;
   preview: (revision: string) => void;
 }) {
   return <section className="training-home stack">
-    <div className="section-heading"><h2>今天练什么？</h2><p>先核对完整处方，再开始训练。</p></div>
+    <div className="section-heading"><h2>今天练什么？</h2><p>先核对训练内容，确认训练内容后开始。</p></div>
     {plans.length > 0 ? <>
       <div className="plan-launch-list">{plans.map(plan => <article className="panel plan-launch" key={plan.revision}>
         <span className="launch-icon"><Play /></span>
@@ -133,6 +137,9 @@ function Runner({ session: s, round, cancelRound, send }: {
       setError(problem);
       return;
     }
+    if (!isManual && hasEnteredRows(sourceRows) && !confirm(`保存为「${outcomes[target]}」将丢弃已填写的实际完成输入。确定继续？取消可返回并保留这些输入。`)) {
+      return;
+    }
     const actual: Actual[] = isManual ? sourceRows.map(row => ({
       unit: step.unit,
       value: row.amount.trim() ? Number(row.amount) : null,
@@ -148,12 +155,14 @@ function Runner({ session: s, round, cancelRound, send }: {
   }
 
   function completeAsPlanned() {
-    if (rows.length && !confirm('改为「按计划完成」将清空已填写的实际完成量，确定继续？')) return;
     submitOutcome('completed', []);
   }
 
   function chooseOutcome(value: Outcome) {
     setError('');
+    if (value === 'not_completed' && (outcome === 'partial' || outcome === 'exceeded') && hasEnteredRows(rows)) {
+      if (!confirm('改为「未完成」后，保存结果将不写入已填写的实际完成输入。确定切换吗？取消可继续当前录入。')) return;
+    }
     setOutcome(value);
     if ((value === 'partial' || value === 'exceeded') && !rows.length) {
       setRows([{ amount: '', side: '', note: '', order: step.sets[0]?.order ?? 1 }]);
@@ -175,7 +184,7 @@ function Runner({ session: s, round, cancelRound, send }: {
     {s.previous && <p className="muted">凌晨 02:00 后，早于当天的未结束训练会标记为前一天训练；继续执行仍按 {s.date} 记录。</p>}
     {paused && <section className="panel stack state-panel">
       <h3>训练已暂停</h3>
-      <p className="muted">暂停于 {s.pausedAt ? new Date(s.pausedAt).toLocaleString() : '未记录'}。暂停不会保存未提交的输入，恢复后可继续当前位置。</p>
+      <p className="muted">暂停于 {s.pausedAt ? new Date(s.pausedAt).toLocaleString() : '未记录'}。暂停不会保存未提交的输入，恢复后可继续当前训练步骤。</p>
     </section>}
     {abort && <section className="panel stack abort-panel">
       <h3>中止后不能恢复</h3>
@@ -213,7 +222,7 @@ function Runner({ session: s, round, cancelRound, send }: {
           <div className="outcome-quick stack">
             <div className="row outcome-primary-row">
               <button type="button" className="primary outcome-complete-button" onClick={completeAsPlanned}><Check />按计划完成</button>
-              <span className="muted-small">一键记录并停在当前位置</span>
+              <span className="muted-small">一键记录并停在当前步骤</span>
             </div>
             <div className="row outcome-secondary" role="group" aria-label="其他完成情况">
               {(['exceeded', 'partial', 'not_completed'] as Outcome[]).map(value => <button
@@ -226,6 +235,9 @@ function Runner({ session: s, round, cancelRound, send }: {
             </div>
           </div>
           {outcome === 'not_completed' && <p className="muted">未完成不会生成实际完成量，可填写本次备注后保存结果。</p>}
+          {outcome === 'not_completed' && hasEnteredRows(rows) && <p className="inspector-stale-note" role="status">
+            仍保留 {rows.length} 行尚未保存的实际完成输入；保存「未完成」前会再次要求确认丢弃，也可切回「超额完成」或「部分完成」继续编辑。
+          </p>}
           {manual && <>
             <h3>实际完成记录（每行一组或一侧）</h3>
             {alternate && <p className="muted">同一计划组只能选择总次数或分别记录左右，不会自动补齐另一侧；未记录的起始侧保持未知。</p>}
@@ -254,14 +266,14 @@ function Runner({ session: s, round, cancelRound, send }: {
           <textarea aria-label="本次动作备注" value={note} onChange={e => setNote(e.target.value)} placeholder="本次动作备注（可选，保留原文）" />
           {error && <p role="alert">{error}</p>}
           {outcome !== 'completed' && <div className="record-actions"><button className="primary" disabled={manual && rows.length === 0} onClick={() => submitOutcome(outcome)}>
-            <Check />保存结果（停在当前位置）
+            <Check />保存结果（停在当前步骤）
           </button></div>}
         </>}
         {step.group && !paused && !abort && !s.proposed && <div>
           {!round && <button disabled={dirty} onClick={() => send({ kind: 'previewRound' })}>预览整轮确认</button>}
           {round && <section className="panel stack round-preview">
             <h3>整轮确认预览</h3>
-            <p className="muted">只确认以下尚未记录的位置；确认后如需修改须整批撤回。</p>
+            <p className="muted">只确认以下尚未记录的训练步骤；确认后如需修改须整批撤回。</p>
             {round.steps.map(item => <Prescription key={item.position} step={item} />)}
             <div className="row">
               <button className="primary" disabled={dirty} onClick={() => send({ kind: 'confirmRound', token: round.token })}>全部按计划完成</button>
@@ -399,6 +411,8 @@ export function Training({ token, plans, history, focus }: {
         <div><button className="primary" onClick={() => void send({ kind: 'home' })}>返回训练首页</button></div>
       </section>}
     </fieldset>
-    <div key={historyEpoch} className="stack">{history?.(active)}</div>
+    <fieldset disabled={busy} className="stack" aria-label="训练历史与反馈">
+      <div key={historyEpoch} className="stack">{history?.(active)}</div>
+    </fieldset>
   </div>;
 }

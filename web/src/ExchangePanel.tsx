@@ -127,7 +127,7 @@ function TemplateTools({ token, actions }: { token: string; actions: PlanSave })
       </button>
       <Button disabled={disabled} onClick={() => readTemplate(true)}><Copy />复制 {label}</Button>
     </div>
-    <p className="muted">空白模板只含一个示例动作。导入前请在 JSON 中填写动作引用和处方。Markdown 仅供阅读。</p>
+    <p className="muted">空白模板只含一个示例动作。导入前请在 JSON 中填写动作引用和计划训练量。Markdown 仅供阅读。</p>
     <SaveResult actions={actions} source="template" />
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert">{error}</p>}
@@ -136,10 +136,11 @@ function TemplateTools({ token, actions }: { token: string; actions: PlanSave })
   </div>;
 }
 
-function PlanExportCard({ preview, actions, close }: {
+function PlanExportCard({ preview, actions, close, matchesSelection }: {
   preview: PlanExportPreview;
   actions: PlanSave;
   close: () => void;
+  matchesSelection: boolean;
 }) {
   const { busy, save } = actions;
   return <section className="panel stack" aria-label="计划导出预览">
@@ -161,6 +162,9 @@ function PlanExportCard({ preview, actions, close }: {
       {preview.missingImages.length > 0 ? ` · 缺失 ${preview.missingImages.length} 张（已在文件中标记，不替代）` : ''}
       {' · '}{preview.originalFileName ? `随附导入原件 ${preview.originalFileName}` : '无随附原件'}
     </p>
+    {!matchesSelection && <p className="inspector-stale-note" role="status">
+      当前选择的导出计划或用途已改变。下方仍是上一次生成的预览，仅供对照查看，不能直接保存；请按当前选择点击「预览导出范围」，或收起本预览。
+    </p>}
     {preview.warnings.map((warning, index) => <p className="danger" key={index}>{warning}</p>)}
     <details>
       <summary>查看 ZIP 包内文件（{preview.files.length} 项）</summary>
@@ -173,9 +177,9 @@ function PlanExportCard({ preview, actions, close }: {
       <pre style={{ whiteSpace: 'pre-wrap', maxHeight: '22rem', overflow: 'auto' }}>{preview.markdownText}</pre>
     </details>
     <div className="row">
-      <button disabled={busy} onClick={() => save('json', preview)}>另存 JSON</button>
-      <button disabled={busy} onClick={() => save('md', preview)}>另存 Markdown</button>
-      <button className="primary" disabled={busy} onClick={() => save('zip', preview)}>另存可移植 ZIP 包（含原件与图片）</button>
+      <button disabled={busy || !matchesSelection} onClick={() => save('json', preview)}>另存 JSON</button>
+      <button disabled={busy || !matchesSelection} onClick={() => save('md', preview)}>另存 Markdown</button>
+      <button className="primary" disabled={busy || !matchesSelection} onClick={() => save('zip', preview)}>另存可移植 ZIP 包（含原件与图片）</button>
       <button disabled={busy} onClick={close}>收起预览</button>
     </div>
     <SaveResult actions={actions} source="plan" />
@@ -194,6 +198,11 @@ export function PlanExchange({ token, reload, plans, builtins }: {
   const builtin = builtins.some(item => item.revisionId === revisionId);
   const [intent, setIntent] = useState<PlanExportIntent>('new');
   const [pendingImport, setPendingImport] = useState<PendingImport | null>(null);
+  const [rejectedImport, setRejectedImport] = useState<{
+    fileName: string;
+    errors: PlanImportPreview['issues'];
+    warnings: PlanImportPreview['warnings'];
+  } | null>(null);
   const [exportPreview, setExportPreview] = useState<PlanExportPreview | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -202,6 +211,10 @@ export function PlanExchange({ token, reload, plans, builtins }: {
   useDirty(busy || Boolean(pendingImport) || Boolean(exportPreview));
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const effectiveIntent: PlanExportIntent = builtin ? 'new' : intent;
+  const exportMatchesSelection = Boolean(exportPreview)
+    && exportPreview?.revisionId === revisionId
+    && exportPreview?.intent === effectiveIntent;
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -217,6 +230,15 @@ export function PlanExchange({ token, reload, plans, builtins }: {
       setBusy(true);
       setResult(null);
       const source = preview ? 'plan' : 'template';
+      if (preview && (preview.revisionId !== revisionId || preview.intent !== effectiveIntent)) {
+        setResult({
+          source: 'plan',
+          path: null,
+          error: '当前选择的计划或导出用途与这份预览不一致，旧预览不能保存。请按当前选择重新预览导出范围。',
+        });
+        setBusy(false);
+        return;
+      }
       try {
         const path = await savePlanFile(token, format, preview);
         setResult({ source, path, error: '' });
@@ -243,6 +265,7 @@ export function PlanExchange({ token, reload, plans, builtins }: {
   function discardImport() {
     if (pendingImport && !confirm('确定放弃这份尚未确认导入的计划文件？不会保存任何内容。')) return;
     setPendingImport(null);
+    setRejectedImport(null);
   }
 
   function closeExport() {
@@ -253,16 +276,30 @@ export function PlanExchange({ token, reload, plans, builtins }: {
   function chooseFile(file: File | undefined) {
     if (!file) return;
     if (pendingImport && !confirm('选择新文件后，只有新文件校验成功才会替换当前导入预览；取消或失败时原预览保留。确定选择新文件？')) return;
+    setRejectedImport(null);
+    setOpen(true);
     void run(async () => {
       if (file.size > MAX_IMPORT_BYTES) {
-        setError('文件过大，请选择不超过 4 MiB 的计划文件。');
+        setRejectedImport({
+          fileName: file.name,
+          errors: [{ severity: 'error', code: 'too_large', path: '', itemId: null, field: null, message: '文件过大，请选择不超过 4 MiB 的计划文件。' }],
+          warnings: [],
+        });
         return;
       }
       const bytes = await fileBytes(file);
       const sha256 = await sha256Hex(new Uint8Array(bytes));
       const preview = await previewPlanImport(token, file.name, bytes);
+      if (!preview.valid) {
+        setRejectedImport({
+          fileName: file.name,
+          errors: preview.issues.filter(issue => issue.severity === 'error'),
+          warnings: [...preview.warnings, ...preview.issues.filter(issue => issue.severity !== 'error')],
+        });
+        return;
+      }
       setPendingImport({ fileName: file.name, bytes, sha256, preview });
-      setOpen(true);
+      setRejectedImport(null);
     });
   }
 
@@ -302,13 +339,15 @@ export function PlanExchange({ token, reload, plans, builtins }: {
           </label>
           <label className="field">
             <span>导出用途</span>
-            <select value={builtin ? 'new' : intent} disabled={busy || builtin} onChange={event => { setIntent(event.target.value as PlanExportIntent); }}>
+            <select value={effectiveIntent} disabled={busy || builtin} onChange={event => { setIntent(event.target.value as PlanExportIntent); }}>
               <option value="new">导出为新计划（不含目标编号，可导入为独立草稿）</option>
               <option value="upgrade">导出为升级提案（绑定当前已启用计划）</option>
             </select>
           </label>
           <button disabled={busy || !revisionId} onClick={() => run(async () => {
-            const preview = await previewPlanExport(token, revisionId, builtin ? 'new' : intent);
+            const targetRevision = revisionId;
+            const targetIntent = effectiveIntent;
+            const preview = await previewPlanExport(token, targetRevision, targetIntent);
             if (result?.source === 'plan') setResult(null);
             setExportPreview(preview);
           })}>预览导出范围</button>
@@ -316,6 +355,20 @@ export function PlanExchange({ token, reload, plans, builtins }: {
       </div>
 
       <TemplateTools token={token} actions={actions} />
+
+      {rejectedImport && <section className="panel stack rejected-import-panel" aria-label="新文件导入未通过">
+        <div className="row">
+          <h3>新文件「{rejectedImport.fileName}」未通过校验</h3>
+          <span className="spacer" />
+          <button disabled={busy} onClick={() => setRejectedImport(null)}>关闭提示</button>
+        </div>
+        <p className="danger" role="alert">本次文件校验未通过，未保存任何内容。</p>
+        <p>{pendingImport
+          ? '本次文件未替换原导入预览。下方原有的有效导入预览已保留，可继续处理或确认保存。'
+          : '本次文件未生成导入预览，请修正文件后重新选择。'}</p>
+        <IssueList title="需要解决的问题" issues={rejectedImport.errors} />
+        <IssueList title="警告与提示" issues={rejectedImport.warnings} />
+      </section>}
 
       {pendingImport && <section className="panel stack" aria-label="导入计划预览">
         <div className="row">
@@ -338,6 +391,7 @@ export function PlanExchange({ token, reload, plans, builtins }: {
             void run(async () => {
               await confirmPlanImport(token, item.fileName, item.bytes, item.sha256);
               setPendingImport(null);
+              setRejectedImport(null);
               await reload();
               setNotice('计划已作为草稿导入，原始文件已一并保留；尚未启用。');
             });
@@ -345,7 +399,7 @@ export function PlanExchange({ token, reload, plans, builtins }: {
         </div>
       </section>}
 
-      {exportPreview && <PlanExportCard preview={exportPreview} actions={actions} close={closeExport} />}
+      {exportPreview && <PlanExportCard preview={exportPreview} actions={actions} close={closeExport} matchesSelection={exportMatchesSelection} />}
     </div>
   </section>;
 }
@@ -434,7 +488,7 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
           {session.unreviewedExercises.length > 0 && <p className="muted-small">开练时未审核：{session.unreviewedExercises.join('、')}</p>}
         </div>)}
       </div>
-      <p className="muted">包含动作指导、处方、实际结果、备注原话、反馈、审核和管理事件、撤回记录及外部理由。分享前请核对接收方。</p>
+      <p className="muted">包含动作指导、计划训练量、实际结果、备注原话、反馈、审核和管理事件、撤回记录及外部理由。分享前请核对接收方。</p>
       <details>
         <summary>查看 Markdown 导出内容</summary>
         <pre style={{ whiteSpace: 'pre-wrap', maxHeight: '24rem', overflow: 'auto' }}>{preview.markdownText}</pre>

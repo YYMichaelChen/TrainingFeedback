@@ -2744,11 +2744,12 @@ fn evaluate_draft(
 }
 
 impl Store {
-    /// Lightweight home cards: expanded step count and body areas from stored occurrences,
-    /// without loading guidance or image payloads.
+    /// Lightweight home cards: expanded step count and body areas extracted by SQLite JSON
+    /// functions, never reading occurrences_json into Rust or deserializing guidance pins.
     pub fn home_plan_summaries(&self) -> StoreResult<Vec<(String, String, usize, Vec<String>)>> {
         let mut stmt = self.conn.prepare(
-            "SELECT r.id, r.name, r.occurrences_json \
+            "SELECT r.id, r.name, \
+                    (SELECT COUNT(*) FROM json_each(r.occurrences_json)) AS step_count \
              FROM training_plan_revision r \
              WHERE r.status = 'active' \
              ORDER BY r.activated_at DESC, r.name",
@@ -2757,31 +2758,43 @@ impl Store {
             Ok((
                 row.get::<_, String>(0)?,
                 row.get::<_, String>(1)?,
-                row.get::<_, String>(2)?,
+                row.get::<_, i64>(2)? as usize,
             ))
         })?;
-        let mut out = Vec::new();
+        let mut summaries = Vec::new();
         for row in rows {
-            let (id, name, occurrences_json) = row?;
-            let occurrences: Vec<Value> = serde_json::from_str(&occurrences_json)?;
-            let mut areas: Vec<String> = Vec::new();
-            for occurrence in &occurrences {
-                if let Some(list) = occurrence
-                    .get("exercise")
-                    .and_then(|ex| ex.get("bodyAreas"))
-                    .and_then(Value::as_array)
-                {
-                    for area in list.iter().filter_map(Value::as_str) {
-                        if !area.is_empty() && !areas.iter().any(|a| a == area) {
-                            areas.push(area.to_owned());
-                        }
-                    }
-                }
-            }
-            let step_count = occurrences.len();
-            out.push((id, name, step_count, areas));
+            summaries.push(row?);
         }
-        Ok(out)
+
+        let mut area_stmt = self.conn.prepare(
+            "SELECT r.id, area.value \
+             FROM training_plan_revision r \
+             JOIN json_each(r.occurrences_json) AS step \
+             JOIN json_each(json_extract(step.value, '$.exercise.bodyAreas')) AS area \
+             WHERE r.status = 'active' \
+               AND typeof(area.value) = 'text' \
+               AND trim(area.value) <> '' \
+             ORDER BY r.id, CAST(step.key AS INTEGER), CAST(area.key AS INTEGER)",
+        )?;
+        let area_rows = area_stmt.query_map([], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })?;
+        let mut areas_by_id = std::collections::HashMap::<String, Vec<String>>::new();
+        for row in area_rows {
+            let (id, area) = row?;
+            let entry = areas_by_id.entry(id).or_default();
+            if !entry.iter().any(|existing| existing == &area) {
+                entry.push(area);
+            }
+        }
+
+        Ok(summaries
+            .into_iter()
+            .map(|(id, name, step_count)| {
+                let areas = areas_by_id.remove(&id).unwrap_or_default();
+                (id, name, step_count, areas)
+            })
+            .collect())
     }
 
     /// Active revisions for the training home selector: (revision_id, name, public_version).
