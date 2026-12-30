@@ -727,9 +727,7 @@ pub fn list_exercises(store: &Store, search: &Search) -> StoreResult<Page> {
             }
         }
         if let Some(area) = area {
-            if !record.pin.body_areas.iter().any(|a| a == area)
-                && !record.secondary_areas.iter().any(|a| a == area)
-            {
+            if !record.pin.body_areas.iter().any(|a| a == area) {
                 return false;
             }
         }
@@ -843,10 +841,9 @@ pub fn list_exercise_facets(store: &Store) -> StoreResult<ExerciseFacets> {
     let mut families: BTreeMap<String, usize> = BTreeMap::new();
     for record in &records {
         for area in &record.pin.body_areas {
-            areas.entry(area.clone()).or_default().1 += 1;
-        }
-        for area in record.pin.body_areas.iter().chain(&record.secondary_areas) {
-            areas.entry(area.clone()).or_default().0 += 1;
+            let counts = areas.entry(area.clone()).or_default();
+            counts.0 += 1;
+            counts.1 += 1;
         }
         *positions
             .entry(position_key(record.pin.classification.starting_position_class).to_owned())
