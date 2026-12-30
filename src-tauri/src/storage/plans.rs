@@ -1320,7 +1320,8 @@ fn diff_sets(
     path: &str,
     before: &[Dose],
     after: &[Dose],
-    unit: Unit,
+    before_unit: Unit,
+    after_unit: Unit,
 ) {
     let old_sets: BTreeMap<u32, &Dose> = before.iter().map(|s| (s.order, s)).collect();
     let new_sets: BTreeMap<u32, &Dose> = after.iter().map(|s| (s.order, s)).collect();
@@ -1336,7 +1337,7 @@ fn diff_sets(
                 format!("{label} → 第 {order} 组：已移除"),
                 json!(old.value),
                 Value::Null,
-                dose_value_text(old.value, unit),
+                dose_value_text(old.value, before_unit),
                 "已移除",
             );
         }
@@ -1354,7 +1355,7 @@ fn diff_sets(
                 Value::Null,
                 json!(new.value),
                 "未包含",
-                dose_value_text(new.value, unit),
+                dose_value_text(new.value, after_unit),
             );
             continue;
         };
@@ -1368,8 +1369,8 @@ fn diff_sets(
                 format!("{label} → 第 {order} 组数值"),
                 json!(old.value),
                 json!(new.value),
-                dose_value_text(old.value, unit),
-                dose_value_text(new.value, unit),
+                dose_value_text(old.value, before_unit),
+                dose_value_text(new.value, after_unit),
             );
         }
         if old.rest_after_seconds != new.rest_after_seconds {
@@ -1696,6 +1697,7 @@ fn diff_prescriptions(before: Option<&Prescription>, after: &Prescription) -> Ve
                     &path,
                     &old_a.sets,
                     &new_a.sets,
+                    old_a.unit,
                     new_a.unit,
                 );
                 if old_a.rest_between_sides_seconds != new_a.rest_between_sides_seconds {
@@ -1981,7 +1983,9 @@ fn diff_members(
         diff_mode_and_unit(
             out, id, &old_label, &path, old.mode, new.mode, old.unit, new.unit,
         );
-        diff_sets(out, id, &old_label, &path, &old.sets, &new.sets, new.unit);
+        diff_sets(
+            out, id, &old_label, &path, &old.sets, &new.sets, old.unit, new.unit,
+        );
         if old.rest_after_seconds != new.rest_after_seconds {
             push_change(
                 out,
