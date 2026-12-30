@@ -3,10 +3,12 @@ import { ArrowLeft, BookOpen, Check, ChevronDown, Copy, History, Info, Layers, P
 import { getExercise, message, type ExerciseCard, type ExerciseDetail } from './desktop';
 import { useDirty } from './dirty';
 import { Guidance } from './Reader';
-import { STATUS_LABELS, PlanHistory, activatePlan, copyPlan, createPlan, discardPlan, emptyDraft, formatTimestamp, getPlan, listPlans, setBuiltinPlan, move, newAction, newDose, newGroup, newMember, previewPlan, savePlan, upgradePlan, listPlanRevisions, type PlanEditorData, type PlanIssue, type PlanListItem, type PlanPreview, type RawPlanDraft, type RawPlanItem, type BuiltinPlan, type LibrarySelection, type LibraryTarget } from './plans';
+import { STATUS_LABELS, PlanHistory, activatePlan, copyPlan, createPlan, discardPlan, emptyDraft, formatTimestamp, getPlan, setBuiltinPlan, move, newAction, newDose, newGroup, newMember, previewPlan, savePlan, upgradePlan, listPlanRevisions, type PlanEditorData, type PlanIssue, type PlanListItem, type PlanPreview, type RawPlanDraft, type RawPlanItem, type BuiltinPlan, type LibrarySelection, type LibraryTarget } from './plans';
 import { Modal, ExercisePicker, ItemCard, issueField, isStructuralEdit, type PickerTarget } from './PlanFields';
 import { ReadOnlyItem, DiffList, OccurrenceList } from './PlanViews';
+import { usePlanIndex } from './usePlanIndex';
 import './plans.css';
+import './planLayout.css';
 
 type InspectorTab = 'check' | 'diff' | 'preview';
 
@@ -30,8 +32,7 @@ interface PlansProps {
 }
 
 export function Plans({ token, selection, consume, openLibraryTarget, onEditorDraftChange, exchange }: PlansProps) {
-  const [plans, setPlans] = useState<PlanListItem[]>([]);
-  const [builtins, setBuiltins] = useState<BuiltinPlan[]>([]);
+  const { plans, builtins, refreshList } = usePlanIndex(token);
   const [createOpen, setCreateOpen] = useState(false);
   const [builtinBusy, setBuiltinBusy] = useState(false);
   const createMenuRef = useRef<HTMLDivElement>(null);
@@ -57,11 +58,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     label: '保存计划草稿', run: async () => Boolean(await saveCurrent()),
   } : undefined);
 
-  const refreshList = useCallback(async () => {
-    const { plans: rows, builtins: defaults } = await listPlans(token);
-    setPlans(rows);
-    setBuiltins(defaults);
-  }, [token]);
+
 
   const applyEditor = useCallback((data: PlanEditorData) => {
     draftSessionRef.current += 1;
@@ -151,8 +148,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setPreview(null);
     setCreateOpen(false);
     historyRef.current.clear();
-    listPlans(token)
-      .then(({ plans, builtins }) => { if (live) { setPlans(plans); setBuiltins(builtins); } })
+    refreshList(() => live)
       .catch(reason => { if (live) setError(message(reason)); })
       .finally(() => { if (live) { initializing.current = false; setBusy(false); } });
     return () => { live = false; };
@@ -181,7 +177,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setNotice('');
     setCreateOpen(false);
     void setBuiltinPlan(token, item.key, null)
-      .then(refreshList)
+      .then(() => refreshList())
       .then(() => setNotice(`已添加内置计划「${item.name}」。`))
       .catch(reason => setError(message(reason)))
       .finally(() => setBuiltinBusy(false));
@@ -195,7 +191,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setError('');
     setNotice('');
     void setBuiltinPlan(token, item.key, revisionId)
-      .then(refreshList)
+      .then(() => refreshList())
       .then(() => {
         if (active?.summary.revisionId === revisionId && !dirty) {
           setActive(null);
