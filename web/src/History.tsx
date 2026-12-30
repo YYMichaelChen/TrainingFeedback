@@ -278,7 +278,7 @@ export function History({token,exporter}:{token:string;exporter?:(ids:string[])=
       <button onClick={()=>setListEpoch(value=>value+1)} aria-label="刷新待反馈" disabled={listControlsDisabled}>刷新</button>
     </div> : <>
     <div className="history-toolbar">
-      <div className="section-heading"><h2>{pending?'待反馈':'训练历史'}</h2>
+      <div className="section-heading"><h2>{pending?'待反馈':'训练历史'}{pending && !!page?.items.length && ` · ${page.items.length}${page.more ? '+' : ''} 场（本页起）`}</h2>
         <p>{pending?'训练结束后可在此填写次日反馈。':showExportMode?'勾选要导出的训练记录后，在下方核对导出范围。':'查看已结束训练的详情与总用时；需要导出时点击「导出记录」。'}</p></div>
       <div className="history-toolbar-actions row">
         <div className="history-segments" role="group" aria-label="历史记录范围">
