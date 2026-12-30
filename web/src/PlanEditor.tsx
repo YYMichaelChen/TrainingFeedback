@@ -814,10 +814,25 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setNotice(messageText);
   }, [applyEditor]);
 
-  const loadPlan = useCallback(async (revisionId: string) => {
-    const data = await getPlan(token, revisionId);
-    applyEditor(data);
-  }, [token, applyEditor]);
+  const switching = useRef(false);
+  async function switchEditor(request: () => Promise<PlanEditorData>, notice = '') {
+    if (busy || switching.current) return;
+    switching.current = true;
+    const session = draftSessionRef.current;
+    setBusy(true);
+    setError('');
+    try {
+      const data = await request();
+      if (session !== draftSessionRef.current) return;
+      applyEditor(data);
+      setNotice(notice);
+    } catch (reason) {
+      setError(message(reason));
+    } finally {
+      switching.current = false;
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
     let live = true;
@@ -931,7 +946,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   }, [activeDraftKey, draft.name, active?.summary.displayName, onEditorDraftChange]);
 
   useEffect(() => {
-    if (!selection || handledSelection.current === selection) return;
+    if (busy || !selection || handledSelection.current === selection) return;
     handledSelection.current = selection;
     const { card, mode, target } = selection;
     const picked = { exerciseRef: card.exerciseRef, exerciseName: card.name };
@@ -998,7 +1013,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       updateDraft(current => ({ ...current, items: [...current.items, newAction(picked)] }), true);
       setNotice(`已将「${card.name}」追加到草稿末尾（尚未保存或启用）。`);
     }
-  }, [selection, active, activeDraftKey, draft, dirty, consume, openLocalDraft]);
+  }, [busy, selection, active, activeDraftKey, draft, dirty, consume, openLocalDraft]);
 
   function guardDirty(action: () => void) {
     if (dirty && !confirm('当前计划有未保存的修改。确定放弃这些修改并继续？取消可返回先保存草稿。')) return;
@@ -1057,7 +1072,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       applyEditor(data);
       const pending = data.issues.filter(issue => issue.severity === 'error').length;
       setNotice(pending ? `草稿已保存，还有 ${pending} 处需要解决的问题。` : '草稿已保存，可预览并启用。');
-      await refreshList();
+      await refreshList().catch(reason => setError('草稿已保存，列表刷新失败：' + message(reason)));
       return data;
     } catch (reason) {
       setError(`保存失败（当前检查与差异仍是上次保存的内容）：${message(reason)}`);
@@ -1098,9 +1113,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       return;
     }
     if (dirty && !confirm('确定放弃未保存的修改，恢复到上次保存的草稿？')) return;
-    void loadPlan(active.summary.revisionId)
-      .then(() => setNotice('已恢复到上次保存的草稿。'))
-      .catch(reason => setError(message(reason)));
+    void switchEditor(() => getPlan(token, active.summary.revisionId), '已恢复到上次保存的草稿。');
   }
 
   async function confirmActivate() {
@@ -1116,7 +1129,8 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       const summary = await activatePlan(token, active.summary.revisionId, active.summary.editVersion, preview.previewToken);
       setPreview(null);
       setNotice(`计划「${summary.displayName}」已启用。`);
-      await Promise.all([loadPlan(summary.revisionId), refreshList()]);
+      await Promise.all([getPlan(token, summary.revisionId).then(applyEditor), refreshList()])
+        .catch(reason => setError('计划已启用，刷新失败，请返回列表重新打开：' + message(reason)));
     } catch (reason) {
       setError(message(reason));
     } finally {
@@ -1230,14 +1244,14 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
             <p className="muted-small">{plan.occurrenceCount} 个训练步骤{!plan.isBuiltin ? ` · 更新于 ${formatTimestamp(plan.updatedAt)}` : ''}</p>
           </div>
           <div className="row plan-card-actions">
-            <button type="button" className="primary" disabled={busy} onClick={() => void loadPlan(plan.revisionId).catch(reason => setError(message(reason)))}>
+            <button type="button" className="primary" disabled={busy} onClick={() => void switchEditor(() => getPlan(token, plan.revisionId))}>
               {plan.status === 'draft' ? '继续编辑' : '查看详情'}
             </button>
-            {plan.status === 'active' && !plan.isBuiltin && <button type="button" title="修改计划会生成独立草稿，启用前原计划不变。" disabled={busy} onClick={() => void upgradePlan(token, plan.planId).then(applyEditor).catch(reason => setError(message(reason)))}>
+            {plan.status === 'active' && !plan.isBuiltin && <button type="button" title="修改计划会生成独立草稿，启用前原计划不变。" disabled={busy} onClick={() => void switchEditor(() => upgradePlan(token, plan.planId))}>
               修改计划
             </button>}
-            {plan.status === 'draft' && plan.activeRevisionId && <button type="button" disabled={busy} onClick={() => void loadPlan(plan.activeRevisionId!).catch(reason => setError(message(reason)))}>查看详情（已启用计划）</button>}
-            <button type="button" disabled={busy} onClick={() => void copyPlan(token, plan.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿，可继续编辑。'); }).catch(reason => setError(message(reason)))}>
+            {plan.status === 'draft' && plan.activeRevisionId && <button type="button" disabled={busy} onClick={() => void switchEditor(() => getPlan(token, plan.activeRevisionId!))}>查看详情（已启用计划）</button>}
+            <button type="button" disabled={busy} onClick={() => void switchEditor(() => copyPlan(token, plan.revisionId), '已复制为独立草稿，可继续编辑。')}>
               <Copy />复制并编辑
             </button>
             <details className="more-menu">
@@ -1274,8 +1288,8 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
         </div>
         <span className="spacer" />
         {active.summary.status === 'active' && <div className="row editor-summary-actions">
-          {!active.summary.isBuiltin && <button type="button" title="修改计划会生成独立草稿，启用前原计划不变。" disabled={busy} onClick={() => void upgradePlan(token, active.summary.planId).then(data => { applyEditor(data); setNotice('已进入修改草稿，启用前原计划不变。'); }).catch(reason => setError(message(reason)))}>修改计划</button>}
-          <button type="button" disabled={busy} onClick={() => guardDirty(() => { void copyPlan(token, active.summary.revisionId).then(data => { applyEditor(data); setNotice('已复制为独立草稿，可继续编辑。'); }).catch(reason => setError(message(reason))); })}><Copy />复制并编辑</button>
+          {!active.summary.isBuiltin && <button type="button" title="修改计划会生成独立草稿，启用前原计划不变。" disabled={busy} onClick={() => void switchEditor(() => upgradePlan(token, active.summary.planId), '已进入修改草稿，启用前原计划不变。')}>修改计划</button>}
+          <button type="button" disabled={busy} onClick={() => guardDirty(() => { void switchEditor(() => copyPlan(token, active.summary.revisionId), '已复制为独立草稿，可继续编辑。'); })}><Copy />复制并编辑</button>
           <details className="more-menu">
             <summary className="more-menu-summary">更多</summary>
             <div className="more-menu-panel">
