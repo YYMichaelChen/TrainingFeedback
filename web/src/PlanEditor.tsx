@@ -133,15 +133,22 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
 
   useEffect(() => {
     if (!createOpen) return;
+    const menu = createMenuRef.current;
+    const container = menu?.closest('[hidden]') ?? menu?.closest('.plans')?.parentElement;
+    const observer = new MutationObserver(() => {
+      if (menu?.closest('[hidden]')) setCreateOpen(false);
+    });
+    if (container) observer.observe(container, { attributes: true, attributeFilter: ['hidden'] });
     function onPointerDown(event: PointerEvent) {
       if (createMenuRef.current && !createMenuRef.current.contains(event.target as Node)) setCreateOpen(false);
     }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setCreateOpen(false);
+      if (event.key === 'Escape' && !menu?.closest('[hidden]')) setCreateOpen(false);
     }
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
     return () => {
+      observer.disconnect();
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
