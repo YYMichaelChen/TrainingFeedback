@@ -17,9 +17,9 @@
   .plans .editor-aside {
     order: -1;
     position: static;
-    max-height: none;
-    overflow: visible;
-    scrollbar-gutter: auto;
+    max-height: 38vh;
+    overflow: auto;
+    scrollbar-gutter: stable;
   }
 }
 
