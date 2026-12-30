@@ -385,7 +385,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
   onPatch: (patch: Partial<RawPlanItem>, structural?: boolean) => void;
   onRemove: () => void;
   onMove: (delta: number) => void;
-  onDissolve: (remaining: RawMember) => void;
+  onDissolve: (remaining: RawMember[]) => void;
   onPick: (target: PickerTarget) => void;
   onInspect: (exerciseRef: string) => void;
   getThumb: (exerciseRef?: string | null) => ExerciseCard['thumbnail'] | null;
@@ -441,9 +441,9 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
 
   function removeMember(memberId: string) {
     if (members.length <= 2) {
-      if (!confirm('动作组至少需要两名成员。移除后将解散该组并把剩余成员转为独立动作，确定继续？取消可保留组。')) return;
+      if (!confirm('动作组至少需要两名成员。移除后将解散该组并把剩余成员转为独立动作，组名、组备注、过渡、轮次和组间设置不再适用。请重新核对侧别和休息。确定继续？取消可保留组。')) return;
       const remaining = members.find(member => member.id !== memberId);
-      if (remaining) onDissolve(remaining);
+      if (remaining) onDissolve([remaining]);
       return;
     }
     onPatch({ members: members.filter(member => member.id !== memberId) }, true);
@@ -473,7 +473,12 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
       </select>
       <span className="spacer" />
       <OrderButtons index={index} count={count} onMove={onMove} label="动作组" />
-      <button type="button" onClick={onRemove}><Trash />解散组</button>
+      <button type="button" disabled={!members.length} onClick={() => {
+        if (confirm('解散后按当前顺序保留每个成员一次，转为独立动作。组名、组备注、过渡、轮次和组内侧序不再适用。请重新核对侧别和休息。确定解散？')) onDissolve(members);
+      }}>解散组</button>
+      <button type="button" onClick={() => {
+        if (confirm('确定删除整个动作组及其所有成员？保存前可撤销。')) onRemove();
+      }}><Trash />删除整组</button>
     </div>
     {myIssues.length > 0 && <p className="danger">{myIssues.map(issue => issue.message).join('；')}</p>}
     {mixedSequenceConflict && <p className="danger">同侧顺序仅允许组内全部为“分侧完成”成员；请调整成员执行方式或改用“逐个成员完成”。</p>}
@@ -1330,9 +1335,15 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
             onMove={delta => updateDraft(current => ({ ...current, items: move(current.items, index, delta) }), true)}
             onDissolve={remaining => updateDraft(current => ({
               ...current,
-              items: current.items.map(entry => entry.id === item.id
-                ? { ...newAction(remaining.exerciseRef ? { exerciseRef: remaining.exerciseRef, exerciseName: remaining.exerciseName ?? '' } : undefined), ...remaining, kind: 'action' as const, phase: entry.kind === 'group' ? entry.phase ?? null : null }
-                : entry),
+              items: current.items.flatMap(entry => {
+                if (entry.id !== item.id || entry.kind !== 'group') return [entry];
+                return remaining.map((member, i): RawPlanItem => ({
+                  ...member, kind: 'action', phase: entry.phase ?? null,
+                  firstSide: member.mode === 'separate_sides' ? entry.firstSide ?? null : null,
+                  restBetweenSidesSeconds: member.mode === 'separate_sides' ? entry.restBetweenSidesSeconds ?? '' : '',
+                  restAfterSeconds: i === remaining.length - 1 ? entry.restAfterSeconds ?? '' : member.restAfterSeconds,
+                }));
+              }),
             }), true)}
             onPick={setPicker}
             onInspect={ref => void inspectExercise(ref)}
