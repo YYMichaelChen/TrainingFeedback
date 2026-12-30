@@ -21,7 +21,7 @@ export async function allowLeave(action: string, except?: string) {
   if (deciding) return false;
   const pending = [...edits.values()].filter(entry => entry.scope !== except);
   if (!pending.length) return true;
-  const save = pending.length === 1 ? pending[0]?.save : undefined;
+  const sources: Record<string,string> = {plan:'计划与交接',history:'历史反馈与备注',page:'当前页面'};
   deciding = true;
   const dialog = document.createElement('dialog');
   try {
@@ -38,15 +38,23 @@ export async function allowLeave(action: string, except?: string) {
       row.append(button);
     }
     choice('继续编辑', 'cancel');
-    if (save) choice(save.label + '并' + action, 'save');
+    for (const [index, entry] of pending.entries()) {
+      const line = document.createElement('p');
+      line.textContent = sources[entry.scope] + (entry.save ? ' · ' + entry.save.label : ' · 请返回处理，不会自动提交');
+      dialog.insertBefore(line, row);
+      if (entry.save) choice(entry.save.label + (pending.length === 1 ? '并' + action : '并返回'), String(index));
+    }
     choice('放弃未保存输入并' + action, 'discard');
     document.body.append(dialog);
     const closed = new Promise<void>(resolve => dialog.onclose = () => resolve());
     dialog.showModal();
     await closed;
     if (dialog.returnValue === 'discard') return true;
-    if (dialog.returnValue !== 'save' || !save) return false;
-    return await save.run();
+    if (!dialog.returnValue) return false;
+    const entry = pending[Number(dialog.returnValue)];
+    if (!entry?.save || !Array.from(edits.values()).includes(entry)) return false;
+    const saved = await entry.save.run();
+    return saved && pending.length === 1;
   } finally {
     deciding = false;
     dialog.remove();
