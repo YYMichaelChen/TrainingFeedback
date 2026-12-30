@@ -26,7 +26,8 @@ export interface PlanTemplate {
   markdownText: string;
 }
 
-export interface PlanExportPreview extends PlanTemplate {
+export interface PlanExportPreview {
+  markdownText: string;
   revisionId: string;
   planId: string;
   intent: PlanExportIntent;
@@ -71,8 +72,7 @@ export interface EvidencePreview {
   missingImages: number;
   imageBytes: number;
   attachmentCount: number;
-  bundleFileName: string;
-  jsonText: string;
+
   markdownText: string;
   jsonSha256: string;
   markdownSha256: string;

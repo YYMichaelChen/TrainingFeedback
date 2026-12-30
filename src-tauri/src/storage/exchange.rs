@@ -600,11 +600,6 @@ impl Store {
             &document.management_events,
         ))?;
         let preview_token = exchange::content_token("evidence-export-v1", &[&canonical_facts]);
-        let bundle_file_name = format!(
-            "training-feedback-evidence-{}-{}sessions.zip",
-            now.format("%Y%m%d"),
-            summaries.len()
-        );
         let total_occurrences = summaries.iter().map(|s| s.occurrence_count).sum();
         let image_bytes = document
             .assets
@@ -629,7 +624,6 @@ impl Store {
                 missing_images: missing_images.len(),
                 image_bytes,
                 attachment_count: document.review_attachments.len(),
-                bundle_file_name,
                 json_text,
                 markdown_text,
                 json_sha256,

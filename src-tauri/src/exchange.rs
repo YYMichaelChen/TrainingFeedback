@@ -121,6 +121,7 @@ pub struct PlanExportPreview {
     pub source_version: Option<String>,
     pub target_base_number: Option<u32>,
     pub name: String,
+    #[serde(skip)]
     pub json_text: String,
     pub markdown_text: String,
     pub json_sha256: String,
@@ -579,7 +580,7 @@ pub struct EvidencePreview {
     pub missing_images: usize,
     pub image_bytes: usize,
     pub attachment_count: usize,
-    pub bundle_file_name: String,
+    #[serde(skip)]
     pub json_text: String,
     pub markdown_text: String,
     pub json_sha256: String,
