@@ -549,10 +549,13 @@ impl SessionController {
         }
     }
 
+    pub fn into_session(self) -> Session {
+        self.session
+    }
+
     pub fn session(&self) -> &Session {
         &self.session
     }
-
     pub(crate) fn into_parts(self) -> (Session, Vec<SessionChange>) {
         (self.session, self.changes)
     }

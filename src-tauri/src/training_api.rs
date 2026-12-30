@@ -10,7 +10,7 @@ use training_feedback_desktop::{
     catalog::{position_key, position_label},
     prescription::{ExercisePin, Occurrence},
     session::{
-        AbortReason, ActualDoseInput, ExerciseResult, RetractionTarget, Session, SessionController,
+        AbortReason, ActualDoseInput, ExerciseResult, RetractionTarget, SessionController,
         SystemClock,
     },
     storage::{
@@ -133,7 +133,8 @@ pub(crate) fn step(occurrence: &Occurrence) -> Value {
     })
 }
 
-fn current(session: Session) -> StoreResult<Value> {
+fn current(controller: &SessionController) -> StoreResult<Value> {
+    let session = controller.session();
     if session.status.is_terminal() {
         let outcome_count = |target: ExerciseResult| {
             session
@@ -163,9 +164,7 @@ fn current(session: Session) -> StoreResult<Value> {
             "abortReason":session.abort_reason,
         }));
     }
-    let controller = SessionController::from_session(session);
     let proposed = controller.proposed_status().ok();
-    let session = controller.session();
     let row = session
         .occurrences
         .get(session.position as usize)
@@ -299,5 +298,8 @@ pub fn training(
             }
         },
     };
-    Ok(current(session)?)
+    let controller = SessionController::from_session(session);
+    let response = current(&controller)?;
+    store.remember_running(controller.into_session());
+    Ok(response)
 }

@@ -56,10 +56,11 @@ type RootResult<T> = Result<T, RootError>;
 
 pub struct Store {
     conn: Connection,
+    // Only the most recent unfinished session; dropped on root switch.
+    running: std::cell::RefCell<Option<crate::session::Session>>,
     // Keep the marker lease and Windows path handles until SQLite closes.
     _lease: [File; 3],
 }
-
 fn connect(path: &Path, immutable: bool) -> RootResult<Connection> {
     let flags = OpenFlags::SQLITE_OPEN_NOFOLLOW | OpenFlags::SQLITE_OPEN_NO_MUTEX;
     let conn = if immutable {

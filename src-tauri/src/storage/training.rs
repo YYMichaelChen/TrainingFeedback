@@ -365,6 +365,10 @@ impl Store {
 
     /// Loads the frozen session, verifies the optimistic version, applies pure
     /// domain transitions, and persists only the queued delta before commit.
+    pub fn remember_running(&self, session: Session) {
+        *self.running.borrow_mut() = session.status.is_unfinished().then_some(session);
+    }
+
     fn with_session_tx<F>(
         &self,
         session_id: &str,
@@ -376,9 +380,22 @@ impl Store {
         F: FnOnce(&mut SessionController, DateTime<Utc>) -> Result<(), &'static str>,
     {
         let tx = self.begin_immediate()?;
-        let session = load_session(&tx, session_id)?.ok_or(StoreError::NotFound(
-            "找不到指定的训练会话，请刷新历史列表。",
-        ))?;
+        let cached = self.running.borrow_mut().take();
+        let session = match cached {
+            Some(s) if s.id == session_id && s.version == expected_version => {
+                let current: bool = tx.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM training_session WHERE id=?1 AND version=?2 AND status IN ('open','paused'))",
+                    params![session_id, expected_version], |row| row.get(0),
+                )?;
+                if !current {
+                    return Err(StoreError::StaleTarget);
+                }
+                s
+            }
+            _ => load_session(&tx, session_id)?.ok_or(StoreError::NotFound(
+                "找不到指定的训练会话，请刷新历史列表。",
+            ))?,
+        };
         if session.version != expected_version {
             return Err(StoreError::StaleTarget);
         }

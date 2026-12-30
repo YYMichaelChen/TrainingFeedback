@@ -248,6 +248,7 @@ impl Candidate {
         check_layout(&path)?;
         let store = Store {
             conn,
+            running: Default::default(),
             _lease: [dir, marker, db],
         };
         Ok(Self {
