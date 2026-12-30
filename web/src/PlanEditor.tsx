@@ -10,7 +10,7 @@ import {
   BOUNDARY_LABELS, DIFF_CATEGORY_LABELS, DIFF_KIND_LABELS, MODE_LABELS, PHASE_LABELS,
   SEQUENCE_LABELS, SIDE_LABELS, START_LABELS, STATUS_LABELS, UNIT_LABELS,
   PlanHistory, activatePlan, alternatingExplanation, asAction, asGroup, copyPlan,
-  createPlan, discardPlan, doseKey, emptyDraft, formatTimestamp, getPlan, listBuiltinPlans, listPlans,
+  createPlan, discardPlan, doseKey, emptyDraft, formatTimestamp, getPlan, listPlans,
   setBuiltinPlan,
   move, newAction, newDose, newGroup, newMember, previewPlan,
   savePlan, upgradePlan, listPlanRevisions,
@@ -766,7 +766,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   } : undefined);
 
   const refreshList = useCallback(async () => {
-    const [rows, defaults] = await Promise.all([listPlans(token), listBuiltinPlans(token)]);
+    const { plans: rows, builtins: defaults } = await listPlans(token);
     setPlans(rows);
     setBuiltins(defaults);
   }, [token]);
@@ -825,6 +825,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setNotice(messageText);
   }, [applyEditor]);
 
+  const initializing = useRef(true);
   const switching = useRef(false);
   async function switchEditor(request: () => Promise<PlanEditorData>, notice = '') {
     if (busy || switching.current) return;
@@ -858,11 +859,10 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setPreview(null);
     setCreateOpen(false);
     historyRef.current.clear();
-    listBuiltinPlans(token)
-      .then(rows => { if (live) setBuiltins(rows); return listPlans(token); })
-      .then(rows => { if (live) setPlans(rows); })
+    listPlans(token)
+      .then(({ plans, builtins }) => { if (live) { setPlans(plans); setBuiltins(builtins); } })
       .catch(reason => { if (live) setError(message(reason)); })
-      .finally(() => { if (live) setBusy(false); });
+      .finally(() => { if (live) { initializing.current = false; setBusy(false); } });
     return () => { live = false; };
   }, [token]);
 
@@ -957,7 +957,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   }, [activeDraftKey, draft.name, active?.summary.displayName, onEditorDraftChange]);
 
   useEffect(() => {
-    if (busy || !selection || handledSelection.current === selection) return;
+    if (busy || initializing.current || !selection || handledSelection.current === selection) return;
     handledSelection.current = selection;
     const { card, mode, target } = selection;
     const picked = { exerciseRef: card.exerciseRef, exerciseName: card.name };

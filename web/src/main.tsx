@@ -109,6 +109,7 @@ const pageDescriptions: Record<Page, string> = {
 };
 
 function App() {
+  const [plansVisited, setPlansVisited] = useState(false);
   const [page, setPage] = useState<Page>('训练');
   const main = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -125,7 +126,8 @@ function App() {
   }, []);
   async function navigate(target: Page) {
     if (target === page) return;
-    if (busy || hasPendingCommands() || !await allowLeave('切页', 'plan')) return;
+    if (busy || !await allowLeave('切页', 'plan')) return;
+    if (target === '计划') setPlansVisited(true);
     setPage(target);
   }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
@@ -184,6 +186,9 @@ function App() {
       const result = await selectRoot(mode, token);
       if (result.outcome === 'selected') {
         select(null);
+        setOpenDraft(null);
+        setLibraryTarget({ kind: 'new' });
+        setPlansVisited(false);
         setRoot(result.root);
       }
     });
@@ -219,7 +224,7 @@ function App() {
       {(!token || page === '设置') && directory}
       {token && page === '训练' && <Training token={token} plans={() => navigate('计划')} focus={focus}
         history={active => active ? null : <EditScope.Provider value="history"><History token={token} exporter={ids => <Evidence token={token} ids={ids} />} /></EditScope.Provider>} />}
-      {token && <div hidden={page !== '计划'}>
+      {token && (plansVisited || page === '计划') && <div hidden={page !== '计划'}>
         <EditScope.Provider value="plan">
           <Plans token={token} selection={selection} consume={() => { select(null); setLibraryTarget({ kind: 'new' }); }}
             openLibraryTarget={target => { setLibraryTarget(target); navigate('动作库'); }}
@@ -231,6 +236,7 @@ function App() {
         onCancelTarget={() => setLibraryTarget({ kind: 'new' })}
         choose={(card, mode: LibraryChoiceMode) => {
           select({ card, mode, target: mode === 'target' ? libraryTarget : { kind: 'new' } });
+          setPlansVisited(true);
           setPage('计划');
         }} />}
       {page === '设置' && <section className="panel stack settings-section">

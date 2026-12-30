@@ -157,8 +157,7 @@ export interface PlanEditorData {
 
 declare module './desktop' {
   interface Commands {
-    list_plans: { request: { rootToken: string }; response: PlanListItem[] };
-    list_builtin_plans: { request: { rootToken: string }; response: BuiltinPlan[] };
+    list_plans: { request: { rootToken: string }; response: { plans: PlanListItem[]; builtins: BuiltinPlan[] } };
     set_builtin_plan: { request: { rootToken: string; key: string; revisionId: string | null }; response: null };
     get_plan: { request: { rootToken: string; revisionId: string }; response: PlanEditorData };
     create_plan: { request: { rootToken: string; draft: RawPlanDraft }; response: PlanEditorData };
@@ -492,10 +491,6 @@ export class PlanHistory {
 
 export function listPlans(rootToken: string) {
   return call('list_plans', { rootToken });
-}
-
-export function listBuiltinPlans(rootToken: string) {
-  return call('list_builtin_plans', { rootToken });
 }
 
 export function setBuiltinPlan(rootToken: string, key: string, revisionId: string | null) {

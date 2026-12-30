@@ -69,28 +69,25 @@ struct PlanVersionTarget {
     edit_version: u64,
 }
 
+#[derive(serde::Serialize)]
+pub struct PlanIndex {
+    plans: Vec<PlanListItem>,
+    builtins: Vec<BuiltinPlan>,
+}
+
 #[tauri::command]
 pub fn list_plans(
     state: State<'_, Mutex<Desktop>>,
     request: Request<'_>,
-) -> Result<Vec<PlanListItem>, CommandError> {
+) -> Result<PlanIndex, CommandError> {
     let target = decode::<RootOnly>(&request)?;
     let mut desktop = state.lock().map_err(|_| RootError::Io)?;
     let store = desktop.store(&target.root_token)?;
     store.ensure_builtin_plans()?;
-    Ok(store.list_plans()?)
-}
-
-#[tauri::command]
-pub fn list_builtin_plans(
-    state: State<'_, Mutex<Desktop>>,
-    request: Request<'_>,
-) -> Result<Vec<BuiltinPlan>, CommandError> {
-    let target = decode::<RootOnly>(&request)?;
-    let mut desktop = state.lock().map_err(|_| RootError::Io)?;
-    let store = desktop.store(&target.root_token)?;
-    store.ensure_builtin_plans()?;
-    Ok(store.builtin_plans()?)
+    Ok(PlanIndex {
+        plans: store.list_plans()?,
+        builtins: store.builtin_plans()?,
+    })
 }
 
 #[derive(Deserialize)]

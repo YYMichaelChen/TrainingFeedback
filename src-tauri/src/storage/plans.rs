@@ -2248,6 +2248,59 @@ const REVISION_SELECT: &str = "\
     LEFT JOIN plan_draft d ON d.revision_id = r.id \
     LEFT JOIN plan_revision_meta m ON m.revision_id = r.id";
 
+// Summary queries never fetch draft documents, guidance or expanded snapshots.
+const LIST_SELECT: &str = "SELECT r.id, r.plan_id, r.status, r.name, r.edit_version,
+    r.created_at, r.activated_at, p.updated_at, d.kind, d.is_complete, d.issue_count,
+    d.occurrence_count, m.base_number, m.public_version, a.id, am.public_version
+    FROM training_plan_revision r JOIN training_plan p ON p.id=r.plan_id
+    LEFT JOIN plan_draft d ON d.revision_id=r.id
+    LEFT JOIN plan_revision_meta m ON m.revision_id=r.id
+    LEFT JOIN training_plan_revision a ON r.status='draft' AND a.plan_id=r.plan_id AND a.status='active'
+    LEFT JOIN plan_revision_meta am ON am.revision_id=a.id";
+
+fn summary_row(row: &Row<'_>) -> rusqlite::Result<PlanListItem> {
+    let name: String = row.get(3)?;
+    let plan_id: String = row.get(1)?;
+    let status = parse_revision_status(&row.get::<_, String>(2)?)?;
+    let plan_code: Option<String> = row.get(13)?;
+    let draft = status == super::training::PlanRevisionStatus::Draft;
+    Ok(PlanListItem {
+        revision_id: row.get(0)?,
+        is_builtin: is_builtin_plan_id(&plan_id),
+        plan_id,
+        status,
+        display_name: if name.trim().is_empty() {
+            "未命名草稿".into()
+        } else {
+            name.trim().into()
+        },
+        name,
+        edit_version: row.get(4)?,
+        created_at: row.get(5)?,
+        activated_at: row.get(6)?,
+        updated_at: row.get(7)?,
+        draft_kind: row
+            .get::<_, Option<String>>(8)?
+            .as_deref()
+            .map(DraftKind::from_db)
+            .transpose()?,
+        is_complete: row.get::<_, Option<bool>>(9)?.unwrap_or_default(),
+        issue_count: row.get::<_, Option<usize>>(10)?.unwrap_or_default(),
+        occurrence_count: row.get::<_, Option<usize>>(11)?.unwrap_or_default(),
+        base_number: row.get(12)?,
+        version_label: plan_code.clone().unwrap_or_else(|| {
+            if draft {
+                "草稿编号待确定".into()
+            } else {
+                "未分配编号".into()
+            }
+        }),
+        plan_code,
+        active_revision_id: row.get(14)?,
+        active_plan_code: row.get(15)?,
+    })
+}
+
 fn parse_revision_status(value: &str) -> rusqlite::Result<super::training::PlanRevisionStatus> {
     match value {
         "draft" => Ok(super::training::PlanRevisionStatus::Draft),
@@ -2818,46 +2871,20 @@ impl Store {
     /// One row per plan: the pending draft when present (never duplicated with the old
     /// active snapshot), otherwise the active revision.
     pub fn list_plans(&self) -> StoreResult<Vec<PlanListItem>> {
-        let mut stmt = self.conn.prepare(&format!(
-            "{REVISION_SELECT} \
-             WHERE r.status = 'draft' \
-                OR (r.status = 'active' AND NOT EXISTS ( \
-                    SELECT 1 FROM training_plan_revision d WHERE d.plan_id = r.plan_id AND d.status = 'draft')) \
-             ORDER BY COALESCE(d.updated_at, p.updated_at) DESC, r.name"
-        ))?;
-        let rows = stmt.query_map([], map_revision_row)?;
-        let records = rows.collect::<Result<Vec<_>, _>>()?;
-        records
-            .iter()
-            .map(|record| {
-                let active = if record.status == super::training::PlanRevisionStatus::Draft {
-                    load_active_revision(&self.conn, &record.plan_id)?
-                } else {
-                    None
-                };
-                Ok(to_list_item(record, active.as_ref()))
-            })
-            .collect()
+        let mut stmt = self.conn.prepare(&format!("{LIST_SELECT}
+            WHERE r.status='draft' OR (r.status='active' AND NOT EXISTS (
+                SELECT 1 FROM training_plan_revision pending WHERE pending.plan_id=r.plan_id AND pending.status='draft'))
+            ORDER BY COALESCE(d.updated_at, p.updated_at) DESC, r.name"))?;
+        Ok(stmt.query_map([], summary_row)?.collect::<Result<_, _>>()?)
     }
 
     pub fn list_plan_revisions(&self, plan_id: &str) -> StoreResult<Vec<PlanListItem>> {
-        let active = load_active_revision(&self.conn, plan_id)?;
         let mut stmt = self.conn.prepare(&format!(
-            "{REVISION_SELECT} WHERE r.plan_id = ?1 ORDER BY r.revision_number DESC"
+            "{LIST_SELECT} WHERE r.plan_id=?1 ORDER BY r.revision_number DESC"
         ))?;
-        let rows = stmt.query_map([plan_id], map_revision_row)?;
-        let records = rows.collect::<Result<Vec<_>, _>>()?;
-        Ok(records
-            .iter()
-            .map(|record| {
-                let active_ref = if record.status == super::training::PlanRevisionStatus::Draft {
-                    active.as_ref()
-                } else {
-                    None
-                };
-                to_list_item(record, active_ref)
-            })
-            .collect())
+        Ok(stmt
+            .query_map([plan_id], summary_row)?
+            .collect::<Result<_, _>>()?)
     }
 
     pub fn get_plan(&self, revision_id: &str) -> StoreResult<PlanEditorData> {

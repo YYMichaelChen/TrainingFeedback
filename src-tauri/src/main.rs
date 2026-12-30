@@ -32,7 +32,6 @@ fn main() {
             library_api::delete_exercise,
             library_api::get_library_image,
             plan_api::list_plans,
-            plan_api::list_builtin_plans,
             plan_api::set_builtin_plan,
             plan_api::get_plan,
             plan_api::create_plan,
