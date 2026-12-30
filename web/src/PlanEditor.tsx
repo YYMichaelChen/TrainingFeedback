@@ -136,6 +136,11 @@ function ExercisePicker({ token, title, onPick, onClose, onLibrary }: {
   </Modal>;
 }
 
+function issueField(issue: PlanIssue) {
+  const dose = /sets\[(\d+)\]\.(\w+)$/.exec(issue.path);
+  return dose ? 'sets.' + dose[1] + '.' + dose[2] : issue.field;
+}
+
 function DoseTable({ sets, unit, onChange, invalidFields, prefix }: {
   sets: RawDose[];
   unit: PlanUnit | null | undefined;
@@ -185,6 +190,8 @@ function DoseTable({ sets, unit, onChange, invalidFields, prefix }: {
               <input
                 aria-label={`第 ${index + 1} 组备注`}
                 placeholder="原文备注"
+                data-field={`sets.${index}.note`}
+                data-invalid={invalidFields.has(`sets.${index}.note`) || undefined}
                 value={dose.note}
                 onChange={event => patch(index, { note: event.target.value })}
               />
@@ -249,7 +256,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
           {!value.exerciseRef && <span className="muted">请选择动作库中的动作，或稍后再补。</span>}
         </span>
       </div>
-      <button type="button" onClick={onPick}><Search />{value.exerciseRef ? '更换动作' : '选择动作'}</button>
+      <button type="button" data-field="exerciseRef" onClick={onPick}><Search />{value.exerciseRef ? '更换动作' : '选择动作'}</button>
       {value.exerciseRef && <>
         <button type="button" onClick={() => onInspect(value.exerciseRef!)}><Eye />查看指导</button>
         <button type="button" onClick={() => onPatch({ exerciseRef: null, exerciseName: '' })}>清除</button>
@@ -261,7 +268,7 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         <span>执行方式（启用前必填）</span>
         <select
           value={mode ?? ''}
-          data-field="executionMode"
+          data-field="mode"
           data-invalid={invalid('executionMode') ?? invalid('mode')}
           onChange={event => {
             const next = event.target.value as ExecutionMode | '';
@@ -304,8 +311,8 @@ function ActionFields({ value, thumb, standalone, invalidFields, onPatch, onSets
         <span>每组先到哪一侧</span>
         <select
           value={value.start ?? ''}
-          data-field="alternatingStart"
-          data-invalid={invalid('alternatingStart')}
+          data-field="start"
+          data-invalid={invalid('start')}
           onChange={event => onPatch({ start: (event.target.value || null) as StartSide | null })}
         >
           <option value="">尚未选择</option>
@@ -395,7 +402,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
   getThumb: (exerciseRef?: string | null) => ExerciseCard['thumbnail'] | null;
 }) {
   const myIssues = issues.filter(issue => issue.itemId === item.id || (!issue.itemId && issue.path.startsWith(`items.${index}.`)));
-  const invalidFields = new Set(myIssues.map(issue => issue.field).filter((field): field is string => Boolean(field)));
+  const invalidFields = new Set(myIssues.map(issueField).filter((field): field is string => Boolean(field)));
 
   if (item.kind === 'action') {
     const action = asAction(item);
@@ -583,7 +590,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
           standalone={false}
           value={member}
           thumb={getThumb(member.exerciseRef)}
-          invalidFields={new Set(issues.filter(issue => issue.itemId === member.id).map(issue => issue.field).filter((field): field is string => Boolean(field)))}
+          invalidFields={new Set(issues.filter(issue => issue.itemId === member.id).map(issueField).filter((field): field is string => Boolean(field)))}
           onPatch={patch => patchMember(member.id, patch)}
           onSets={(sets, structural) => patchMember(member.id, { sets }, structural)}
           onPick={() => onPick({ kind: 'member', groupId: item.id, memberId: member.id })}
@@ -1140,11 +1147,11 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       const root = issue.itemId
         ? document.querySelector(`[data-node-id="${CSS.escape(issue.itemId)}"]`)
         : null;
-      const scope: ParentNode = root ?? document;
-      const field = issue.field ?? '';
+      const scope: ParentNode = root ?? document.querySelector('.editor-main') ?? document;
+      const field = issueField(issue) ?? '';
       const target = (field ? scope.querySelector(`[data-field="${CSS.escape(field)}"]`) : null)
         ?? (field ? scope.querySelector(`[data-field^="${CSS.escape(field)}."]`) : null)
-        ?? scope.querySelector('input, textarea, select, button')
+        ?? scope.querySelector('input:not([disabled]), textarea, select, button')
         ?? root;
       target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (target instanceof HTMLElement) target.focus({ preventScroll: true });
