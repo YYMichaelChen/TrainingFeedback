@@ -84,7 +84,9 @@ def check_markdown_links(files: list[Path]) -> list[str]:
                 errors.append(f"{path.relative_to(ROOT)}: missing link target {raw}")
                 continue
             if fragment and target.is_file() and target.suffix.lower() == ".md":
-                anchors = anchor_cache.setdefault(target, _anchors(target))
+                if target not in anchor_cache:
+                    anchor_cache[target] = _anchors(target)
+                anchors = anchor_cache[target]
                 if fragment not in anchors:
                     errors.append(f"{path.relative_to(ROOT)}: missing anchor {raw}")
     return errors
@@ -104,6 +106,28 @@ def check_repository_paths(files: list[Path]) -> list[str]:
     return errors
 
 
+def check_exercises(catalog: dict) -> list[str]:
+    text = (ROOT / "docs/exercises.md").read_text(encoding="utf-8")
+    entries = [entry["content"] for entry in catalog["entries"]]
+    counts = {"main": 0, "supporting": 0}
+    errors = []
+    for category, heading in (("main", "主训练动作"), ("supporting", "辅助动作")):
+        section = text.partition(f"## {heading}\n")[2].partition("\n## ")[0]
+        expected = sorted(e["canonical_name"] for e in entries if e["category"] == category)
+        actual = re.findall(r"^\| ([^|]+?) \|", section, re.MULTILINE)
+        if sorted(actual[2:]) != expected:
+            errors.append(f"docs/exercises.md: {heading}名称与清单不符")
+        counts[category] = len(expected)
+    standalone = sum(not e["classification"]["family_key"] for e in entries)
+    summary = (
+        f"共 {counts['main']} 个主动作、{counts['supporting']} 个辅助动作、"
+        f"{len(catalog['families'])} 个动作族及 {standalone} 个独立动作"
+    )
+    if summary not in text:
+        errors.append(f"docs/exercises.md: 统计应为{summary}")
+    return errors
+
+
 def check_identities() -> list[str]:
     errors: list[str] = []
     desktop = ROOT / "src-tauri"
@@ -115,7 +139,9 @@ def check_identities() -> list[str]:
     root_format = re.search(r'const FORMAT: &str = "([^"]+)";', storage)
     layout = re.search(r"const FORMAT_VERSION: u32 = (\d+);", storage)
     db = re.search(r"const SCHEMA: u32 = (\d+);", storage)
-    content = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf-8"))["version"]
+    catalog = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf-8"))
+    content = catalog["version"]
+    errors.extend(check_exercises(catalog))
     index = (ROOT / "docs/versions.md").read_text(encoding="utf-8")
 
     latest = next((line for line in index.splitlines() if line.startswith("| Phase ")), "")
