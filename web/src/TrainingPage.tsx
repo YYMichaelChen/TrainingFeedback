@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Pause, Play } from 'lucide-react';
 import { call, message } from './desktop';
-import { hasEdits, useDirty } from './dirty';
+import { allowLeave, hasEdits, useDirty } from './dirty';
 import { Prescription, Recorded } from './Execution';
 import { Guidance } from './Reader';
 import {
@@ -102,7 +102,7 @@ function Runner({ session: s, round, cancelRound, send }: {
   session: SessionView;
   round: Round | null;
   cancelRound: () => void;
-  send: (change: Change) => void;
+  send: (change: Change, version?: number) => Promise<View | Round | undefined>;
 }) {
   const [note, setNote] = useState('');
   const [outcome, setOutcome] = useState<Outcome>('completed');
@@ -112,7 +112,16 @@ function Runner({ session: s, round, cancelRound, send }: {
   const [abortNote, setAbortNote] = useState('');
   const [error, setError] = useState('');
   const dirty = Boolean(note || outcome !== 'completed' || rows.length || reason || abortNote);
-  useDirty(dirty);
+  const savedVersion = useRef(s.version);
+  useDirty(dirty, !abort && !reason && !abortNote && !s.result && s.status !== 'paused' ? {
+    label: '保存「' + outcomes[outcome] + '」',
+    run: async () => {
+      const saved = await submitOutcome(outcome);
+      if (saved?.kind !== 'session') return false;
+      savedVersion.current = saved.version;
+      return true;
+    },
+  } : undefined);
 
   const step = s.step;
   const paused = s.status === 'paused';
@@ -121,9 +130,9 @@ function Runner({ session: s, round, cancelRound, send }: {
   const next = s.progress[step.position + 1];
   const recordedCount = s.progress.filter(item => item.outcome !== null).length;
 
-  function change(action: Change) {
-    if (dirty && !confirm('有未保存的记录。确定放弃并继续？取消可返回保存。')) return;
-    send(action);
+  async function change(action: Change) {
+    if (dirty && !await allowLeave(action.kind === 'pause' ? '暂停' : '继续', 'plan')) return;
+    await send(action, savedVersion.current);
   }
 
   function update(index: number, patch: Partial<Row>) {
@@ -151,7 +160,7 @@ function Runner({ session: s, round, cancelRound, send }: {
       } : {}),
     })) : [];
     setError('');
-    send({ kind: 'record', occurrence: s.occurrence, outcome: target, actual, note });
+    return send({ kind: 'record', occurrence: s.occurrence, outcome: target, actual, note });
   }
 
   function completeAsPlanned() {
@@ -333,6 +342,7 @@ export function Training({ token, plans, history, focus }: {
         setRound(null);
         setView(result);
       }
+      return result;
     } catch (e) {
       if (typeof e === 'object' && e && 'code' in e && e.code === 'STALE_TARGET') setStale(true);
       setError(message(e));
@@ -397,7 +407,7 @@ export function Training({ token, plans, history, focus }: {
         start={() => requestStart(view.revision, view.token)} />}
       {view?.kind === 'session' && <Runner key={`${view.id}:${view.version}`} session={view} round={round}
         cancelRound={() => setRound(null)}
-        send={change => void send({ kind: 'update', id: view.id, version: view.version, change })} />}
+        send={(change, version = view.version) => send({ kind: 'update', id: view.id, version, change })} />}
       {view?.kind === 'ended' && <section className="panel stack ended-summary">
         <div className="row ended-heading">
           <h2>本场结果 · {label(statuses, view.status)}</h2>

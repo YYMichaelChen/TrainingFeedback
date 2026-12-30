@@ -761,7 +761,9 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   const draftSessionRef = useRef(0);
   const [draftSession, setDraftSession] = useState(0);
   const savedDraftJsonRef = useRef<string>('');
-  useDirty(dirty || busy || builtinBusy);
+  useDirty(dirty || busy || builtinBusy, dirty && !busy && !builtinBusy ? {
+    label: '保存计划草稿', run: async () => Boolean(await saveCurrent()),
+  } : undefined);
 
   const refreshList = useCallback(async () => {
     const [rows, defaults] = await Promise.all([listPlans(token), listBuiltinPlans(token)]);

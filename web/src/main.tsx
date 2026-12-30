@@ -8,7 +8,7 @@ import { isTauri } from '@tauri-apps/api/core';
 import { currentMonitor, getCurrentWindow, type Monitor } from '@tauri-apps/api/window';
 import { PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi';
 import { Library, RootToken } from './Reader';
-import { EditScope, hasEdits, hasEditsExcept } from './dirty';
+import { EditScope, hasEdits, allowLeave } from './dirty';
 import { Plans } from './PlanEditor';
 import type { LibraryChoiceMode, LibrarySelection, LibraryTarget } from './plans';
 import { Training } from './TrainingPage';
@@ -123,9 +123,9 @@ function App() {
     setOpenDraft(info);
     setLibraryTarget(prev => prev.kind !== 'new' && prev.draftKey !== info?.key ? { kind: 'new' } : prev);
   }, []);
-  function navigate(target: Page) {
+  async function navigate(target: Page) {
     if (target === page) return;
-    if (busy || (hasEditsExcept('plan') && !confirm('离开将放弃本页未保存的输入。确定放弃？取消可继续编辑。'))) return;
+    if (busy || hasPendingCommands() || !await allowLeave('切页', 'plan')) return;
     setPage(target);
   }
   const [root, setRoot] = useState<RootState>({ state: 'unselected' });
@@ -162,13 +162,13 @@ function App() {
   useEffect(() => {
     if (!isTauri()) return;
     const win = getCurrentWindow();
-    const unlisten = win.onCloseRequested(event => {
+    const unlisten = win.onCloseRequested(async event => {
       event.preventDefault();
       if (hasPendingCommands()) {
         setNotice('正在处理操作，请等待操作完成后再退出。');
         return;
       }
-      if (!hasEdits() || confirm('有未保存的输入。确定放弃并退出？取消可返回页面保存或继续编辑。')) {
+      if (await allowLeave('退出') && !hasPendingCommands()) {
         void win.destroy().catch(e => setNotice(message(e)));
       }
     });
