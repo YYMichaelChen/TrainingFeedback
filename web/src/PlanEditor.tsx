@@ -674,13 +674,16 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
       </div>
 
       <div className="action-bar">
-        <button type="button" className="primary" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
+        <button type="button" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
         <button type="button" disabled={busy || !historyRef.current.canUndo} onClick={undo}><Undo2 />撤销</button>
         <button type="button" disabled={busy || !historyRef.current.canRedo} onClick={redo}><Redo2 />重做</button>
         <button type="button" disabled={busy} onClick={discardEdits}>{active.summary.revisionId ? '放弃修改' : '放弃草稿'}</button>
         <span className="spacer" />
         {dirty && <span className="muted-small">有未保存修改，预览与启用前需先保存</span>}
-        <button type="button" disabled={busy} onClick={() => void openPreview()}><Check />预览并启用</button>
+        <button type="button" className="primary" disabled={busy} onClick={() => {
+          const issue = !dirty && active.issues.find(item => item.severity === 'error');
+          if (issue) focusIssue(issue); else void openPreview();
+        }}><Check />{dirty ? '保存并预览' : blockingCount ? '定位首个问题' : '预览并启用'}</button>
       </div>
     </> : <div className="read-only-plan stack" inert={busy}>
       <section className="panel stack read-only-basics">
