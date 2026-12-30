@@ -112,9 +112,9 @@ declare module './desktop' {
       request: { rootToken: string; sessionIds: string[] };
       response: EvidencePreview;
     };
-    export_evidence_bundle: {
-      request: { rootToken: string; sessionIds: string[]; previewToken: string };
-      response: ArrayBuffer;
+    save_evidence_file: {
+      request: { rootToken: string; sessionIds: string[]; previewToken: string; format: 'json' | 'md' | 'zip' };
+      response: string | null;
     };
   }
 }
@@ -158,8 +158,8 @@ export function previewEvidenceExport(rootToken: string, sessionIds: string[]) {
   return call('preview_evidence_export', { rootToken, sessionIds });
 }
 
-export function exportEvidenceBundle(rootToken: string, sessionIds: string[], previewToken: string) {
-  return call('export_evidence_bundle', { rootToken, sessionIds, previewToken });
+export function saveEvidenceFile(rootToken: string, sessionIds: string[], previewToken: string, format: 'json' | 'md' | 'zip') {
+  return call('save_evidence_file', { rootToken, sessionIds, previewToken, format });
 }
 
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
@@ -177,11 +177,6 @@ export function formatBytes(bytes: number): string {
 
 export function downloadText(fileName: string, text: string, mimeType: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: `${mimeType};charset=utf-8` }));
-  triggerDownload(fileName, url);
-}
-
-export function downloadBytes(fileName: string, bytes: ArrayBuffer, mimeType: string): void {
-  const url = URL.createObjectURL(new Blob([bytes], { type: mimeType }));
   triggerDownload(fileName, url);
 }
 

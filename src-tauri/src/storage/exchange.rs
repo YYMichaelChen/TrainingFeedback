@@ -79,13 +79,14 @@ impl Store {
         intent: PlanExportIntent,
         expected_token: &str,
         now: DateTime<Utc>,
-    ) -> StoreResult<Vec<u8>> {
+    ) -> StoreResult<Vec<ZipEntry>> {
         let (preview, mut entries) = self.build_plan_payload(revision_id, intent, now)?;
         if preview.preview_token != expected_token {
             return Err(StoreError::StaleTarget);
         }
         entries.push(manifest_entry(&preview.files, now)?);
-        exchange::build_zip(&entries, now).map_err(StoreError::Domain)
+        exchange::zip_size(&entries)?;
+        Ok(entries)
     }
 
     pub fn plan_template(&self) -> StoreResult<PlanTemplate> {
@@ -108,7 +109,7 @@ impl Store {
         &self,
         revision_id: &str,
         intent: PlanExportIntent,
-        _now: DateTime<Utc>,
+        now: DateTime<Utc>,
     ) -> StoreResult<(PlanExportPreview, Vec<ZipEntry>)> {
         let data = self.get_plan_export(revision_id)?;
         let meta: Option<(u32, String)> = self
@@ -165,6 +166,7 @@ impl Store {
         let mut assets: BTreeMap<String, EvidenceAsset> = BTreeMap::new();
         let mut missing_images = Vec::new();
         let mut warnings = Vec::new();
+        let mut entries = Vec::new();
         let draft = data.status == super::training::PlanRevisionStatus::Draft;
         for pin in prescription_pins(&data.prescription) {
             for asset in &pin.assets {
@@ -177,6 +179,7 @@ impl Store {
                         &pin.name,
                         &mut assets,
                         &mut missing_images,
+                        &mut entries,
                         &mut warnings,
                     )?;
                 }
@@ -208,7 +211,7 @@ impl Store {
         );
         let markdown_sha256 = exchange::sha256_hex(markdown_text.as_bytes());
 
-        let mut entries = vec![
+        entries.extend([
             ZipEntry {
                 path: "plan.json".to_owned(),
                 bytes: json_text.as_bytes().to_vec(),
@@ -217,22 +220,13 @@ impl Store {
                 path: "plan.md".to_owned(),
                 bytes: markdown_text.as_bytes().to_vec(),
             },
-        ];
+        ]);
         if let Some((name, bytes)) = &original {
             entries.push(ZipEntry {
                 path: format!("original/{name}"),
                 bytes: bytes.to_vec(),
             });
         }
-        for asset in &images {
-            if asset.status == "available" {
-                entries.push(ZipEntry {
-                    path: asset.path.clone(),
-                    bytes: export_image(&self.conn, &asset.sha256, draft)?,
-                });
-            }
-        }
-
         let mut files = Vec::new();
         for entry in &entries {
             files.push(ExportedFile {
@@ -244,6 +238,9 @@ impl Store {
         files.sort_by(|a, b| a.path.cmp(&b.path));
         let canonical = serde_json::to_vec(&(json_sha256.as_str(), &files))?;
         let preview_token = exchange::content_token("plan-export-v1", &[&canonical]);
+        entries.push(manifest_entry(&files, now)?);
+        exchange::zip_size(&entries)?;
+        entries.pop();
         Ok((
             PlanExportPreview {
                 revision_id: data.revision_id,
@@ -284,13 +281,14 @@ impl Store {
         session_ids: &[String],
         expected_token: &str,
         now: DateTime<Utc>,
-    ) -> StoreResult<Vec<u8>> {
+    ) -> StoreResult<Vec<ZipEntry>> {
         let (preview, mut entries) = self.build_evidence_payload(session_ids, now)?;
         if preview.preview_token != expected_token {
             return Err(StoreError::StaleTarget);
         }
         entries.push(manifest_entry(&preview.files, now)?);
-        exchange::build_zip(&entries, now).map_err(StoreError::Domain)
+        exchange::zip_size(&entries)?;
+        Ok(entries)
     }
 
     fn build_evidence_payload(
@@ -375,6 +373,7 @@ impl Store {
                         &pin.name,
                         &mut assets,
                         &mut missing_images,
+                        &mut entries,
                         &mut warnings,
                     )?;
                     if let Some(image) = assets
@@ -476,14 +475,6 @@ impl Store {
 
         let asset_list: Vec<EvidenceAsset> = assets.into_values().collect();
         let mut attachment_list: Vec<EvidenceAttachment> = attachments.into_values().collect();
-        for asset in &asset_list {
-            if asset.status == "available" {
-                entries.push(ZipEntry {
-                    path: asset.path.clone(),
-                    bytes: frozen_image(&self.conn, &asset.sha256)?,
-                });
-            }
-        }
         for attachment in &mut attachment_list {
             let bytes: Option<Vec<u8>> = self
                 .conn
@@ -500,6 +491,7 @@ impl Store {
                         path: attachment.path.clone(),
                         bytes,
                     });
+                    exchange::zip_size(&entries)?;
                 }
                 _ => warnings.push(format!(
                     "外部审核附件 {} 缺失或指纹校验失败，未随包附带原件。",
@@ -621,6 +613,9 @@ impl Store {
             .map(|a| a.bytes)
             .sum();
 
+        entries.push(manifest_entry(&files, now)?);
+        exchange::zip_size(&entries)?;
+        entries.pop();
         Ok((
             EvidencePreview {
                 session_ids: session_ids.to_vec(),
@@ -836,6 +831,7 @@ fn collect_frozen_asset(
     exercise_key: &str,
     assets: &mut BTreeMap<String, EvidenceAsset>,
     missing_images: &mut Vec<String>,
+    entries: &mut Vec<ZipEntry>,
     warnings: &mut Vec<String>,
 ) -> StoreResult<()> {
     if let Some(existing) = assets.get_mut(sha256) {
@@ -850,6 +846,14 @@ fn collect_frozen_asset(
     match export_image(conn, sha256, draft) {
         Ok(bytes) => {
             let is_png = bytes.starts_with(b"\x89PNG\r\n\x1a\n");
+            let byte_count = bytes.len();
+            if is_png {
+                entries.push(ZipEntry {
+                    path: format!("assets/{sha256}.png"),
+                    bytes,
+                });
+                exchange::zip_size(entries)?;
+            }
             let status = if is_png { "available" } else { "invalid" };
             if !is_png {
                 missing_images.push(format!("{exercise_key} ({sha256})"));
@@ -863,7 +867,7 @@ fn collect_frozen_asset(
                     sha256: sha256.to_owned(),
                     path: format!("assets/{sha256}.png"),
                     media_type: "image/png",
-                    bytes: bytes.len(),
+                    bytes: byte_count,
                     status,
                     captions: (!caption.is_empty())
                         .then(|| caption.to_owned())

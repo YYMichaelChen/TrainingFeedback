@@ -10,7 +10,10 @@ use tauri::{State, WebviewWindow, ipc::Request};
 use tempfile::NamedTempFile;
 use training_feedback_desktop::{
     application::Desktop,
-    exchange::{EvidencePreview, PlanExportIntent, PlanExportPreview, PlanTemplate, safe_stem},
+    exchange::{
+        EvidencePreview, PlanExportIntent, PlanExportPreview, PlanTemplate, ZipEntry, safe_stem,
+        write_zip,
+    },
     storage::{
         RootError,
         plans::{PlanEditorData, StandalonePlanPreview},
@@ -96,6 +99,7 @@ struct EvidenceExportTarget {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct EvidenceExportConfirm {
+    format: PlanFormat,
     root_token: String,
     session_ids: Vec<String>,
     preview_token: String,
@@ -170,7 +174,17 @@ fn save_error(error: Error) -> CommandError {
     })
 }
 
-fn write_plan_file(path: &Path, extension: &str, bytes: &[u8]) -> Result<(), CommandError> {
+enum Output {
+    Text(String),
+    Archive(Vec<ZipEntry>),
+}
+
+fn write_export(
+    path: &Path,
+    extension: &str,
+    output: Output,
+    now: chrono::DateTime<Utc>,
+) -> Result<(), CommandError> {
     let name = path
         .file_name()
         .and_then(|s| s.to_str())
@@ -201,7 +215,11 @@ fn write_plan_file(path: &Path, extension: &str, bytes: &[u8]) -> Result<(), Com
     let folder = path.parent().ok_or(RootError::Invalid)?;
     // Only replace the selected destination once the complete file is on disk.
     let mut temp = NamedTempFile::new_in(folder).map_err(save_error)?;
-    temp.write_all(bytes).map_err(save_error)?;
+    match output {
+        Output::Text(text) => temp.write_all(text.as_bytes()),
+        Output::Archive(entries) => write_zip(&mut temp, &entries, now),
+    }
+    .map_err(save_error)?;
     temp.as_file().sync_all().map_err(save_error)?;
     temp.persist(path).map_err(|e| save_error(e.error))?;
     Ok(())
@@ -240,10 +258,10 @@ pub async fn save_plan_file(
     let mut desktop = state.lock().map_err(|_| RootError::Io)?;
     let store = desktop.store(&input.root_token)?;
     let now = Utc::now();
-    let bytes = match input.plan {
-        Some(plan) if input.format == PlanFormat::Zip => {
-            store.export_plan_bundle(&plan.revision_id, plan.intent, &plan.preview_token, now)?
-        }
+    let output = match input.plan {
+        Some(plan) if input.format == PlanFormat::Zip => Output::Archive(
+            store.export_plan_bundle(&plan.revision_id, plan.intent, &plan.preview_token, now)?,
+        ),
         source => {
             let text = if let Some(plan) = source {
                 let preview = store.preview_plan_export(&plan.revision_id, plan.intent, now)?;
@@ -258,15 +276,16 @@ pub async fn save_plan_file(
                 store.plan_template()?
             };
             if input.format == PlanFormat::Json {
-                text.json_text.into_bytes()
+                Output::Text(text.json_text)
             } else {
-                text.markdown_text.into_bytes()
+                Output::Text(text.markdown_text)
             }
         }
     };
     let path = file.path();
     let mut saved = last.0.lock().map_err(|_| RootError::Io)?;
-    write_plan_file(path, extension, &bytes)?;
+    drop(desktop);
+    write_export(path, extension, output, now)?;
     *saved = Some(path.to_owned());
     Ok(Some(path.display().to_string()))
 }
@@ -305,14 +324,53 @@ pub fn preview_evidence_export(
 }
 
 #[tauri::command]
-pub fn export_evidence_bundle(
+pub async fn save_evidence_file(
+    window: WebviewWindow,
     state: State<'_, Mutex<Desktop>>,
     request: Request<'_>,
-) -> Result<tauri::ipc::Response, CommandError> {
+) -> Result<Option<String>, CommandError> {
     let input = decode::<EvidenceExportConfirm>(&request)?;
-    let mut desktop = state.lock().map_err(|_| RootError::Io)?;
-    let store = desktop.store(&input.root_token)?;
-    let bytes =
-        store.export_evidence_bundle(&input.session_ids, &input.preview_token, Utc::now())?;
-    Ok(tauri::ipc::Response::new(bytes))
+    let extension = match input.format {
+        PlanFormat::Json => "json",
+        PlanFormat::Md => "md",
+        PlanFormat::Zip => "zip",
+    };
+    let Some(file) = rfd::AsyncFileDialog::new()
+        .set_parent(&window)
+        .set_title("另存为训练记录")
+        .add_filter("训练记录", &[extension])
+        .set_file_name(format!(
+            "training-feedback-evidence-{}-{}sessions.{extension}",
+            Utc::now().format("%Y%m%d"),
+            input.session_ids.len()
+        ))
+        .save_file()
+        .await
+    else {
+        return Ok(None);
+    };
+    let now = Utc::now();
+    let output = {
+        let mut desktop = state.lock().map_err(|_| RootError::Io)?;
+        let store = desktop.store(&input.root_token)?;
+        if input.format == PlanFormat::Zip {
+            Output::Archive(store.export_evidence_bundle(
+                &input.session_ids,
+                &input.preview_token,
+                now,
+            )?)
+        } else {
+            let preview = store.preview_evidence_export(&input.session_ids, now)?;
+            if preview.preview_token != input.preview_token {
+                return Err(StoreError::StaleTarget.into());
+            }
+            Output::Text(if input.format == PlanFormat::Json {
+                preview.json_text
+            } else {
+                preview.markdown_text
+            })
+        }
+    };
+    write_export(file.path(), extension, output, now)?;
+    Ok(Some(file.path().display().to_string()))
 }

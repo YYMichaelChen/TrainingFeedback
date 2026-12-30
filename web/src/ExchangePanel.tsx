@@ -9,9 +9,7 @@ import { DiffList, OccurrenceList } from './PlanEditor';
 import {
   SESSION_STATUS_LABELS,
   confirmPlanImport,
-  downloadBytes,
-  downloadText,
-  exportEvidenceBundle,
+  saveEvidenceFile,
   formatBytes,
   getPlanTemplate,
   openPlanFolder,
@@ -410,6 +408,7 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
   const [error, setError] = useState('');
   useDirty(busy);
   const key = ids.join(',');
+  const [notice, setNotice] = useState('');
 
   const load = useCallback(async () => {
     if (!ids.length) {
@@ -433,6 +432,7 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
     setBusy(true);
     setError('');
     setPreview(null);
+    setNotice('');
     previewEvidenceExport(token, ids)
       .then(result => { if (active) setPreview(result); })
       .catch(reason => { if (active) setError(message(reason)); })
@@ -442,16 +442,16 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
 
   if (!ids.length) return null;
 
-  async function confirmExport() {
-    if (!preview) return;
+  async function confirmExport(format: 'zip' | 'md' | 'json') {
+    if (!preview || preview.sessionIds.join(',') !== key) return;
+    setNotice('');
     setBusy(true);
     setError('');
     try {
-      const bytes = await exportEvidenceBundle(token, ids, preview.previewToken);
-      downloadBytes(preview.bundleFileName, bytes, 'application/zip');
+      const path = await saveEvidenceFile(token, ids, preview.previewToken, format);
+      setNotice(path ? '已保存到：' + path : '已取消保存，未写入文件。');
     } catch (reason) {
       setError(message(reason));
-      await load();
     } finally {
       setBusy(false);
     }
@@ -465,8 +465,9 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
       <button disabled={busy} onClick={() => void load()}>重新核对范围</button>
     </div>
     {error && <p role="alert">{error}</p>}
+    {notice && <p role="status">{notice}</p>}
     {busy && !preview && <p role="status">正在汇总导出范围…</p>}
-    {preview && <>
+    {preview?.sessionIds.join(',') === key && <>
       <p>
         共 {preview.totalOccurrences} 个训练步骤 · {preview.totalImages} 张去重图片（{formatBytes(preview.imageBytes)}）
         {preview.missingImages > 0 ? ` · ${preview.missingImages} 张图片缺失` : ''}
@@ -494,11 +495,11 @@ export function Evidence({ token, ids }: { token: string; ids: string[] }) {
         <pre style={{ whiteSpace: 'pre-wrap', maxHeight: '24rem', overflow: 'auto' }}>{preview.markdownText}</pre>
       </details>
       <div className="row">
-        <button disabled={busy} onClick={() => downloadText(preview.bundleFileName.replace(/\.zip$/, '.json'), preview.jsonText, 'application/json')}>下载 JSON</button>
-        <button disabled={busy} onClick={() => downloadText(preview.bundleFileName.replace(/\.zip$/, '.md'), preview.markdownText, 'text/markdown')}>下载 Markdown</button>
+        <button disabled={busy} onClick={() => void confirmExport('json')}>另存 JSON</button>
+        <button disabled={busy} onClick={() => void confirmExport('md')}>另存 Markdown</button>
         <button className="primary" disabled={busy} onClick={() => {
-          if (confirm(`确认导出 ${preview.summaries.length} 场训练的记录包（含可用图片与审核附件）？`)) void confirmExport();
-        }}>确认并下载可移植记录包 (.zip)</button>
+          if (confirm(`确认导出 ${preview.summaries.length} 场训练的记录包（含可用图片与审核附件）？`)) void confirmExport('zip');
+        }}>确认并保存可移植记录包 (.zip)</button>
       </div>
     </>}
   </section>;
