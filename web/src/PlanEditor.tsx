@@ -36,9 +36,9 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   const [createOpen, setCreateOpen] = useState(false);
   const [builtinBusy, setBuiltinBusy] = useState(false);
   const createMenuRef = useRef<HTMLDivElement>(null);
-  const { active, setActive, draft, setDraft, dirty, setDirty, preview, setPreview,
+  const { active, setActive, draft, dirty, setDirty, preview, setPreview,
     revisions, setRevisions, inspectorTab, setInspectorTab,
-    historyRef, draftSessionRef, draftSession, setDraftSession, applyEditor, updateDraft, undo, redo } = usePlanSession();
+    canUndo, canRedo, sessionId, draftSession, resetSession, applyEditor, updateDraft, undo, redo } = usePlanSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -96,12 +96,12 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   async function switchEditor(request: () => Promise<PlanEditorData>, notice = '') {
     if (busy || switching.current) return;
     switching.current = true;
-    const session = draftSessionRef.current;
+    const session = sessionId();
     setBusy(true);
     setError('');
     try {
       const data = await request();
-      if (session !== draftSessionRef.current) return;
+      if (session !== sessionId()) return;
       applyEditor(data);
       setNotice(notice);
     } catch (reason) {
@@ -116,15 +116,10 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     let live = true;
     setBusy(true);
     setError('');
-    draftSessionRef.current += 1;
-    setDraftSession(draftSessionRef.current);
-    setActive(null);
-    setDraft(emptyDraft());
-    setDirty(false);
+    resetSession();
     setDetail(null);
     setPreview(null);
     setCreateOpen(false);
-    historyRef.current.clear();
     refreshList(() => live)
       .catch(reason => { if (live) setError(message(reason)); })
       .finally(() => { if (live) { initializing.current = false; setBusy(false); } });
@@ -682,8 +677,8 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
 
       <div className="action-bar">
         <button type="button" disabled={busy || !dirty} onClick={() => void saveCurrent()}><Save />保存草稿</button>
-        <button type="button" disabled={busy || !historyRef.current.canUndo} onClick={undo}><Undo2 />撤销</button>
-        <button type="button" disabled={busy || !historyRef.current.canRedo} onClick={redo}><Redo2 />重做</button>
+        <button type="button" disabled={busy || !canUndo} onClick={undo}><Undo2 />撤销</button>
+        <button type="button" disabled={busy || !canRedo} onClick={redo}><Redo2 />重做</button>
         <button type="button" disabled={busy} onClick={discardEdits}>{active.summary.revisionId ? '放弃修改' : '放弃草稿'}</button>
         <span className="spacer" />
         {dirty && <span className="muted-small">有未保存修改，预览与启用前需先保存</span>}

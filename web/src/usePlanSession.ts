@@ -43,7 +43,17 @@ export function usePlanSession() {
   }
   function undo() { applyDraft(historyRef.current.undo(draft)); }
   function redo() { applyDraft(historyRef.current.redo(draft)); }
-  return { active, setActive, draft, setDraft, dirty, setDirty, preview, setPreview,
+  function resetSession() {
+    draftSessionRef.current += 1;
+    setDraftSession(draftSessionRef.current);
+    setActive(null);
+    setDraft(emptyDraft());
+    setDirty(false);
+    setPreview(null);
+    historyRef.current.clear();
+  }
+  return { active, setActive, draft, dirty, setDirty, preview, setPreview,
     revisions, setRevisions, inspectorTab, setInspectorTab,
-    historyRef, draftSessionRef, draftSession, setDraftSession, applyEditor, updateDraft, undo, redo };
+    canUndo: historyRef.current.canUndo, canRedo: historyRef.current.canRedo,
+    sessionId: () => draftSessionRef.current, draftSession, resetSession, applyEditor, updateDraft, undo, redo };
 }
