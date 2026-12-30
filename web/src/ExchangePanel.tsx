@@ -5,7 +5,7 @@ import { message } from './desktop';
 import { useDirty } from './dirty';
 import { fileBytes } from './library';
 import { STATUS_LABELS, formatTimestamp, type BuiltinPlan, type PlanListItem } from './plans';
-import { DiffList, OccurrenceList } from './PlanEditor';
+import { DiffList, OccurrenceList } from './PlanViews';
 import {
   SESSION_STATUS_LABELS,
   confirmPlanImport,

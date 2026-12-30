@@ -99,6 +99,13 @@ fn save(config: &Path, name: &str, data: &impl Serialize) -> Result<(), RootErro
     Ok(())
 }
 
+use crate::storage::plans::{BuiltinPlan, PlanListItem};
+#[derive(serde::Serialize)]
+pub struct PlanIndex {
+    plans: Vec<PlanListItem>,
+    builtins: Vec<BuiltinPlan>,
+}
+
 pub struct Desktop {
     config: PathBuf,
     root: RootState,
@@ -116,6 +123,20 @@ impl Desktop {
             recovery_attempted: false,
             editing: false,
         }
+    }
+
+    pub fn plan_index(
+        &mut self,
+        token: &str,
+    ) -> Result<PlanIndex, crate::storage::training::StoreError> {
+        let store = self
+            .store(token)
+            .map_err(|_| crate::storage::training::StoreError::StaleTarget)?;
+        store.ensure_builtin_plans()?;
+        Ok(PlanIndex {
+            plans: store.list_plans()?,
+            builtins: store.builtin_plans()?,
+        })
     }
 
     pub fn backup(&mut self, token: &str, path: &Path) -> Result<(), RootError> {

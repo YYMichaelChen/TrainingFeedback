@@ -8,16 +8,16 @@ use rusqlite::OptionalExtension;
 
 use super::Store;
 use super::library::frozen_image;
-use super::plans::{
-    ExecutionMode, PlanEditorData, RawAction, RawDose, RawGroup, RawMember, RawPlanDraft,
-    RawPlanItem, StandalonePlanPreview,
-};
+use super::plans::{PlanEditorData, StandalonePlanPreview};
 use super::training::{StoreError, StoreResult};
 use crate::exchange::{
     self, EvidenceAsset, EvidenceAttachment, EvidenceDocument, EvidenceOccurrence, EvidencePreview,
     EvidenceReview, EvidenceReviewEvent, EvidenceScope, EvidenceSession, EvidenceSessionSummary,
     ExportedFile, PlanExportIntent, PlanExportPreview, PlanTemplate, StandalonePlanEnvelope,
     ZipEntry,
+};
+use crate::plan_draft::{
+    ExecutionMode, RawAction, RawDose, RawGroup, RawMember, RawPlanDraft, RawPlanItem,
 };
 use crate::prescription::{ExercisePin, Mode, PlanItem, Prescription};
 use crate::session::SessionEventKind;
@@ -167,7 +167,7 @@ impl Store {
         let mut missing_images = Vec::new();
         let mut warnings = Vec::new();
         let mut entries = Vec::new();
-        let draft = data.status == super::training::PlanRevisionStatus::Draft;
+        let draft = data.status == crate::plan_draft::PlanRevisionStatus::Draft;
         for pin in prescription_pins(&data.prescription) {
             for asset in &pin.assets {
                 if asset.is_usable() {
@@ -651,17 +651,17 @@ impl Store {
             )?;
             let records = stmt.query_map([hash], |row| {
                 let status: String = row.get(3)?;
-                Ok(crate::storage::library::ExerciseReviewRecord {
+                Ok(crate::review_record::ExerciseReviewRecord {
                     id: row.get(0)?,
                     exercise_ref: row.get(1)?,
                     conclusion: row.get(2)?,
                     status: match status.as_str() {
-                        "approved" => crate::storage::library::ReviewStatus::Approved,
+                        "approved" => crate::review_record::ReviewStatus::Approved,
                         "insufficient_information" => {
-                            crate::storage::library::ReviewStatus::InsufficientInformation
+                            crate::review_record::ReviewStatus::InsufficientInformation
                         }
-                        "rejected" => crate::storage::library::ReviewStatus::Rejected,
-                        "revoked" => crate::storage::library::ReviewStatus::Revoked,
+                        "rejected" => crate::review_record::ReviewStatus::Rejected,
+                        "revoked" => crate::review_record::ReviewStatus::Revoked,
                         _ => return Err(rusqlite::Error::InvalidQuery),
                     },
                     reviewer: row.get(4)?,

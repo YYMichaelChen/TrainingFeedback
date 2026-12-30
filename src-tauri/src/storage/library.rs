@@ -4,7 +4,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use chrono::Utc;
 use image::ImageFormat;
 use rusqlite::{Connection, OptionalExtension, Row, params};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use uuid::Uuid;
 
 use super::Store;
@@ -23,15 +23,6 @@ use crate::prescription::{
 const MISSING_IMAGE_REASON: &str = "示意图不可用，仍可阅读文字指导。";
 
 // Prior review records remain readable by historical evidence exports.
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum ReviewStatus {
-    Approved,
-    InsufficientInformation,
-    Rejected,
-    Revoked,
-}
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -63,23 +54,6 @@ pub struct ExerciseFacets {
     pub areas: Vec<AreaFacet>,
     pub positions: Vec<PositionFacet>,
     pub families: Vec<FamilyFacet>,
-}
-
-#[derive(Clone, Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ExerciseReviewRecord {
-    pub id: String,
-    pub exercise_ref: String,
-    pub conclusion: String,
-    pub status: ReviewStatus,
-    pub reviewer: String,
-    pub occurred_at: Option<String>,
-    pub confirmed_at: String,
-    pub response_text: String,
-    pub attachment_name: Option<String>,
-    pub attachment_sha256: Option<String>,
-    pub revoked_at: Option<String>,
-    pub revoke_reason: Option<String>,
 }
 
 struct VersionRecord {

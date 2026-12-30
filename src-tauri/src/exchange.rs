@@ -8,12 +8,12 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
+use crate::plan_draft::RawPlanDraft;
 use crate::prescription::{Occurrence, Prescription};
+use crate::review_record::ExerciseReviewRecord;
 use crate::session::{
     AbortReason, NextDayFeedback, OccurrenceResult, SessionBatch, SessionEvent, SessionStatus,
 };
-use crate::storage::library::ExerciseReviewRecord;
-use crate::storage::plans::RawPlanDraft;
 
 pub const PLAN_SCHEMA: &str = "training_feedback.plan";
 pub const EVIDENCE_SCHEMA: &str = "training_feedback.evidence";
@@ -116,7 +116,7 @@ pub struct PlanExportPreview {
     pub revision_id: String,
     pub plan_id: String,
     pub intent: PlanExportIntent,
-    pub status: crate::storage::training::PlanRevisionStatus,
+    pub status: crate::plan_draft::PlanRevisionStatus,
     pub plan_code: Option<String>,
     pub source_version: Option<String>,
     pub target_base_number: Option<u32>,
@@ -145,8 +145,8 @@ pub struct PlanTemplate {
 /// Blank import template with one illustrative placeholder action so users see
 /// the exact `RawPlanItem` shape before choosing an exercise in the app.
 pub fn plan_template() -> StandalonePlanEnvelope {
+    use crate::plan_draft::{ExecutionMode, RawAction, RawDose, RawPlanItem};
     use crate::prescription::{Phase, Unit};
-    use crate::storage::plans::{ExecutionMode, RawAction, RawDose, RawPlanItem};
     StandalonePlanEnvelope {
         schema: PLAN_SCHEMA,
         schema_version: EXCHANGE_SCHEMA_VERSION,
@@ -189,13 +189,13 @@ pub fn plan_template() -> StandalonePlanEnvelope {
 
 pub fn render_plan_markdown(
     envelope: &StandalonePlanEnvelope,
-    status: Option<crate::storage::training::PlanRevisionStatus>,
+    status: Option<crate::plan_draft::PlanRevisionStatus>,
     original_file_name: Option<&str>,
     original_sha256: Option<&str>,
     images: &[EvidenceAsset],
     warnings: &[String],
 ) -> String {
-    use crate::storage::plans::RawPlanItem;
+    use crate::plan_draft::RawPlanItem;
     let mut out = String::from("# 训练计划交接\n\n");
     out.push_str(&format!(
         "- 合同：`{}` v{}\n- 导出意图：`{}`\n",
@@ -291,11 +291,11 @@ pub fn render_plan_markdown(
     out
 }
 
-fn status_label(status: crate::storage::training::PlanRevisionStatus) -> &'static str {
+fn status_label(status: crate::plan_draft::PlanRevisionStatus) -> &'static str {
     match status {
-        crate::storage::training::PlanRevisionStatus::Draft => "draft",
-        crate::storage::training::PlanRevisionStatus::Active => "active",
-        crate::storage::training::PlanRevisionStatus::Superseded => "superseded",
+        crate::plan_draft::PlanRevisionStatus::Draft => "draft",
+        crate::plan_draft::PlanRevisionStatus::Active => "active",
+        crate::plan_draft::PlanRevisionStatus::Superseded => "superseded",
     }
 }
 
@@ -960,12 +960,12 @@ pub fn render_evidence_markdown(document: &EvidenceDocument) -> String {
                     record.exercise_ref,
                     review_conclusion_label(&record.conclusion),
                     review_conclusion_label(match record.status {
-                        crate::storage::library::ReviewStatus::Approved => "approved",
-                        crate::storage::library::ReviewStatus::InsufficientInformation => {
+                        crate::review_record::ReviewStatus::Approved => "approved",
+                        crate::review_record::ReviewStatus::InsufficientInformation => {
                             "insufficient_information"
                         }
-                        crate::storage::library::ReviewStatus::Rejected => "rejected",
-                        crate::storage::library::ReviewStatus::Revoked => "revoked",
+                        crate::review_record::ReviewStatus::Rejected => "rejected",
+                        crate::review_record::ReviewStatus::Revoked => "revoked",
                     }),
                     record.reviewer,
                     record.occurred_at.as_deref().unwrap_or("未注明"),

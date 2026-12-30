@@ -78,14 +78,7 @@ impl From<&'static str> for StoreError {
 
 pub type StoreResult<T> = Result<T, StoreError>;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum PlanRevisionStatus {
-    Draft,
-    Active,
-    Superseded,
-}
-
+use crate::plan_draft::PlanRevisionStatus;
 impl PlanRevisionStatus {
     pub(super) fn from_db(value: &str) -> Result<Self, rusqlite::Error> {
         match value {

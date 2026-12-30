@@ -4,10 +4,11 @@ use chrono::Utc;
 use serde::Deserialize;
 use tauri::{State, ipc::Request};
 use training_feedback_desktop::{
-    application::Desktop,
+    application::{Desktop, PlanIndex},
+    plan_draft::RawPlanDraft,
     storage::{
         RootError,
-        plans::{BuiltinPlan, PlanEditorData, PlanListItem, PlanPreview, RawPlanDraft},
+        plans::{PlanEditorData, PlanListItem, PlanPreview},
     },
 };
 
@@ -69,12 +70,6 @@ struct PlanVersionTarget {
     edit_version: u64,
 }
 
-#[derive(serde::Serialize)]
-pub struct PlanIndex {
-    plans: Vec<PlanListItem>,
-    builtins: Vec<BuiltinPlan>,
-}
-
 #[tauri::command]
 pub fn list_plans(
     state: State<'_, Mutex<Desktop>>,
@@ -82,12 +77,7 @@ pub fn list_plans(
 ) -> Result<PlanIndex, CommandError> {
     let target = decode::<RootOnly>(&request)?;
     let mut desktop = state.lock().map_err(|_| RootError::Io)?;
-    let store = desktop.store(&target.root_token)?;
-    store.ensure_builtin_plans()?;
-    Ok(PlanIndex {
-        plans: store.list_plans()?,
-        builtins: store.builtin_plans()?,
-    })
+    Ok(desktop.plan_index(&target.root_token)?)
 }
 
 #[derive(Deserialize)]
