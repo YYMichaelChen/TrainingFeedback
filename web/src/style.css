@@ -220,6 +220,11 @@ dialog[open] {
 dialog::backdrop { background: #100a1c99; backdrop-filter: blur(3px); }
 .imageButton { width: 100%; padding: .5rem; cursor: zoom-in; background: #fff; color: #292432; }
 .imageButton img { max-height: 70vh; }
+.runner-grid .current-step .outcome-complete-button {
+  min-height: 3.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
 .canvas { min-height: 8rem; overflow: auto; touch-action: none; background: #fff; cursor: grab; }
 .canvas img { height: 100%; pointer-events: none; user-select: none; }
 .fileError { user-select: text; margin-block: .5rem; }
