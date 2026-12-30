@@ -147,6 +147,11 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     };
   }, [createOpen]);
 
+  async function refreshAfterWrite() {
+    try { await refreshList(); }
+    catch (reason) { setError('操作已保存，列表刷新失败：' + message(reason)); }
+  }
+
   function addBuiltin(item: BuiltinPlan) {
     if (item.added || builtinBusy) return;
     setBuiltinBusy(true);
@@ -154,7 +159,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setNotice('');
     setCreateOpen(false);
     void setBuiltinPlan(token, item.key, null)
-      .then(() => refreshList())
+      .then(refreshAfterWrite)
       .then(() => setNotice(`已添加内置计划「${item.name}」。`))
       .catch(reason => setError(message(reason)))
       .finally(() => setBuiltinBusy(false));
@@ -168,7 +173,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     setError('');
     setNotice('');
     void setBuiltinPlan(token, item.key, revisionId)
-      .then(() => refreshList())
+      .then(refreshAfterWrite)
       .then(() => {
         if (active?.summary.revisionId === revisionId && !dirty) {
           setActive(null);
@@ -503,7 +508,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
                 {plan.status === 'draft' && <button type="button" className="danger" disabled={busy} onClick={event => {
                   closeMenu(event);
                   if (!confirm(`确定删除草稿「${plan.displayName}」？此操作不可撤销。`)) return;
-                  void discardPlan(token, plan.revisionId, plan.editVersion).then(() => { setNotice('草稿已删除。'); return refreshList(); }).catch(reason => setError(message(reason)));
+                  void discardPlan(token, plan.revisionId, plan.editVersion).then(() => { setNotice('草稿已删除。'); return refreshAfterWrite(); }).catch(reason => setError(message(reason)));
                 }}><Trash />删除草稿</button>}
               </div>
             </details>
