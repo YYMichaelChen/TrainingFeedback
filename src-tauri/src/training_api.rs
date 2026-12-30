@@ -2,13 +2,13 @@ use std::collections::HashSet;
 use std::sync::Mutex;
 
 use chrono::Utc;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tauri::{State, ipc::Request};
 use training_feedback_desktop::{
     application::Desktop,
-    catalog::{position_key, position_label},
-    prescription::{ExercisePin, Occurrence},
+    catalog::ImageRef,
+    prescription::{ExercisePin, GuidancePin, Occurrence},
     session::{
         AbortReason, ActualDoseInput, ExerciseResult, RetractionTarget, SessionController,
         SystemClock,
@@ -89,30 +89,30 @@ enum Change {
 }
 
 /// Frozen, path-free guidance projection shared by active training and history.
-pub(crate) fn frozen_detail(pin: &ExercisePin) -> Value {
-    let mut detail = json!(pin.guidance);
-    let position = pin.classification.starting_position_class;
-    let asset = pin.assets.iter().find(|asset| asset.is_usable());
-    let picture = asset.map_or_else(
-        || json!({"kind":"unavailable","reason":"历史图片缺失或不可用，请参考文字指导。"}),
-        |asset| json!({"kind":"frozen","handle":asset.sha256}),
-    );
-    let caption = asset.map_or("历史图片不可用", |asset| asset.caption.as_str());
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct FrozenGuidance<'a> {
+    exercise_ref: &'a str,
+    name: &'a str,
+    counting: &'a str,
+    original: ImageRef,
+    caption: &'a str,
+    #[serde(flatten)]
+    guidance: &'a GuidancePin,
+}
 
-    detail["exerciseRef"] = json!(pin.content.sha256);
-    detail["name"] = json!(pin.name);
-    detail["counting"] = json!(pin.counting);
-    detail["primaryAreas"] = json!(pin.body_areas);
-    detail["position"] = json!(position_label(position));
-    detail["positionKey"] = json!(position_key(position));
-    detail["familyKey"] = json!(pin.classification.family_key);
-    detail["origin"] = json!(pin.exercise_ref.source);
-    detail["supporting"] = json!(pin.supporting);
-    detail["category"] = json!(if pin.supporting { "supporting" } else { "main" });
-    detail["thumbnail"] = picture.clone();
-    detail["original"] = picture;
-    detail["caption"] = json!(caption);
-    detail
+pub(crate) fn frozen_detail(pin: &ExercisePin) -> FrozenGuidance<'_> {
+    let asset = pin.assets.iter().find(|asset| asset.is_usable());
+    FrozenGuidance {
+        exercise_ref: &pin.content.sha256,
+        name: &pin.name,
+        counting: &pin.counting,
+        original: asset.map_or_else(ImageRef::unavailable, |a| ImageRef::Frozen {
+            handle: a.sha256.clone(),
+        }),
+        caption: asset.map_or("历史图片不可用", |a| a.caption.as_str()),
+        guidance: &pin.guidance,
+    }
 }
 
 pub(crate) fn step(occurrence: &Occurrence) -> Value {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { call, getExercise, listExercises, message, resolveImage, type Commands, type ExerciseCard, type ExerciseDetail, type ExerciseSearch, type ImageRef, type PositionKey } from './desktop';
+import { call, getExercise, listExercises, message, resolveImage, type Commands, type ExerciseCard, type ExerciseDetail, type GuidanceDetail, type ExerciseSearch, type ImageRef, type PositionKey } from './desktop';
 import { AlertTriangle, ArrowLeft, Search, SlidersHorizontal } from 'lucide-react';
 import { CustomActions, ImportExercise } from './Manage';
 import type { LibraryChoiceMode, LibraryTarget } from './plans';
@@ -30,7 +30,7 @@ export function Picture({ image, alt, thumbnail = false }: { image: ImageRef; al
     <img src={source} alt={alt} onError={() => setReason('图片损坏，请参考文字指导。')} />;
 }
 
-export function Guidance({ detail: d, showName = true }: { detail: ExerciseDetail; showName?: boolean }) {
+export function Guidance({ detail: d, showName = true }: { detail: GuidanceDetail; showName?: boolean }) {
   const [text, showText] = useState(true);
   return <div className="guidance stack">
     <div className="readTabs" role="group" aria-label="指导视图切换">

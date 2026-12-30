@@ -36,7 +36,11 @@ export interface ExerciseCard {
   unavailableReason: string | null;
 }
 
-export interface ExerciseDetail extends ExerciseCard {
+export interface ExerciseDetail extends ExerciseCard, GuidanceDetail {}
+
+export interface GuidanceDetail {
+  exerciseRef: string;
+  name: string;
   original: ImageRef;
   caption: string;
   purpose: string;

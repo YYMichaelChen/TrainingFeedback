@@ -98,7 +98,7 @@ pub fn history(
                 .iter()
                 .find(|o| o.id == occurrence)
                 .ok_or(StoreError::StaleTarget)?;
-            return Ok(frozen_detail(&row.frozen.exercise));
+            return Ok(json!(frozen_detail(&row.frozen.exercise)));
         }
         Action::Correct {
             id,

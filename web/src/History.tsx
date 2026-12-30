@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { call, message, type ExerciseDetail } from './desktop';
+import { call, message, type GuidanceDetail } from './desktop';
 import { EditScope, useDirty } from './dirty';
 import { Prescription, Recorded } from './Execution';
 import { Guidance } from './Reader';
@@ -20,10 +20,10 @@ type Detail = {
 type Mutation = {kind:'correct';occurrence:string|null;expected:string;note:string} | {kind:'feedback';areas:Area[];note:string|null};
 type Action = {kind:'list';offset:number;pending:boolean}|{kind:'detail';id:string}|{kind:'guidance';id:string;occurrence:string}|(Mutation & {id:string;version:number});
 declare module './desktop' {
-  interface Commands {history:{request:{rootToken:string;action:Action};response:Page|Detail|ExerciseDetail}}
+  interface Commands {history:{request:{rootToken:string;action:Action};response:Page|Detail|GuidanceDetail}}
 }
 function history<T extends Action>(rootToken:string,action:T) {
-  return call('history',{rootToken,action}) as Promise<T extends {kind:'list'} ? Page : T extends {kind:'guidance'} ? ExerciseDetail : Detail>;
+  return call('history',{rootToken,action}) as Promise<T extends {kind:'list'} ? Page : T extends {kind:'guidance'} ? GuidanceDetail : Detail>;
 }
 function time(at:string) {return new Date(at).toLocaleString();}
 function durationText(startedAt:string|null,endedAt:string|null) {
@@ -42,7 +42,7 @@ function SessionRecord({token,detail:d,close,reload,listError}:{token:string;det
   const [answers,setAnswers]=useState<Map<string,Value|null>>(new Map());
   const [note,setNote]=useState('');
   const [edit,setEdit]=useState<{occurrence:string|null;expected:string;note:string}>();
-  const [picture,setPicture]=useState<{occurrence:string;detail:ExerciseDetail}>();
+  const [picture,setPicture]=useState<{occurrence:string;detail:GuidanceDetail}>();
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const dirty=!!(answers.size||note||edit);

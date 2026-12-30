@@ -1,4 +1,4 @@
-import type { ExerciseDetail } from './desktop';
+import type { GuidanceDetail } from './desktop';
 
 export const outcomes = {
   completed: '按计划完成',
@@ -121,11 +121,10 @@ export type SessionView = {
   occurrence: string;
   result: ResultRow | null;
   proposed: EndedStatus | null;
-  guidance: ExerciseDetail;
+  guidance: GuidanceDetail;
   pausedAt: string | null;
   progress: ProgressItem[];
 };
-
 export type HomePlan = {
   revision: string;
   name: string;

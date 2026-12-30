@@ -83,6 +83,7 @@ fn builtin_templates() -> StoreResult<&'static [BuiltinTemplate]> {
     }
 }
 
+use crate::exchange::{EXCHANGE_SCHEMA_VERSION, MAX_IMPORT_BYTES, PLAN_SCHEMA};
 use crate::plan_diff::{
     PlanDiffEntry, diff_prescriptions, format_number, next_upgrade_parts, version_string,
 };
@@ -90,9 +91,6 @@ use crate::plan_draft::{
     DRAFT_FORMAT_VERSION, ExecutionMode, RawAction, RawDose, RawGroup, RawMember, RawPlanDraft,
     RawPlanItem,
 };
-pub const PLAN_SCHEMA: &str = "training_feedback.plan";
-pub const PLAN_SCHEMA_VERSION: u32 = 1;
-const MAX_IMPORT_BYTES: usize = 4 * 1024 * 1024;
 const MAX_JSON_DEPTH: usize = 64;
 const MAX_JSON_VALUES: usize = 50_000;
 const MAX_TEXT_LEN: usize = 20_000;
@@ -2676,7 +2674,7 @@ fn parse_standalone(conn: &Connection, bytes: &[u8]) -> StoreResult<ParsedStanda
         }
     }
     match value.get("schema_version").and_then(Value::as_u64) {
-        Some(version) if version == u64::from(PLAN_SCHEMA_VERSION) => {}
+        Some(version) if version == u64::from(EXCHANGE_SCHEMA_VERSION) => {}
         Some(2..=5) => {
             return Err(StoreError::Domain(
                 "这是旧版应用的计划文件格式，当前版本不支持直接导入。",
