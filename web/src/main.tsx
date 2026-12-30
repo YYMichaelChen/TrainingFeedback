@@ -126,7 +126,12 @@ function App() {
   }, []);
   async function navigate(target: Page) {
     if (target === page) return;
-    if (busy || !await allowLeave('切页', 'plan')) return;
+    if (busy || hasPendingCommands()) {
+      setNotice('操作处理中，请完成后再切页。');
+      return;
+    }
+    if (!await allowLeave('切页', 'plan')) return;
+    setNotice('');
     if (target === '计划') setPlansVisited(true);
     setPage(target);
   }
@@ -178,6 +183,10 @@ function App() {
     return () => { void unlisten.then(stop => stop(), () => undefined); };
   }, []);
   function choose(mode: RootMode) {
+    if (hasPendingCommands()) {
+      setNotice('操作处理中，请完成后再切换目录。');
+      return;
+    }
     if (hasEdits()) {
       setNotice('还有未保存的输入。请返回计划页保存或放弃修改再切换目录。');
       return;
