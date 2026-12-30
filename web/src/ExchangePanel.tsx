@@ -339,9 +339,10 @@ export function PlanExchange({ token, reload, plans, builtins }: {
             <span>导出用途</span>
             <select value={effectiveIntent} disabled={busy || builtin} onChange={event => { setIntent(event.target.value as PlanExportIntent); }}>
               <option value="new">导出为新计划（不含目标编号，可导入为独立草稿）</option>
-              <option value="upgrade">导出为升级提案（绑定当前已启用计划）</option>
+              <option value="upgrade">导出升级底稿（绑定当前启用版本）</option>
             </select>
           </label>
+          {effectiveIntent === 'upgrade' && <p className="muted-small">请修改训练处方后再导入。未改变处方的底稿不能作为升级计划导入。</p>}
           <button disabled={busy || !revisionId} onClick={() => run(async () => {
             const targetRevision = revisionId;
             const targetIntent = effectiveIntent;
