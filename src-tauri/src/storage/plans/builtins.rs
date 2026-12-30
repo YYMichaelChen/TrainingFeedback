@@ -46,7 +46,7 @@ fn legacy_builtin_active_exists(
         "SELECT d.original_sha256, d.original_bytes \
          FROM plan_draft d \
          JOIN training_plan_revision r ON r.id = d.revision_id \
-         WHERE r.status IN ('active', 'draft') \
+         WHERE r.status = 'active' \
            AND d.original_bytes IS NOT NULL \
            AND r.plan_id NOT IN (?1, ?2)",
     )?;
