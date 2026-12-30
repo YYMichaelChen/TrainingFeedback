@@ -317,9 +317,20 @@ fn verify_pin_images(
         ExerciseOrigin::Bundled => {
             let catalog = bundled().ok_or(StoreError::Domain("内置动作资源加载失败。"))?;
             for asset in pin.assets.iter().filter(|asset| asset.is_usable()) {
-                catalog
-                    .image(&asset.sha256, Size::Original)
-                    .map_err(|_| StoreError::Domain("内置示意图资源不可用，无法启用或使用。"))?;
+                if catalog.image(&asset.sha256, Size::Original).is_err() {
+                    // An update may retire the bundled image, never the exact frozen pair.
+                    let frozen: bool = conn.query_row(
+                        "SELECT EXISTS(SELECT 1 FROM library_frozen_asset WHERE content_sha256=?1 AND asset_sha256=?2)",
+                        params![pin.content.sha256, asset.sha256],
+                        |row| row.get(0),
+                    )?;
+                    if !frozen {
+                        return Err(StoreError::Domain(
+                            "找不到该版本的冻结示意图，请重新选择动作。",
+                        ));
+                    }
+                    verify_custom_asset(conn, asset)?;
+                }
             }
             Ok(())
         }
@@ -629,6 +640,10 @@ fn load_all_records(conn: &Connection) -> StoreResult<Vec<VersionRecord>> {
     let mut records: Vec<VersionRecord> = Vec::new();
     for record in persisted {
         if record.origin == ExerciseOrigin::Bundled {
+            // Retired versions remain addressable by existing plans, not new selections.
+            if bundled().is_some_and(|c| c.entry(&record.content_sha256).is_err()) {
+                continue;
+            }
             seen_bundled.insert(record.content_sha256.clone());
         }
         if record.removed_at.is_some() {
@@ -798,8 +813,18 @@ pub fn detail(store: &Store, reference: &str) -> StoreResult<Detail> {
         card.unavailable_reason = Some(MISSING_IMAGE_REASON.to_owned());
     }
     Ok(Detail {
+        original: match record.picture(Size::Original) {
+            ImageRef::Unavailable { .. } if card.eligible => record
+                .pin
+                .assets
+                .first()
+                .map(|asset| ImageRef::Frozen {
+                    handle: asset.sha256.clone(),
+                })
+                .unwrap_or_else(ImageRef::unavailable),
+            image => image,
+        },
         card,
-        original: record.picture(Size::Original),
         caption: record
             .pin
             .assets
