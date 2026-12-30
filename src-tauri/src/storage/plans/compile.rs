@@ -87,7 +87,7 @@ struct CompiledActionParts {
 
 #[allow(clippy::too_many_arguments)]
 fn compile_action_parts(
-    conn: &Connection,
+    resolve: &impl Fn(&str) -> StoreResult<ExercisePin>,
     item_id: &str,
     label: &str,
     path: &str,
@@ -114,7 +114,7 @@ fn compile_action_parts(
             ));
             return Ok(None);
         }
-        Some(reference) => match eligible_pin(conn, reference, false) {
+        Some(reference) => match resolve(reference) {
             Ok(pin) => pin,
             Err(StoreError::Domain(message) | StoreError::NotFound(message)) => {
                 issues.push(PlanIssue::error(
@@ -292,7 +292,7 @@ fn compile_action_parts(
 }
 
 pub(super) fn compile_draft(
-    conn: &Connection,
+    resolve: &impl Fn(&str) -> StoreResult<ExercisePin>,
     draft: &RawPlanDraft,
     check_eligibility: bool,
 ) -> StoreResult<(Option<Prescription>, Vec<PlanIssue>)> {
@@ -345,7 +345,7 @@ pub(super) fn compile_draft(
                     }
                 );
                 if let Some(parts) = compile_action_parts(
-                    conn,
+                    resolve,
                     item_id,
                     &label,
                     &path,
@@ -531,7 +531,7 @@ pub(super) fn compile_draft(
                             )
                         };
                     if let Some(parts) = compile_action_parts(
-                        conn,
+                        resolve,
                         &member.id,
                         &m_label,
                         &m_path,

@@ -54,6 +54,7 @@ fn check_plan_refs(exercises: &HashMap<&str, &str>) {
 
 fn main() {
     println!("cargo:rerun-if-changed=src/prescription.rs");
+    println!("cargo:rerun-if-changed=src/prescription");
     println!("cargo:rerun-if-changed={SOURCE}");
     println!("cargo:rerun-if-changed={IMAGES}");
     println!("cargo:rerun-if-changed={PLANS}");

@@ -3,14 +3,14 @@ import { ArrowLeft, BookOpen, Check, ChevronDown, Copy, History, Info, Layers, P
 import { getExercise, message, type ExerciseCard, type ExerciseDetail } from './desktop';
 import { useDirty } from './dirty';
 import { Guidance } from './Reader';
-import { STATUS_LABELS, PlanHistory, activatePlan, copyPlan, createPlan, discardPlan, emptyDraft, formatTimestamp, getPlan, setBuiltinPlan, move, newAction, newDose, newGroup, newMember, previewPlan, savePlan, upgradePlan, listPlanRevisions, type PlanEditorData, type PlanIssue, type PlanListItem, type PlanPreview, type RawPlanDraft, type RawPlanItem, type BuiltinPlan, type LibrarySelection, type LibraryTarget } from './plans';
+import { STATUS_LABELS, activatePlan, copyPlan, createPlan, discardPlan, emptyDraft, formatTimestamp, getPlan, setBuiltinPlan, move, newAction, newGroup, newMember, previewPlan, savePlan, upgradePlan, listPlanRevisions, type PlanEditorData, type PlanIssue, type PlanListItem, type RawPlanItem, type BuiltinPlan, type LibrarySelection, type LibraryTarget } from './plans';
 import { Modal, ExercisePicker, ItemCard, issueField, isStructuralEdit, type PickerTarget } from './PlanFields';
 import { ReadOnlyItem, DiffList, OccurrenceList } from './PlanViews';
 import { usePlanIndex } from './usePlanIndex';
 import './plans.css';
 import './planLayout.css';
 
-type InspectorTab = 'check' | 'diff' | 'preview';
+import { usePlanSession, type InspectorTab } from './usePlanSession';
 
 const INSPECTOR_TABS: Array<{ id: InspectorTab; label: string }> = [
   { id: 'check', label: '草稿检查' },
@@ -36,47 +36,24 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   const [createOpen, setCreateOpen] = useState(false);
   const [builtinBusy, setBuiltinBusy] = useState(false);
   const createMenuRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<PlanEditorData | null>(null);
-  const [draft, setDraft] = useState<RawPlanDraft>(emptyDraft);
-  const [dirty, setDirty] = useState(false);
+  const { active, setActive, draft, setDraft, dirty, setDirty, preview, setPreview,
+    revisions, setRevisions, inspectorTab, setInspectorTab,
+    historyRef, draftSessionRef, draftSession, setDraftSession, applyEditor, updateDraft, undo, redo } = usePlanSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [picker, setPicker] = useState<PickerTarget | null>(null);
-  const [preview, setPreview] = useState<PlanPreview | null>(null);
+
   const [detail, setDetail] = useState<ExerciseDetail | null>(null);
-  const [revisions, setRevisions] = useState<{ planName: string; items: PlanListItem[] } | null>(null);
-  const [inspectorTab, setInspectorTab] = useState<InspectorTab>('check');
+
   const inspectorTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const historyRef = useRef(new PlanHistory());
+
   const handledSelection = useRef<LibrarySelection | null>(null);
   const thumbsRef = useRef(new Map<string, ExerciseCard['thumbnail']>());
-  const draftSessionRef = useRef(0);
-  const [draftSession, setDraftSession] = useState(0);
-  const savedDraftJsonRef = useRef<string>('');
+
   useDirty(dirty || busy || builtinBusy, dirty && !busy && !builtinBusy ? {
     label: '保存计划草稿', run: async () => Boolean(await saveCurrent()),
   } : undefined);
-
-
-
-  const applyEditor = useCallback((data: PlanEditorData) => {
-    draftSessionRef.current += 1;
-    setDraftSession(draftSessionRef.current);
-    setActive(data);
-    setInspectorTab(data.issues.some(issue => issue.severity === 'error') ? 'check' : 'preview');
-    const restored = structuredClone(data.draft);
-    for (const item of restored.items) {
-      for (const owner of item.kind === 'group' ? item.members ?? [] : [item]) {
-        for (const dose of owner.sets ?? []) dose.id ||= newDose().id!;
-      }
-    }
-    setDraft(restored);
-    savedDraftJsonRef.current = JSON.stringify(restored);
-    setDirty(false);
-    historyRef.current.clear();
-    setRevisions(null);
-  }, []);
 
   const openLocalDraft = useCallback((items: RawPlanItem[] = [], messageText = '已创建本地草稿，保存后才会写入数据目录。') => {
     const local: PlanEditorData = {
@@ -319,28 +296,12 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     action();
   }
 
-  function updateDraft(recipe: (current: RawPlanDraft) => RawPlanDraft, structural = false) {
-    const next = recipe(draft);
-    if (structural) historyRef.current.record(draft, next);
-    applyDraft(next);
-  }
-
-  function applyDraft(next: RawPlanDraft | null) {
-    if (!next) return;
-    setDraft(next);
-    setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
-    setPreview(null);
-  }
-
   function patchItem(itemId: string, patch: Partial<RawPlanItem>, structural = isStructuralEdit(patch)) {
     updateDraft(current => ({
       ...current,
       items: current.items.map(item => item.id === itemId ? { ...item, ...patch } : item),
     }), structural);
   }
-
-  function undo() { applyDraft(historyRef.current.undo(draft)); }
-  function redo() { applyDraft(historyRef.current.redo(draft)); }
 
   async function saveCurrent(): Promise<PlanEditorData | null> {
     if (!active) return null;
@@ -790,4 +751,3 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     <div hidden={!!active}>{exchange?.({ reload: refreshList, plans, builtins })}</div>
   </div>;
 }
-
