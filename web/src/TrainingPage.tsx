@@ -313,6 +313,7 @@ export function Training({ token, plans, history, focus }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const focusRef = useRef(focus);
+  const [stale, setStale] = useState(false);
   useEffect(() => { focusRef.current = focus; }, [focus]);
 
   async function send(action: Action) {
@@ -321,6 +322,7 @@ export function Training({ token, plans, history, focus }: {
     setBusy(true);
     try {
       const result = await call('training', { rootToken: token, action });
+      setStale(false);
       if (result.kind === 'round') {
         setRound(result);
       } else {
@@ -332,6 +334,7 @@ export function Training({ token, plans, history, focus }: {
         setView(result);
       }
     } catch (e) {
+      if (typeof e === 'object' && e && 'code' in e && e.code === 'STALE_TARGET') setStale(true);
       setError(message(e));
     } finally {
       setBusy(false);
@@ -360,6 +363,9 @@ export function Training({ token, plans, history, focus }: {
 
   return <div className="stack">
     {error && <p role="alert">{error}</p>}
+    {stale && <div><button disabled={busy} onClick={() => {
+      if (!hasEdits('page') || confirm('重新读取将放弃本页未保存的训练输入。确定继续？')) void send({ kind: 'home' });
+    }}>重新读取当前训练</button></div>}
     {active && <div className="row focus-toolbar">
       <button onClick={() => setFocused(value => !value)}>{focused ? '退出专注布局' : '进入专注布局'}</button>
     </div>}
