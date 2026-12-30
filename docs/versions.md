@@ -47,10 +47,14 @@
 
 `0.9.0-dev.2` 至 `0.9.5-dev.3` 均为重构开发候选，不是兼容基线；逐阶段身份由 Git 历史追溯。
 
+[0.9.8](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.8) 为当前桌面正式版，前序 0.9.7 可沿用根格式 1、schema 3 与表列合同。源码 ffad846ff25a4cd0cdc01b57c939d12ad54c5cf7，Windows x64 NSIS，含离线 WebView2。
+
+- [TrainingFeedback.Desktop_0.9.8_x64-setup.exe](https://github.com/YYMichaelChen/TrainingFeedback/releases/download/v0.9.8/TrainingFeedback.Desktop_0.9.8_x64-setup.exe) 未签名，373420502 字节，SHA-256 1d8d09aee6b4ecdaa75d0486093d93a1d3e74788a36efff4fd588e90e683d97b，公开附件大小及摘要一致。
+- 构建主程序未签名，77911552 字节，SHA-256 d9f59526aa0ef39812775702da21e942512ae7858949dc4663a4b99ad04014f7。静态检查与构建通过，未安装或运行客户端，未作独立验收。
+
 [0.9.7](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7) 为前序桌面正式版，沿用前序正式版 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
 ### 0.9.7 Windows x64 正式版构建记录
-
 - [正式版 v0.9.7](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7) 已设为 latest，标签对应构建源码 `c92dcdb6f58fba971a5db768401d0efe4d3dbe89`。使用[打包脚本](../packaging/build.ps1) `-Installer` 生成当前用户 NSIS 安装包，含离线 WebView2。
 - `TrainingFeedback Desktop_0.9.7_x64-setup.exe`，373317078 字节，未签名，SHA-256 `fd1eb9f54ea8db35241d2aa58189e94c5f5593920ff98b731bc0ac9dbf48d48d`。GitHub [唯一公开附件](https://github.com/YYMichaelChen/TrainingFeedback/releases/download/v0.9.7/TrainingFeedback.Desktop_0.9.7_x64-setup.exe) 大小及摘要一致，下载地址 HEAD 返回 200。
 - 构建目录主程序未签名，77808128 字节，SHA-256 `b2a18239fd5a11e47f8ddf4647063b6148cdabc3c0a92b40a749aeb054346ecb`。本机从 `0.9.7-dev.45` 静默覆盖安装，退出码 0，注册表和主程序版本均为 `0.9.7`。安装后主程序 SHA-256 `77d5661f6fa17544735664fdb8572807c906fa67a4cd3d924db405af8914bc7c`；逐字节比较仅 Tauri 包类型标记 `UNK` → `NSS` 三字节不同。
