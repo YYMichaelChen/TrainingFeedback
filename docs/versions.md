@@ -4,6 +4,7 @@
 
 | 阶段 | 桌面应用 | 支持的根格式 | 数据库 schema | 动作内容及计划／证据合同 |
 | --- | --- | --- | --- | --- |
+| Phase 12 后 · 桌面正式版 · 计划编辑与训练保护、文件交接及图片浏览 | `0.9.8` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 计划页面隐藏时收起新增菜单并隔离退出键 | `0.9.8-dev.26` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 图片支持滚轮缩放、双击切换与适应比例显示 | `0.9.8-dev.25` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
 | Phase 12 后 · 开发版 · 突出当前训练步骤的按计划完成操作 | `0.9.8-dev.24` | `training-feedback.desktop`，格式 `1` | [仅 `3`](../src-tauri/src/storage/mod.rs) | [动作内容 `pilates-1`](../content/catalog.json)；计划与证据合同均为 `1`；[动作指导 `v1`](product.md#内容审核与启用) |
@@ -46,7 +47,7 @@
 
 `0.9.0-dev.2` 至 `0.9.5-dev.3` 均为重构开发候选，不是兼容基线；逐阶段身份由 Git 历史追溯。
 
-[0.9.7](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7) 为当前桌面正式版，沿用前序正式版 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
+[0.9.7](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.7) 为前序桌面正式版，沿用前序正式版 [0.9.6](https://github.com/YYMichaelChen/TrainingFeedback/releases/tag/v0.9.6) 的桌面根格式 `1`、数据库 schema `3`、动作内容 `pilates-1` 及计划／证据合同 `1`；不迁移旧库或早期开发库，不承诺开发版兼容。更新入口只打开发布页，不执行自动安装。
 
 ### 0.9.7 Windows x64 正式版构建记录
 
