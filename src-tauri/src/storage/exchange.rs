@@ -377,7 +377,12 @@ impl Store {
                         &mut missing_images,
                         &mut warnings,
                     )?;
-                    image_paths.push(format!("assets/{}.png", asset.sha256));
+                    if let Some(image) = assets
+                        .get(&asset.sha256)
+                        .filter(|a| a.status == "available")
+                    {
+                        image_paths.push(image.path.clone());
+                    }
                 }
                 occurrences.push(EvidenceOccurrence {
                     id: row.id.clone(),
@@ -403,8 +408,9 @@ impl Store {
                 .collect::<Vec<_>>();
             let image_count = occurrences
                 .iter()
-                .map(|o| o.image_paths.len())
-                .sum::<usize>();
+                .flat_map(|o| &o.image_paths)
+                .collect::<BTreeSet<_>>()
+                .len();
             let missing_count = session
                 .occurrences
                 .iter()
@@ -502,6 +508,21 @@ impl Store {
             }
         }
 
+        attachment_list.retain(|item| item.bytes > 0);
+        let available: BTreeSet<_> = attachment_list.iter().map(|a| a.path.as_str()).collect();
+        for review in sessions.iter_mut().flat_map(|s| &mut s.reviews) {
+            if review
+                .attachment_path
+                .as_deref()
+                .is_some_and(|path| !available.contains(path))
+            {
+                review.attachment_path = None;
+            }
+            if review.record.attachment_sha256.is_some() && review.record.attachment_name.is_none()
+            {
+                warnings.push("审核附件缺失，未随包附带原件。".to_owned());
+            }
+        }
         let management_events = self.load_management_events(&all_content_hashes, &exercise_keys)?;
         let scope = EvidenceScope {
             kind: "training_sessions",
@@ -593,7 +614,12 @@ impl Store {
             summaries.len()
         );
         let total_occurrences = summaries.iter().map(|s| s.occurrence_count).sum();
-        let image_bytes = document.assets.iter().map(|a| a.bytes).sum();
+        let image_bytes = document
+            .assets
+            .iter()
+            .filter(|a| a.status == "available")
+            .map(|a| a.bytes)
+            .sum();
 
         Ok((
             EvidencePreview {
@@ -681,17 +707,19 @@ impl Store {
                         .unwrap_or_else(|| "attachment.bin".to_owned());
                     let path = format!("attachments/{sha256}-{leaf}");
                     attachment_path = Some(path.clone());
-                    attachments
-                        .entry(sha256.clone())
-                        .or_insert_with(|| EvidenceAttachment {
-                            sha256: sha256.clone(),
-                            path,
-                            file_name: file_name.clone(),
-                            bytes: 0,
-                            review_ids: Vec::new(),
-                        })
-                        .review_ids
-                        .push(record.id.clone());
+                    let attachment =
+                        attachments
+                            .entry(sha256.clone())
+                            .or_insert_with(|| EvidenceAttachment {
+                                sha256: sha256.clone(),
+                                path,
+                                file_name: file_name.clone(),
+                                bytes: 0,
+                                review_ids: Vec::new(),
+                            });
+                    if !attachment.review_ids.contains(&record.id) {
+                        attachment.review_ids.push(record.id.clone());
+                    }
                 }
                 let event_rows = event_rows.collect::<Result<Vec<_>, _>>()?;
                 reviews.push(EvidenceReview {
