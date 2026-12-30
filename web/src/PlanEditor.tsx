@@ -377,6 +377,10 @@ function OrderButtons({ index, count, onMove, label }: {
   </>;
 }
 
+function isStructuralEdit(patch: Partial<RawPlanItem>) {
+  return ['exerciseRef', 'mode', 'phase', 'sideSequence', 'firstSide', 'perSide', 'start', 'unit'].some(key => key in patch);
+}
+
 function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDissolve, onPick, onInspect, getThumb }: {
   item: RawPlanItem;
   index: number;
@@ -433,7 +437,7 @@ function ItemCard({ item, index, count, issues, onPatch, onRemove, onMove, onDis
   const needsFirstSide = sequence !== 'member_each_side' || members.some(member => member.mode === 'separate_sides');
   const mixedSequenceConflict = sequence !== 'member_each_side' && members.some(member => member.mode !== 'separate_sides');
 
-  function patchMember(memberId: string, patch: Partial<RawMember>, structural = false) {
+  function patchMember(memberId: string, patch: Partial<RawMember>, structural = isStructuralEdit(patch)) {
     onPatch({
       members: members.map(member => member.id === memberId ? { ...member, ...patch } : member),
     }, structural);
@@ -744,7 +748,6 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   const [revisions, setRevisions] = useState<{ planName: string; items: PlanListItem[] } | null>(null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('check');
   const inspectorTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [, bumpHistory] = useState(0);
   const historyRef = useRef(new PlanHistory());
   const handledSelection = useRef<LibrarySelection | null>(null);
   const thumbsRef = useRef(new Map<string, ExerciseCard['thumbnail']>());
@@ -774,7 +777,6 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
     savedDraftJsonRef.current = JSON.stringify(restored);
     setDirty(false);
     historyRef.current.clear();
-    bumpHistory(tick => tick + 1);
     setRevisions(null);
   }, []);
 
@@ -997,7 +999,7 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
         setError('原目标成员或动作组已不存在，未替换或追加内容。');
         return;
       }
-      patchItem(target.groupId, { members: (group.members ?? []).map(m => m.id === target.memberId ? { ...m, ...picked } : m) });
+      patchItem(target.groupId, { members: (group.members ?? []).map(m => m.id === target.memberId ? { ...m, ...picked } : m) }, true);
       setNotice(`已将组成员替换为「${card.name}」（未保存，其他输入保持不变）。`);
     } else if (target.kind === 'group-add') {
       const group = draft.items.find(entry => entry.id === target.groupId);
@@ -1021,46 +1023,27 @@ export function Plans({ token, selection, consume, openLibraryTarget, onEditorDr
   }
 
   function updateDraft(recipe: (current: RawPlanDraft) => RawPlanDraft, structural = false) {
-    setDraft(current => {
-      const next = recipe(current);
-      if (structural) {
-        historyRef.current.record(current, next);
-        bumpHistory(tick => tick + 1);
-      }
-      setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
-      return next;
-    });
+    const next = recipe(draft);
+    if (structural) historyRef.current.record(draft, next);
+    applyDraft(next);
+  }
+
+  function applyDraft(next: RawPlanDraft | null) {
+    if (!next) return;
+    setDraft(next);
+    setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
     setPreview(null);
   }
 
-  function patchItem(itemId: string, patch: Partial<RawPlanItem>, structural = false) {
+  function patchItem(itemId: string, patch: Partial<RawPlanItem>, structural = isStructuralEdit(patch)) {
     updateDraft(current => ({
       ...current,
       items: current.items.map(item => item.id === itemId ? { ...item, ...patch } : item),
     }), structural);
   }
 
-  function undo() {
-    setPreview(null);
-    setDraft(current => {
-      const previous = historyRef.current.undo(current);
-      if (!previous) return current;
-      setDirty(JSON.stringify(previous) !== savedDraftJsonRef.current);
-      bumpHistory(tick => tick + 1);
-      return previous;
-    });
-  }
-
-  function redo() {
-    setPreview(null);
-    setDraft(current => {
-      const next = historyRef.current.redo(current);
-      if (!next) return current;
-      setDirty(JSON.stringify(next) !== savedDraftJsonRef.current);
-      bumpHistory(tick => tick + 1);
-      return next;
-    });
-  }
+  function undo() { applyDraft(historyRef.current.undo(draft)); }
+  function redo() { applyDraft(historyRef.current.redo(draft)); }
 
   async function saveCurrent(): Promise<PlanEditorData | null> {
     if (!active) return null;

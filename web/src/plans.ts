@@ -409,20 +409,25 @@ function mergeDoses(target: RawDose[], current: RawDose[]) {
 }
 
 function mergeMemberInputs(template: RawMember, current: RawMember | undefined): RawMember {
-  if (!current) return structuredClone(template);
+  if (!current) return template;
   return {
     ...current,
-    id: template.id,
+    ...template,
+    note: current.note,
+    restAfterSeconds: current.restAfterSeconds,
     sets: mergeDoses(template.sets, current.sets),
   };
 }
 
 function mergeItemInputs(template: RawPlanItem, current: RawPlanItem | undefined): RawPlanItem {
-  if (!current || current.kind !== template.kind) return structuredClone(template);
+  if (!current || current.kind !== template.kind) return template;
   if (template.kind === 'action') {
     return {
       ...current,
-      id: template.id,
+      ...template,
+      note: current.note ?? '',
+      restAfterSeconds: current.restAfterSeconds ?? '',
+      restBetweenSidesSeconds: current.restBetweenSidesSeconds ?? '',
       kind: 'action',
       sets: mergeDoses(template.sets ?? [], current.sets ?? []),
     };
@@ -430,7 +435,9 @@ function mergeItemInputs(template: RawPlanItem, current: RawPlanItem | undefined
   const liveMembers = new Map((current.members ?? []).map(member => [member.id, member]));
   return {
     ...current,
-    id: template.id,
+    phase: template.phase ?? null,
+    sideSequence: template.sideSequence ?? null,
+    firstSide: template.firstSide ?? null,
     kind: 'group',
     members: (template.members ?? []).map(member => mergeMemberInputs(member, liveMembers.get(member.id))),
   };
@@ -457,7 +464,7 @@ export class PlanHistory {
 
   record(before: RawPlanDraft, after: RawPlanDraft): boolean {
     if (JSON.stringify(before) === JSON.stringify(after)) return false;
-    this.past.push(structuredClone(before));
+    this.past.push(before);
     if (this.past.length > 100) this.past.shift();
     this.future = [];
     return true;
@@ -466,14 +473,14 @@ export class PlanHistory {
   undo(current: RawPlanDraft): RawPlanDraft | null {
     const target = this.past.pop();
     if (!target) return null;
-    this.future.push(structuredClone(current));
+    this.future.push(current);
     return mergeDraftStructure(target, current);
   }
 
   redo(current: RawPlanDraft): RawPlanDraft | null {
     const target = this.future.pop();
     if (!target) return null;
-    this.past.push(structuredClone(current));
+    this.past.push(current);
     return mergeDraftStructure(target, current);
   }
 
