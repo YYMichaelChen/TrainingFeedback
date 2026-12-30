@@ -3,12 +3,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 export function Zoom({ children, caption }: { children: ReactNode; caption: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [factor, zoom] = useState<number | null>(null);
-  const [size, resize] = useState({ width: 0, height: 0 });
+  const [size, resize] = useState({ width: 0, height: 0, src: '' });
   const drag = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
     const node = dialog.current;
     if (!node) return;
-    const closed = () => { zoom(null); resize({ width: 0, height: 0 }); drag.current = null; };
+    const closed = () => { zoom(null); resize({ width: 0, height: 0, src: '' }); drag.current = null; };
     node.addEventListener('close', closed);
     return () => node.removeEventListener('close', closed);
   }, []);
@@ -22,7 +22,7 @@ export function Zoom({ children, caption }: { children: ReactNode; caption: stri
     <button className="imageButton" aria-label="放大示意图" onClick={e => {
       const img = e.currentTarget.querySelector('img');
       if (!img?.naturalWidth) return;
-      resize({ width: img.naturalWidth, height: img.naturalHeight });
+      resize({ width: img.naturalWidth, height: img.naturalHeight, src: img.currentSrc });
       dialog.current?.showModal();
     }}>{children}</button>
     <figcaption>{caption} · 点击图片放大</figcaption>
@@ -42,7 +42,7 @@ export function Zoom({ children, caption }: { children: ReactNode; caption: stri
         if (drag.current) e.currentTarget.scrollTo(drag.current.x - e.clientX, drag.current.y - e.clientY);
       }}>
         <div style={factor ? { width: factor * size.width, height: factor * size.height } : { height: '100%' }}>
-          {size.width > 0 && children}
+          {size.src && <img src={size.src} alt={caption} />}
         </div>
       </div>
     </dialog>

@@ -14,7 +14,7 @@ use crate::catalog::{
     position_from_key, position_key, position_label,
 };
 use crate::exchange::sha256_hex;
-use crate::exercise_file::{ExerciseFile, MAX_IMAGE_BYTES, PreparedImage, decode_image, png_bytes};
+use crate::exercise_file::{ExerciseFile, MAX_IMAGE_BYTES, PreparedImage, decode_image};
 use crate::prescription::{
     AssetAvailability, AssetPin, ClassificationPin, ContentPin, ExercisePin, ExerciseRef,
     ExerciseSource, VariantRole, is_sha256,
@@ -246,21 +246,6 @@ fn ensure_version_row(conn: &Connection, record: &VersionRecord, now: &str) -> S
 // Asset verification & eligibility / freezing
 // ---------------------------------------------------------------------------
 
-fn frozen_thumbnail(bytes: &[u8]) -> StoreResult<Vec<u8>> {
-    if bytes.is_empty() || bytes.len() > MAX_IMAGE_BYTES {
-        return Err(StoreError::Domain(
-            "每张示意图不能超过 16 MiB，请压缩后再上传。",
-        ));
-    }
-    if !bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
-        return Err(StoreError::Domain(
-            "仅支持 PNG 格式的示意图，请转换后重试。",
-        ));
-    }
-    let image = decode_image(bytes, ImageFormat::Png)?;
-    png_bytes(&image.thumbnail(320, 320)).map_err(Into::into)
-}
-
 fn verify_custom_asset(conn: &Connection, asset: &AssetPin) -> StoreResult<()> {
     let Some((bytes, width, height)) = conn
         .query_row(
@@ -440,8 +425,10 @@ pub fn library_image(store: &Store, kind: &str, handle: &str, size: Size) -> Sto
     match kind {
         "frozen" if size == Size::Original => frozen_image(&store.conn, handle),
         "frozen" => {
-            let bytes = frozen_image(&store.conn, handle)?;
-            frozen_thumbnail(&bytes)
+            store.conn.query_row(
+                "SELECT a.thumbnail FROM library_asset a JOIN library_frozen_asset f ON f.asset_sha256=a.sha256 WHERE a.sha256=?1",
+                [handle], |row| row.get(0),
+            ).map_err(StoreError::from)
         }
         "custom" => {
             if !is_sha256(handle) {
